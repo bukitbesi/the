@@ -24,6 +24,8 @@ correct maths, SEO/E-E-A-T/AEO/LLM-ready content, and top Core Web Vitals. Never
    `breadcrumb`, `datePublished`/`dateModified`.
 8. **Catalog:** record in `tools-src/tools.json` (`live: true`), unique icon in `tools-src/icons.mjs`, README row and
    upkeep note, links added from related existing pages.
+   Add the English slug to a board in `tools-src/social.mjs`, then run `node tools-src/social-images.mjs` so the page gets
+   its own social card and Pinterest pin. The build fails until it has them. See `documentation/pinterest-setup.md`.
 9. **Checks before push:** `node --test tools-src/tests/*.test.mjs`, `node tools-src/build.mjs`,
    `node tools-src/validate.mjs`, Playwright at 390 px (inputs work, no overflow, no console errors), Lighthouse
    mobile 100/100/100/100 with CLS 0. Commit `docs/` with the sources.

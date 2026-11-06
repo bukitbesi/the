@@ -29,6 +29,10 @@ The full, always-current list is generated into [`llms.txt`](llms.txt).
   Lighthouse mobile with all three ad units enabled: 99–100 performance,
   100 accessibility/best practices/SEO, TBT 0 ms, CLS 0
   ([audit](documentation/seo-audit.md)). GitHub Pages CDN keeps TTFB low.
+- **Social and Pinterest:** every tool page has its own 1200×630 Open Graph
+  card and 1000×1500 Pinterest pin in `assets/social/`, plus RSS feeds in
+  `/feeds/` that auto-publish to Pinterest boards
+  ([setup guide](documentation/pinterest-setup.md)).
 - **SEO:** canonical URL, Open Graph + 1200×630 social card, sitemap,
   robots.txt, one `@graph` of Organization, WebSite, CollectionPage,
   ItemList (with per-tool descriptions) and FAQPage JSON-LD that is checked
@@ -407,6 +411,16 @@ Set `live: true` only after a tool's page returns HTTP 200. Never edit files in
 
 The `CNAME` file and the `origin` in `site.json` must match; the build checks
 this and copies `CNAME` into `docs/`. See [the domain migration](documentation/domain-migration.md).
+
+## Social images and Pinterest
+
+`tools-src/social.mjs` defines the boards and the text on each card. After changing a title, the feature list or an icon,
+run `node tools-src/social-images.mjs` (only changed images are redrawn), then build. `validate.mjs` fails on a stale image.
+A new tool also needs its English slug in a board. After a design change, bump `DESIGN` in `social.mjs`.
+`node tools-src/pinterest-csv.mjs --start YYYY-MM-DD` rewrites the bulk upload files in `documentation/pinterest/`.
+
+**Yearly upkeep (social):** titles with a year change the card text, so rerun `social-images.mjs` after updating them.
+Existing Pins keep their old image on Pinterest; the new image reaches only new Pins and link previews.
 
 ## More documentation
 

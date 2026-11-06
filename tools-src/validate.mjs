@@ -5,6 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { icons } from './icons.mjs';
+import { LIMITS, OG, PIN, boards, buildBlogPins, buildPins, imageHash, loadCatalog, loadPages } from './social.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Everything public is checked as deployed, from docs/; sources come from tools-src/.
@@ -42,7 +43,7 @@ for (const tool of tools) assert(llms.includes(`](${tool.url})`), `Missing LLM t
 for (const tool of JSON.parse(read('tools-src/tools.json')).filter(t => !t.live)) assert(!llms.includes(tool.url), `Unpublished LLM link ${tool.name}`);
 // ---- generated pages in docs/
 const pageDirs = fs.readdirSync(pub, { withFileTypes: true })
-  .filter(d => d.isDirectory() && d.name !== 'assets').map(d => '/' + d.name + '/');
+  .filter(d => d.isDirectory() && !['assets', 'feeds'].includes(d.name)).map(d => '/' + d.name + '/');
 const pageHtml = new Map(pageDirs.map(p => [p, read(p.slice(1) + 'index.html')]));
 const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 assert.deepEqual(locations.sort(), [site.origin + '/', ...pageDirs.map(p => site.origin + p)].sort(), 'Sitemap lists the home page and every generated page');
@@ -122,6 +123,40 @@ const jpegSize = file => {
 };
 assert.equal(jpegSize(site.ogImage.url), `${site.ogImage.width}x${site.ogImage.height}`, 'Social image matches declared size');
 assert(html.includes('content="summary_large_image"'), 'Large social card for a wide image');
+// ---- per-page social images and Pinterest feeds
+const sourcePages = loadPages();
+const pins = buildPins(sourcePages, loadCatalog());
+const blogPins = buildBlogPins(sourcePages, loadCatalog());
+const imageHashes = JSON.parse(fs.readFileSync(path.join(pub, '..', 'assets/social/manifest.json'), 'utf8'));
+for (const pin of [...pins, ...blogPins]) {
+  assert.equal(imageHashes[pin.key], imageHash(pin), `Social image for ${pin.key} is stale: run node tools-src/social-images.mjs`);
+  assert.equal(jpegSize(pin.pin), `${PIN.width}x${PIN.height}`, `Pin size ${pin.key}`);
+  assert(pin.title.length <= LIMITS.title && pin.description.length <= LIMITS.description, `Pin text too long on ${pin.key}`);
+}
+for (const pin of pins) {
+  assert.equal(jpegSize(pin.og), `${OG.width}x${OG.height}`, `OG size ${pin.key}`);
+  const tag = pageHtml.get(pin.path).match(/<meta property="og:image" content="([^"]+)"/)[1];
+  assert.equal(tag, site.origin + pin.og, `Own og:image on ${pin.path}`);
+  assert(pageHtml.get(pin.path).includes(`<meta name="twitter:image" content="${tag}">`), `Own twitter:image on ${pin.path}`);
+}
+assert.equal(new Set(pins.map(p => p.og)).size, pins.length, 'Every tool page has a different social image');
+const feedFiles = fs.readdirSync(path.join(pub, 'feeds'));
+const feedItems = file => {
+  const xml = read('feeds/' + file);
+  assert(xml.startsWith('<?xml') && xml.includes('<rss version="2.0"'), `${file} is RSS 2.0`);
+  assert(!/&(?!amp;|lt;|gt;|quot;)/.test(xml), `${file} escapes ampersands`);
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => {
+    const link = m[1].match(/<link>([^<]+)</)[1], image = m[1].match(/<enclosure url="([^"]+)" length="(\d+)"/);
+    assert(link.startsWith(site.origin + '/'), `Pinterest needs links on the claimed domain: ${link}`);
+    assert.equal(fs.statSync(path.join(pub, image[1].replace(site.origin, ''))).size, Number(image[2]), `Enclosure length for ${link}`);
+    return link;
+  });
+};
+const boardLinks = feedFiles.filter(f => f !== 'all.xml').flatMap(feedItems);
+assert.equal(new Set(boardLinks).size, boardLinks.length, 'A page appears in one board feed only');
+assert.deepEqual([...boardLinks].sort(), pins.map(p => p.url).sort(), 'Board feeds cover every tool page');
+assert.deepEqual(feedItems('all.xml').sort(), pins.map(p => p.url).sort(), 'General feed covers every tool page');
+assert(Object.values(boards).every(b => !b.en.includes('/') && !b.ms.includes('/')), 'Board names have no slash');
 for (const shot of manifest.screenshots) assert.equal(jpegSize(shot.src), shot.sizes, `Screenshot ${shot.src} size`);
 assert(manifest.screenshots.some(s => s.form_factor === 'wide') && manifest.screenshots.some(s => s.form_factor === 'narrow'), 'Rich install screenshots');
 assert.equal(read(site.indexNowKey + '.txt').trim(), site.indexNowKey, 'IndexNow key file');

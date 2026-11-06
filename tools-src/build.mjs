@@ -10,6 +10,7 @@ import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { icons, renderIcon } from './icons.mjs';
+import { OG, PIN, boards, buildBlogPins, buildPins } from './social.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(dir, '..');
@@ -149,6 +150,12 @@ if (ads.client) {
   for (const k of ['top', 'middle', 'bottom']) if (!/^\d{8,12}$/.test(ads.slots[k] || '')) problems.push(`adsense.slots.${k} must be a numeric ad unit ID`);
 }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(site.dateModified) || Number.isNaN(date.getTime())) problems.push('invalid modification date');
+// Social images are rendered once by social-images.mjs and committed; the build only publishes them.
+const pins = buildPins(pages, tools);
+const pinByPath = new Map(pins.map(pin => [pin.path, pin]));
+for (const pin of [...pins, ...buildBlogPins(pages, tools)]) for (const file of [pin.og, pin.pin].filter(Boolean)) {
+  if (!fs.existsSync(path.join(root, file))) problems.push(`missing ${file}: run node tools-src/social-images.mjs`);
+}
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 // ---- interface text
@@ -232,6 +239,7 @@ function render(map) {
     LOGO_72: site.logo.local72, LOGO_192: site.logo.local192,
     OG_IMAGE: abs(site.ogImage.url), OG_W: site.ogImage.width, OG_H: site.ogImage.height, OG_ALT: esc(site.ogImage.alt),
     TWITTER_CARD: site.ogImage.width / site.ogImage.height >= 1.5 ? 'summary_large_image' : 'summary',
+    OG_TYPE: 'website', OG_EXTRA: '', PIN_VERIFY: site.pinterestVerify ? `\n<meta name="p:domain_verify" content="${esc(site.pinterestVerify)}">` : '',
     TWITTER: site.twitter, BASE_CSS: read('css/base.css').trim(), FOOTER_POPULAR: footerPopular, AD_LOADER: adLoader,
     ROBOTS: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1', HEAD_EXTRA: '', PAGE_SCRIPTS: ''
   };
@@ -2233,6 +2241,7 @@ const SHARE_ICONS = {
   telegram: 'M21 4 3 11l6 2 2 6 3-4 5 4Z M9 13l12-9',
   facebook: 'M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z',
   x: 'M4 4l16 16M20 4 4 20',
+  pinterest: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M10 20.5l2.4-10 M9 12.8c-.9-2.7 1-4.8 3.4-4.8 2.2 0 3.6 1.5 3.6 3.4 0 2.2-1.4 3.8-3.1 3.8-.8 0-1.4-.4-1.7-1',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
   more: 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13'
 };
@@ -2243,7 +2252,8 @@ function shareBlock(p, url) {
     ['whatsapp', 'WhatsApp', `https://wa.me/?text=${msg}%20${u}`],
     ['telegram', 'Telegram', `https://t.me/share/url?url=${u}&text=${msg}`],
     ['facebook', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
-    ['x', 'X', `https://x.com/intent/post?url=${u}&text=${msg}`]
+    ['x', 'X', `https://x.com/intent/post?url=${u}&text=${msg}`],
+    ['pinterest', 'Pinterest', `https://www.pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(abs(pinByPath.get(p.path).pin))}&description=${msg}`]
   ];
   return `<section class="container share" aria-labelledby="share-h">
   <h2 id="share-h">${esc(p.shareTitle || t.SHARE_H)}</h2>
@@ -2288,6 +2298,7 @@ for (const p of pages) {
   if (p.faq) p.faq = p.faq.map(f => ({ ...f, q: fill(f.q), a: fill(f.a) }));
   const url = site.origin + p.path;
   const pageId = url + '#webpage';
+  const social = pinByPath.get(p.path);
   const alternates = Object.entries(p.alternates || {});
   const hreflang = [[p.lang === 'ms' ? 'ms-MY' : 'en-MY', p.path], ...alternates.map(([l, u]) => [l === 'ms' ? 'ms-MY' : 'en-MY', u])];
   const xDefault = p.lang === 'en' ? p.path : (p.alternates && p.alternates.en) || p.path;
@@ -2297,7 +2308,7 @@ for (const p of pages) {
     inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY', isPartOf: { '@id': site.origin + '/#website' },
     breadcrumb: { '@id': url + '#breadcrumb' }, datePublished: p.datePublished, dateModified: p.dateModified,
     author: { '@id': p.policy ? site.mainSite + '/#org' : person['@id'] }, publisher: { '@id': site.mainSite + '/#org' },
-    primaryImageOfPage: { '@type': 'ImageObject', url: abs(site.ogImage.url), width: site.ogImage.width, height: site.ogImage.height },
+    primaryImageOfPage: social ? { '@type': 'ImageObject', url: abs(social.og), width: OG.width, height: OG.height } : { '@type': 'ImageObject', url: abs(site.ogImage.url), width: site.ogImage.width, height: site.ogImage.height },
     ...(p.about ? { about: p.about.map(name => ({ '@type': 'Thing', name })) } : {}),
     ...(p.citations ? { citation: p.citations.map(c => ({ '@type': 'CreativeWork', name: c[0], url: c[1] })) } : {}),
     ...(p.app ? { mainEntity: { '@id': url + '#app' } } : {})
@@ -2305,7 +2316,7 @@ for (const p of pages) {
     '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs
   }];
   if (p.app) graph.push({
-    '@type': 'WebApplication', '@id': url + '#app', name: p.app.name, url, description: p.description,
+    '@type': 'WebApplication', '@id': url + '#app', name: p.app.name, url, description: p.description, image: abs(social.og),
     applicationCategory: p.app.category, operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
     inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY', isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'MYR' }, featureList: p.app.features,
@@ -2328,6 +2339,9 @@ for (const p of pages) {
     FAQ_HTML: faqHtml(p.faq || []), DATE_ISO: p.dateModified, DATE_TEXT: longDate(p.dateModified, p.lang),
     PAGE_SCRIPTS: (p.scripts || []).map(s => `<script src="${s}" defer></script>`).join('\n') + (p.app ? '\n' + shareScript : ''),
     ...(p.robots ? { ROBOTS: p.robots } : {}),
+    // Each tool page has its own card. og:type article also turns Pins of the page into Article rich Pins.
+    ...(social ? { OG_IMAGE: abs(social.og), OG_W: OG.width, OG_H: OG.height, OG_ALT: esc(social.alt), OG_TYPE: 'article',
+      OG_EXTRA: `<meta property="article:published_time" content="${p.datePublished}">\n<meta property="article:modified_time" content="${p.dateModified}">\n` } : {}),
     ...(p.salary ? salaryMap(p.lang) : {}),
     ...rendered
   };
@@ -2449,6 +2463,39 @@ const llms = [
 ].join('\n');
 fs.writeFileSync(path.join(pub, 'llms.txt'), llms);
 
+// ---- RSS feeds. Pinterest publishes each feed to one board, so there is one per board and language; all.xml is the general feed.
+const rssDate = d => new Date(d + 'T00:00:00+08:00').toUTCString();
+const rssItem = pin => {
+  const image = abs(pin.pin);
+  const bytes = fs.statSync(path.join(root, pin.pin)).size;
+  return `    <item>
+      <title>${esc(pin.title)}</title>
+      <link>${pin.url}</link>
+      <guid isPermaLink="true">${pin.url}</guid>
+      <description>${esc(pin.description)}</description>
+      <pubDate>${rssDate(pin.date)}</pubDate>
+      <enclosure url="${image}" length="${bytes}" type="image/jpeg"/>
+      <media:content url="${image}" medium="image" type="image/jpeg" width="${PIN.width}" height="${PIN.height}"/>
+    </item>`;
+};
+const rssFeed = (title, description, lang, items) => `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>${esc(title)}</title>
+    <link>${site.origin}/</link>
+    <description>${esc(description)}</description>
+    <language>${lang}</language>
+${[...items].sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key)).map(rssItem).join('\n')}
+  </channel>
+</rss>
+`;
+fs.mkdirSync(path.join(pub, 'feeds'), { recursive: true });
+for (const [id, board] of Object.entries(boards)) for (const lang of ['en', 'ms']) {
+  const items = pins.filter(pin => pin.board === id && pin.lang === lang);
+  if (items.length) fs.writeFileSync(path.join(pub, 'feeds', `${id}-${lang}.xml`), rssFeed(board[lang], `${board[lang]} ${lang === 'ms' ? 'daripada' : 'from'} ${site.brand} Tools.`, lang === 'ms' ? 'ms-MY' : 'en-MY', items));
+}
+fs.writeFileSync(path.join(pub, 'feeds/all.xml'), rssFeed(site.brand + ' Tools', 'Free Malaysian calculators and online tools.', 'en-MY', pins));
+
 // ---- sitemap.xml with hreflang pairs (only this host's URLs)
 const sitemapPages = [{ path: '/', dateModified: site.dateModified, alternates: {} }, ...pages.filter(p => p.sitemap !== false)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -2512,7 +2559,7 @@ const precache = [...new Set([
 const copy = (from, to = from) => fs.cpSync(path.join(root, from), path.join(pub, to), { recursive: true });
 // Vendor libraries carry their version in the file name; a clean copy drops superseded versions.
 fs.rmSync(path.join(pub, 'assets/vendor'), { recursive: true, force: true });
-['CNAME', '404.html', 'offline.html', 'assets/favicon-image', 'assets/PWA/pwa.min.js', 'assets/PWA/icons', 'assets/PWA/screenshots', 'assets/vendor'].forEach(f => copy(f));
+['CNAME', '404.html', 'offline.html', 'assets/favicon-image', 'assets/PWA/pwa.min.js', 'assets/PWA/icons', 'assets/PWA/screenshots', 'assets/vendor', 'assets/social/og', 'assets/social/pin'].forEach(f => copy(f));
 // Large libraries are cached by the worker on first use instead of on install, so they work offline afterwards
 // without making every visitor download them.
 const lazy = fs.readdirSync(path.join(root, 'assets/vendor')).filter(f => f.endsWith('.js')).map(f => '/assets/vendor/' + f);

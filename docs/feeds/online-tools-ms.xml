@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Alat Dalam Talian Percuma dan AI</title>
+    <link>https://tool.thebukitbesi.com/</link>
+    <description>Alat Dalam Talian Percuma dan AI daripada The Bukit Besi Tools.</description>
+    <language>ms-MY</language>
+    <item>
+      <title>Gambar ke Prompt AI: Tukar Foto Jadi Prompt Percuma</title>
+      <link>https://tool.thebukitbesi.com/gambar-ke-prompt/</link>
+      <guid isPermaLink="true">https://tool.thebukitbesi.com/gambar-ke-prompt/</guid>
+      <description>Muat naik gambar dan dapatkan 3 prompt AI untuk Midjourney, Stable Diffusion, ChatGPT, Flux, Veo atau Sora: subjek, gaya, cahaya, sudut kamera dan warna. Termasuk: Penerangan AI: subjek, latar, gaya, cahaya, sudut kamera, suasana dan warna; Palet warna dan nisbah aspek dibaca dalam pelayar; Tiga variasi prompt; Mod prompt gambar dan video. Percuma, tanpa daftar.</description>
+      <pubDate>Mon, 12 Oct 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://tool.thebukitbesi.com/assets/social/pin/gambar-ke-prompt.jpg" length="95234" type="image/jpeg"/>
+      <media:content url="https://tool.thebukitbesi.com/assets/social/pin/gambar-ke-prompt.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
+    <item>
+      <title>Penjana Prompt AI Percuma: Gambar dan Video (Midjourney, Veo)</title>
+      <link>https://tool.thebukitbesi.com/penjana-prompt-ai/</link>
+      <guid isPermaLink="true">https://tool.thebukitbesi.com/penjana-prompt-ai/</guid>
+      <description>Penjana prompt AI percuma untuk gambar dan video: pilih gaya, cahaya dan kamera, dapat 3 prompt sedia salin untuk Midjourney, Stable Diffusion, Flux atau Veo. Termasuk: Mod gambar dan video; Format untuk Midjourney, Stable Diffusion, ChatGPT/DALL·E, Flux, Veo, Sora, Kling dan Runway; Tiga variasi setiap prompt; Cip gaya, cahaya, kamera, suasana dan warna. Percuma, tanpa daftar.</description>
+      <pubDate>Mon, 12 Oct 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://tool.thebukitbesi.com/assets/social/pin/penjana-prompt-ai.jpg" length="105913" type="image/jpeg"/>
+      <media:content url="https://tool.thebukitbesi.com/assets/social/pin/penjana-prompt-ai.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
+  </channel>
+</rss>
