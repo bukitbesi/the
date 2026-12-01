@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-01T19:23:11.310Z",
+  "fetchedAt": "2026-12-01T19:28:31.062Z",
   "source": "JAKIM e-Solat",
   "years": {
     "2026": {
@@ -7,14 +7,14 @@
       "fromMirror": 0
     },
     "2027": {
-      "zones": 48,
+      "zones": 57,
       "fromMirror": 0
     }
   },
   "check": {
-    "month": "2026-11",
+    "month": "2026-12",
     "against": "waktusolat.app (JAKIM mirror)",
-    "days": 1800,
+    "days": 1860,
     "differences": 0
   }
 }
