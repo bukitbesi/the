@@ -12,7 +12,7 @@
   "render": "pdf",
   "shareTitle": "Share this PDF converter",
   "scripts": ["/assets/js/pdf-converter.js"],
-  "breadcrumb": [["Tools", "/"], ["Utilities", "/?cat=util#tools"], ["PDF Converter", null]],
+  "breadcrumb": [["Tools", "/"], ["Utilities", "/utilities/"], ["PDF Converter", null]],
   "about": ["PDF", "Office Open XML", "Document conversion", "Data compression"],
   "app": {
     "name": "PDF Converter",
@@ -39,7 +39,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/?cat=util#tools">Utilities</a></li><li aria-current="page">PDF Converter</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/utilities/">Utilities</a></li><li aria-current="page">PDF Converter</li></ol></nav>
   <h1>PDF Converter</h1>
   <p class="answer">This <strong>free PDF converter does {{PDF_MODES}} jobs in your browser without uploading your files</strong>: JPG to PDF, PDF to JPG, merge, split and organise pages, PDF to Word, Word to PDF and compress. JPEG photos go into PDFs byte for byte, so they lose no quality, and A4 pages are exactly 210 × 297 mm. Choose a job below and add your file.</p>
   <p class="meta"><span>Updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span><span>Files stay on your device</span><a href="#which">Which option to use</a></p>
@@ -111,6 +111,13 @@
 </div>
 {{AD_TOP}}
 <div class="container prose cv">
+  <h2 id="how">How to convert JPG to PDF</h2>
+  <ol data-howto>
+    <li><strong>Choose JPG to PDF</strong> and add your images, or drop them on the box.</li>
+    <li><strong>Set the page:</strong> page size (A4, Letter or the size of each image), orientation, margin, and whether each image fits the page or fills it.</li>
+    <li><strong>Press Convert</strong> and download the PDF. It is made in your browser, so the images are never uploaded.</li>
+  </ol>
+
   <h2 id="which">Which option to use</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="modes-cap">
     <table class="data text"><caption id="modes-cap">What each job does and keeps</caption>

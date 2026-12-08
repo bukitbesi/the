@@ -12,7 +12,7 @@
   "render": "words",
   "shareTitle": "Share this word counter",
   "scripts": ["/assets/js/word-counter.js"],
-  "breadcrumb": [["Tools", "/"], ["Content Tools", "/?cat=content#tools"], ["Word Counter", null]],
+  "breadcrumb": [["Tools", "/"], ["Content Tools", "/content-tools/"], ["Word Counter", null]],
   "about": ["Word count", "Readability", "Flesch–Kincaid readability tests", "Keyword density", "Search engine optimization"],
   "app": {
     "name": "Word Counter",
@@ -39,7 +39,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/?cat=content#tools">Content Tools</a></li><li aria-current="page">Word Counter</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/content-tools/">Content Tools</a></li><li aria-current="page">Word Counter</li></ol></nav>
   <h1>Word Counter</h1>
   <p class="answer">Paste or type your text and this <strong>word counter shows words, characters, sentences, reading time and keyword density as you type</strong>, plus a Flesch readability score and how much room you have left on X, Instagram and YouTube. The sample below has <strong>{{WC_WORDS}} words and {{WC_CHARS}} characters</strong>, about {{WC_READ}} to read. Nothing is uploaded.</p>
   <p class="meta"><span>Updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span><span>Rules verified {{WC_VERIFIED}}</span><a href="#density">Keyword density</a></p>

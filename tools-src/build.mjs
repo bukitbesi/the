@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { statePages as solatStatePages, stateMap, solatStates } from './solat-states.mjs';
 import { batch13 } from './batch13.mjs';
 import { batch14 } from './batch14.mjs';
@@ -146,6 +147,129 @@ const pages = fs.readdirSync(path.join(dir, 'pages')).filter(f => f.endsWith('.h
 });
 // Waktu solat state pages are generated from JAKIM's zones (tools-src/solat-states.mjs).
 pages.push(...solatStatePages('2026-10-18', new Date(Date.parse(JSON.parse(read('gold-data.json')).fetchedAt) + 8 * 3600e3).toISOString().slice(0, 10)));
+
+const CAT_ICON = {
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/>',
+  dev: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/>',
+  seo: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11.5l2 2 3-4"/>',
+  content: '<path d="M5 4h14M5 9h14M5 14h9M5 19h6"/>',
+  design: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.5"/>',
+  ai: '<path d="M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6"/>',
+  util: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'
+};
+const catSvg = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[c] || CAT_ICON.util}</svg>`;
+const CAT_MS = { dev: 'Alat Pembangun', seo: 'Alat SEO', content: 'Alat Kandungan', design: 'Alat Reka Bentuk', ai: 'Alat AI', util: 'Utiliti', calc: 'Kalkulator' };
+// ---- tool cards: the title link is the card's only anchor and covers the whole card (.card-link::after).
+// Bilingual tools carry an EN | BM pill instead of repeating "English and Bahasa Melayu." in every description.
+const pill = '<p class="langs"><span aria-hidden="true">EN | BM</span><span class="sr-only">English and Bahasa Melayu</span></p>';
+const toolCard = (t, { name = t.name, desc = t.desc, url = local(t.url) } = {}) => {
+  const tag = t.badge ? `<span class="tag ${t.badge}">${t.badge}</span>` : '';
+  return `      <li class="card" data-cat="${t.cat}"><span class="ic t-${t.cat}" data-icon="${t.icon}" aria-hidden="true">${renderIcon(t.icon)}</span>${tag}<h3><a class="card-link" href="${esc(url)}">${esc(name)}</a></h3><p>${esc(desc)}</p>${t.pair ? pill : ''}</li>`;
+};
+
+// ---- category hubs: one static, crawlable page per live category (slug, title and intro in site.json).
+const hubPath = c => '/' + site.categories[c].slug + '/';
+// "SEO Tools" -> "SEO tools": lower case for running text, keeping acronyms.
+const lowerLabel = c => site.categories[c].label.split(' ').map(w => w === w.toUpperCase() ? w : w.toLowerCase()).join(' ');
+const hubCard = (c, label = site.categories[c].label, blurb = site.categories[c].blurb, count = byCat(c).length, href = hubPath(c)) =>
+  `      <li class="card hub" data-cat="${c}"><span class="ic t-${c}" aria-hidden="true">${catSvg(c)}</span><h3><a class="card-link" href="${href}">${esc(label)}</a></h3><p>${esc(blurb)}</p><small>${count} ${count === 1 ? 'tool' : 'tools'}</small></li>`;
+const pageDate = t => (pages.find(p => p.path === local(t.url)) || {}).dateModified || '';
+for (const c of liveCats) {
+  const h = site.categories[c], list = [...byCat(c)].sort((a, b) => (a.flagship || 99) - (b.flagship || 99)), n = list.length, noun = lowerLabel(c);
+  if (!/^[a-z0-9-]+$/.test(h.slug || '') || !h.title || !h.description || !h.h1 || !(h.intro || []).length) throw new Error(`Category ${c} needs slug, title, description, h1 and intro in site.json`);
+  pages.push({
+    file: null, hub: c, cat: c, path: hubPath(c), lang: 'en', title: h.title, description: h.description,
+    datePublished: '2026-12-08', dateModified: [site.dateModified, ...list.map(pageDate)].filter(Boolean).sort().pop(),
+    breadcrumb: [['Tools', '/'], [h.label, null]], schemaType: 'CollectionPage', about: [h.label],
+    itemList: list.map(t => ({ name: t.name, description: t.desc, url: t.url })), css: ['head.css', 'cards.css', 'hub.css'],
+    body: `<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li aria-current="page">${esc(h.label)}</li></ol></nav>
+  <h1>${esc(h.h1)}</h1>
+  <p class="answer">${esc(h.intro[0])}</p>
+  <p class="meta"><span>${n} free ${n === 1 ? 'tool' : 'tools'}</span><span>Updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span></p>
+</div>
+</div>
+<section class="section alt" aria-labelledby="list-h">
+  <div class="container">
+    <h2 id="list-h">All ${n} ${esc(noun)}</h2>
+    <ul class="grid">
+${list.map(t => toolCard(t)).join('\n')}
+    </ul>
+  </div>
+</section>
+{{AD_MIDDLE}}
+<section class="section cv" aria-labelledby="about-h">
+  <div class="container hub-about">
+    <h2 id="about-h">About these ${esc(noun)}</h2>
+${h.intro.slice(1).map(para => `    <p>${esc(para)}</p>`).join('\n')}
+  </div>
+</section>
+<section class="section alt cv" aria-labelledby="more-h">
+  <div class="container">
+    <h2 id="more-h">Other categories</h2>
+    <ul class="grid">
+${liveCats.filter(o => o !== c).map(o => hubCard(o)).join('\n')}
+    </ul>
+  </div>
+</section>
+{{AD_BOTTOM}}`
+  });
+}
+// ---- /ms/: the Bahasa Melayu directory hub, paired with / by hreflang. It lists the Malay page of every tool that has
+// one (the record itself when it is a Malay page, otherwise its "pair"), grouped by category, plus the courier pages.
+const msPageOf = t => {
+  if (!t.url.startsWith(site.origin + '/')) return null;
+  const p = pages.find(x => x.path === (t.lang === 'ms' ? local(t.url) : t.pair ? '/' + t.pair + '/' : ''));
+  return p && p.lang === 'ms' && p.app ? p : null;
+};
+{
+  const h = site.msHub;
+  // Calculators first: they are what most Malay-language visitors come for.
+  const groups = [...liveCats].sort((x, y) => (y === 'calc') - (x === 'calc')).map(c => [c, byCat(c).map(t => [t, msPageOf(t)]).filter(([, p]) => p)]).filter(([, l]) => l.length);
+  const parcel = tools.find(t => t.icon === 'parcel-tracking-malaysia');
+  const couriers = pages.filter(p => p.family && p.lang === 'ms' && p.app);
+  const msCard = (t, p) => toolCard(t, { name: p.app.name, desc: p.description, url: p.path });
+  const total = groups.reduce((n, [, l]) => n + l.length, 0);
+  pages.push({
+    file: null, msHub: true, path: h.path, lang: 'ms', alternates: { en: '/' }, title: h.title, description: h.description,
+    datePublished: '2026-12-08', dateModified: [site.dateModified, ...groups.flatMap(([, l]) => l.map(([, p]) => p.dateModified))].sort().pop(),
+    breadcrumb: [['Alat', '/'], ['Bahasa Melayu', null]], schemaType: 'CollectionPage', about: ['Kalkulator Malaysia', 'Alat dalam talian percuma'],
+    itemList: groups.flatMap(([, l]) => l.map(([t, p]) => ({ name: p.app.name, description: p.description, url: site.origin + p.path }))),
+    css: ['head.css', 'cards.css', 'hub.css'],
+    body: `<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li aria-current="page">Bahasa Melayu</li></ol></nav>
+  <h1>${esc(h.h1)}</h1>
+  <p class="answer">${esc(h.intro[0])}</p>
+  <p class="meta"><span>${total} alat dalam Bahasa Melayu</span><span>Dikemas kini <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span><a href="/" hreflang="en" lang="en">Read in English</a></p>
+</div>
+</div>
+${groups.map(([c, l], i) => `<section class="section${i % 2 ? '' : ' alt'}${i ? ' cv' : ''}" aria-labelledby="ms-${c}-h">
+  <div class="container">
+    <h2 id="ms-${c}-h">${esc(CAT_MS[c])} (${l.length})</h2>
+    <ul class="grid">
+${l.map(([t, p]) => msCard(t, p)).join('\n')}
+    </ul>
+  </div>
+</section>${i === 0 ? '\n{{AD_MIDDLE}}' : ''}`).join('\n')}
+${couriers.length && parcel ? `<section class="section cv" aria-labelledby="ms-kurier-h">
+  <div class="container">
+    <h2 id="ms-kurier-h">Semakan kurier (${couriers.length})</h2>
+    <ul class="grid">
+${couriers.map(p => msCard(parcel, p)).join('\n')}
+    </ul>
+  </div>
+</section>` : ''}
+<section class="section alt cv" aria-labelledby="about-h">
+  <div class="container hub-about">
+    <h2 id="about-h">Tentang alat ini</h2>
+${h.intro.slice(1).map(para => `    <p>${esc(para)}</p>`).join('\n')}
+  </div>
+</section>
+{{AD_BOTTOM}}`
+  });
+}
 const pageByPath = new Map(pages.map(p => [p.path, p]));
 
 // ---- validate inputs
@@ -158,11 +282,20 @@ catalog.forEach(t => {
   if (typeof t.live !== 'boolean') problems.push(`missing live status on ${t.name}`);
   if (t.live && !Object.hasOwn(icons, t.icon)) problems.push(`missing SVG icon on ${t.name}`);
   if (t.live && t.url.startsWith(site.origin) && !pageByPath.has(local(t.url))) problems.push(`no page source for ${t.url}`);
+  if (!['en', 'ms'].includes(t.lang)) problems.push(`lang must be "en" or "ms" on ${t.name}`);
+  if (!Array.isArray(t.tags) || t.tags.length < 3 || t.tags.length > 6 || t.tags.some(g => !/^[a-z0-9-]+$/.test(g))) problems.push(`tags must be 3-6 lowercase keywords on ${t.name}`);
+  if (/ (English and Bahasa Melayu|Bahasa Melayu and English)\.$/.test(t.desc)) problems.push(`drop the language suffix from desc on ${t.name}; the EN | BM pill comes from "pair"`);
+  if (t.live && t.pair) {
+    const own = pageByPath.get(local(t.url)), other = pageByPath.get('/' + t.pair + '/');
+    if (!own || own.lang !== t.lang) problems.push(`lang does not match the page on ${t.name}`);
+    if (!other || !Object.values(own?.alternates || {}).includes(other.path)) problems.push(`pair must be the hreflang counterpart of ${t.url}`);
+  }
 });
 pages.forEach(p => {
   if (!/^\/[a-z0-9-]+\/$/.test(p.path)) problems.push(`page path must look like /slug/: ${p.path}`);
   if (!['en', 'ms'].includes(p.lang)) problems.push(`unsupported language on ${p.path}`);
   for (const alt of Object.values(p.alternates || {})) {
+    if (p.msHub && alt === '/') continue; // / is rendered separately and links back to /ms/
     const other = pageByPath.get(alt);
     if (!other || !Object.values(other.alternates || {}).includes(p.path)) problems.push(`hreflang pair must be reciprocal: ${p.path} <-> ${alt}`);
   }
@@ -175,6 +308,18 @@ pages.forEach(p => {
 if (new Set(catalog.map(t => t.url)).size !== catalog.length) problems.push('duplicate tool URLs');
 const froms = pages.flatMap(redirectsOf).map(r => r.from);
 if (new Set(froms).size !== froms.length) problems.push('two pages share one bloggerFrom URL');
+// Editorial silo: an optional blog guide per tool. It must be a real post on the main site, never one of the old
+// tool URLs that the blog redirects back here (that would loop).
+catalog.forEach(t => {
+  if (!t.blogUrl && !t.blogTitle) return;
+  if (!t.blogUrl || !t.blogTitle) problems.push(`blogUrl and blogTitle go together on ${t.name}`);
+  else if (!new RegExp('^' + site.mainSite.replace(/\./g, '\\.') + '/\\d{4}/\\d{2}/[a-z0-9-]+\\.html$').test(t.blogUrl)) problems.push(`blogUrl must be a ${site.mainSite}/yyyy/mm/post.html URL on ${t.name}`);
+  else if (froms.includes(t.blogUrl)) problems.push(`blogUrl redirects back to this site on ${t.name}`);
+});
+catalog.filter(t => t.featured).forEach(t => {
+  const f = t.featured;
+  if (!t.live || !t.url.startsWith(site.origin) || !Number.isInteger(f.rank) || (f.months && !f.months.every(m => Number.isInteger(m) && m >= 1 && m <= 12))) problems.push(`featured needs a live tool on this host, an integer rank and months 1-12 on ${t.name}`);
+});
 if (!tools.length) problems.push('no live tools to publish');
 if (new Set(tools.map(t => t.icon)).size !== tools.length) problems.push('published tools must have their own icon');
 if (new URL(site.origin).origin !== site.origin) problems.push('origin must be an origin without a trailing slash');
@@ -212,7 +357,6 @@ const T = {
     TRUST_1: 'Percuma, tanpa daftar', TRUST_2: 'Kadar disemak dengan sumber rasmi Malaysia', TRUST_3: 'Boleh dipasang sebagai aplikasi dan berfungsi luar talian'
   }
 };
-const CAT_MS = { dev: 'Alat Pembangun', seo: 'Alat SEO', content: 'Alat Kandungan', design: 'Alat Reka Bentuk', ai: 'Alat AI', util: 'Utiliti', calc: 'Kalkulator' };
 const catLabel = (c, lang) => lang === 'ms' ? CAT_MS[c] || site.categories[c].label : site.categories[c].label;
 
 // ---- AdSense: three manual responsive units. The library loads on the visitor's first
@@ -264,27 +408,18 @@ const CAT_SHORT = {
   en: { calc: 'Calculators', dev: 'Developer', seo: 'SEO', content: 'Content', design: 'Design', ai: 'AI', util: 'Utilities' },
   ms: { calc: 'Kalkulator', dev: 'Pembangun', seo: 'SEO', content: 'Kandungan', design: 'Reka bentuk', ai: 'AI', util: 'Utiliti' }
 };
-const CAT_ICON = {
-  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/>',
-  dev: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/>',
-  seo: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11.5l2 2 3-4"/>',
-  content: '<path d="M5 4h14M5 9h14M5 14h9M5 19h6"/>',
-  design: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.5"/>',
-  ai: '<path d="M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6"/>',
-  util: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'
-};
-const catSvg = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[c] || CAT_ICON.util}</svg>`;
-const catHref = (c, home) => home ? '#tools' : `/?cat=${c}#tools`;
+// Category links are real hub URLs everywhere, so crawlers and visitors without JavaScript reach every tool.
+const catHref = c => hubPath(c);
+const here = (c, canonical) => canonical === site.origin + hubPath(c) ? ' aria-current="page"' : '';
 const localTools = tools.filter(t => t.url.startsWith(site.origin + '/'));
 const popular = [...new Set([...tools.filter(t => t.badge === 'popular' || t.badge === 'hot'), ...localTools])].slice(0, 8);
 const footerPopular = popular.map(t => `          <li><a href="${esc(local(t.url))}"><i class="dot t-${t.cat}" aria-hidden="true"></i>${esc(t.name)}</a></li>`).join('\n');
-// On the home page category links filter in place; elsewhere they open the home page pre-filtered.
-const footerCats = (lang, home) => liveCats.map(c =>
-  `          <li><a href="${catHref(c, home)}" data-filter="${c}"><i class="dot t-${c}" aria-hidden="true"></i>${esc(catLabel(c, lang))}<small>${byCat(c).length}</small></a></li>`).join('\n');
-const navCats = (lang, home, current) => liveCats.map(c =>
-  `      <a href="${catHref(c, home)}" data-filter="${c}"${c === current ? ' class="on"' : ''}>${esc(CAT_SHORT[lang][c])}</a>`).join('\n');
-const menuCats = (lang, home) => liveCats.map(c =>
-  `        <li><a href="${catHref(c, home)}" data-filter="${c}"><span class="mi t-${c}">${catSvg(c)}</span>${esc(CAT_SHORT[lang][c])}<small>${byCat(c).length}</small></a></li>`).join('\n');
+const footerCats = (lang, canonical) => liveCats.map(c =>
+  `          <li><a href="${catHref(c)}"${here(c, canonical)}><i class="dot t-${c}" aria-hidden="true"></i>${esc(catLabel(c, lang))}<small>${byCat(c).length}</small></a></li>`).join('\n');
+const navCats = (lang, canonical, current) => liveCats.map(c =>
+  `      <a href="${catHref(c)}"${c === current ? ' class="on"' : ''}${here(c, canonical)}>${esc(CAT_SHORT[lang][c])}</a>`).join('\n');
+const menuCats = (lang, canonical) => liveCats.map(c =>
+  `        <li><a href="${catHref(c)}"${here(c, canonical)}><span class="mi t-${c}">${catSvg(c)}</span>${esc(CAT_SHORT[lang][c])}<small>${byCat(c).length}</small></a></li>`).join('\n');
 const menuPopular = popular.slice(0, 6).map(t => `        <li><a href="${esc(local(t.url))}">${esc(t.name)}</a></li>`).join('\n');
 const SOCIAL = [
   ['X', 'https://x.com/' + site.twitter.replace('@', ''), '<path d="M4 4l16 16M20 4 4 20" />'],
@@ -297,8 +432,11 @@ const faqSchema = (faq, id, pageId) => ({
   '@type': 'FAQPage', '@id': id, isPartOf: { '@id': pageId },
   mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
 });
+// One brand entity across both hosts: the @id the blog (www) declares, so search engines and LLMs merge the two graphs.
+const orgId = site.mainSite + '/#organization';
+const blogSiteId = site.mainSite + '/#website';
 const organization = {
-  '@type': 'Organization', '@id': site.mainSite + '/#org', name: site.brand, url: site.mainSite + '/',
+  '@type': 'Organization', '@id': orgId, name: site.brand, url: site.mainSite + '/',
   logo: { '@type': 'ImageObject', url: abs(site.logo.local512), width: 512, height: 512 },
   sameAs: [`https://x.com/${site.twitter.replace('@', '')}`],
   publishingPrinciples: site.origin + '/about/#method'
@@ -307,14 +445,16 @@ const byline = p => p.body.replace(/(<p class="meta"><span>[\s\S]*?<\/span>)/, `
 // The named person who builds and verifies the calculators (E-E-A-T); tool pages credit them as author.
 const person = {
   '@type': 'Person', '@id': site.mainSite + '/p/about.html#person', name: site.author.name, alternateName: site.author.alternateName, url: site.mainSite + '/p/about.html', jobTitle: site.author.jobTitle,
-  worksFor: { '@id': site.mainSite + '/#org' }, sameAs: [site.origin + site.author.path, 'https://www.linkedin.com/in/bukitbesi/', 'https://x.com/bukitbesiblog', 'https://instagram.com/bukitbesi'],
+  worksFor: { '@id': orgId }, sameAs: [site.origin + site.author.path, 'https://www.linkedin.com/in/bukitbesi/', 'https://x.com/bukitbesiblog', 'https://instagram.com/bukitbesi'],
   knowsAbout: ['Malaysian personal finance calculators', 'Malaysian tax and payroll rules', 'Islamic inheritance (faraid) and zakat calculation', 'Web development']
 };
 organization.founder = { '@id': person['@id'] };
 const website = {
   '@type': 'WebSite', '@id': site.origin + '/#website', url: site.origin + '/', name: site.brand + ' Tools',
   alternateName: ['Bukit Besi Tools', 'The Bukit Besi free online tools'],
-  inLanguage: ['en', 'ms'], publisher: { '@id': site.mainSite + '/#org' }
+  inLanguage: ['en', 'ms'], publisher: { '@id': orgId },
+  // The tools subdomain is a section of the main editorial site.
+  isPartOf: { '@id': blogSiteId }
 };
 const ldJson = graph => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 
@@ -329,8 +469,8 @@ function render(map) {
   };
   const lang = map.LANG;
   const all = { ...shared, ...Object.fromEntries(Object.entries(T[lang]).map(([k, v]) => ['T_' + k, v])),
-    FOOTER_CATS: footerCats(lang, map.CANONICAL === site.origin + '/'), MENU_CATS: menuCats(lang, map.CANONICAL === site.origin + '/'), MENU_POPULAR: menuPopular,
-    FOOTER_SOCIAL: footerSocial, NAV: navCats(lang, map.CANONICAL === site.origin + '/', map.CAT), HEADER_CTA: '', AD_TOP: adUnit('top', lang), AD_MIDDLE: adUnit('middle', lang), AD_BOTTOM: adUnit('bottom', lang),
+    FOOTER_CATS: footerCats(lang, map.CANONICAL), MENU_CATS: menuCats(lang, map.CANONICAL), MENU_POPULAR: menuPopular,
+    FOOTER_SOCIAL: footerSocial, NAV: navCats(lang, map.CANONICAL, map.CAT), HEADER_CTA: '', AD_TOP: adUnit('top', lang), AD_MIDDLE: adUnit('middle', lang), AD_BOTTOM: adUnit('bottom', lang),
     OG_LOCALE: T[lang].OG_LOCALE, ...map };
   // Two passes: MAIN may itself contain placeholders.
   let html = layout.replace('{{MAIN}}', all.MAIN);
@@ -341,17 +481,18 @@ function render(map) {
   return html;
 }
 
-// ---- home page
+// ---- home page: a curated grid of flagship tools (tools.json "flagship" rank) plus one card per category hub,
+// so link equity goes to the hubs and the most-used tools instead of being split across every tool.
 const homeTitle = 'Free Online Tools, AI & Calculators';
 const homeDescription = `${tools.length} free online tools for code, SEO, writing, images and AI, plus Malaysian salary, zakat and BMI calculators. No signup needed.`;
-const chips = [`      <button type="button" class="chip" data-filter="all" aria-pressed="true">All<small>${tools.length}</small></button>`]
+const flagship = tools.filter(t => Number.isInteger(t.flagship)).sort((a, b) => a.flagship - b.flagship);
+if (flagship.length !== 18 || new Set(flagship.map(t => t.flagship)).size !== 18) { console.error('tools.json needs 18 live tools with distinct "flagship" ranks 1-18'); process.exit(1); }
+// Chips are links to the hubs; on the home page a click filters the curated grid in place instead (progressive enhancement).
+const chips = [`      <a class="chip" href="#tools" data-filter="all" aria-current="true">All<small>${flagship.length}</small></a>`]
   .concat(liveCats.map(c =>
-    `      <button type="button" class="chip" data-filter="${c}" aria-pressed="false">${esc(site.categories[c].label)}<small>${byCat(c).length}</small></button>`)).join('\n');
-const cards = tools.map(t => {
-  const tag = t.badge ? `<span class="tag ${t.badge}">${t.badge}</span>` : '';
-  return `      <li class="card" data-cat="${t.cat}"><span class="ic t-${t.cat}" data-icon="${t.icon}" aria-hidden="true">${renderIcon(t.icon)}</span>${tag}<h3><a class="card-link" href="${esc(local(t.url))}">${esc(t.name)}</a></h3><p>${esc(t.desc)}</p><span class="go" aria-hidden="true">Use tool &rarr;</span></li>`;
-}).join('\n');
-const categoryBlocks = liveCats.map(c => `      <article class="panel"><h3>${esc(site.categories[c].label)} (${byCat(c).length})</h3><p>${esc(site.categories[c].blurb)}</p><p>${byCat(c).map(t => esc(t.name)).join(', ')}.</p><a class="more" href="#tools" data-filter="${c}">Show ${esc(site.categories[c].label.toLowerCase())}</a></article>`).join('\n');
+    `      <a class="chip" href="${hubPath(c)}" data-filter="${c}" data-label="${esc(lowerLabel(c))}" data-count="${byCat(c).length}">${esc(site.categories[c].label)}<small>${byCat(c).length}</small></a>`)).join('\n');
+const cards = flagship.map(t => toolCard(t)).join('\n');
+const categoryBlocks = liveCats.map(c => hubCard(c)).join('\n');
 const homeGraph = [
   organization, { ...website, description: homeDescription },
   {
@@ -359,39 +500,50 @@ const homeGraph = [
     description: homeDescription, inLanguage: 'en', isAccessibleForFree: true,
     isPartOf: { '@id': site.origin + '/#website' },
     primaryImageOfPage: { '@type': 'ImageObject', url: abs(site.ogImage.url), width: site.ogImage.width, height: site.ogImage.height },
-    dateModified: site.dateModified, author: { '@id': site.mainSite + '/#org' },
+    dateModified: site.dateModified, author: { '@id': orgId },
     audience: { '@type': 'Audience', audienceType: 'Developers, bloggers, content creators and Malaysian users' },
     about: liveCats.map(c => ({ '@type': 'Thing', name: site.categories[c].label, description: site.categories[c].blurb })),
+    hasPart: liveCats.map(c => ({ '@type': 'CollectionPage', '@id': site.origin + hubPath(c) + '#webpage', url: site.origin + hubPath(c), name: site.categories[c].title })),
     mainEntity: { '@id': site.origin + '/#toollist' }
   },
   {
-    '@type': 'ItemList', '@id': site.origin + '/#toollist', name: `${site.brand} free online tools`, numberOfItems: tools.length,
-    itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, description: t.desc, url: t.url }))
+    '@type': 'ItemList', '@id': site.origin + '/#toollist', name: `${site.brand} most-used free tools`, numberOfItems: flagship.length,
+    itemListElement: flagship.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, description: t.desc, url: t.url }))
   },
   faqSchema(site.faq, site.origin + '/#faq', site.origin + '/#webpage')
 ];
 const homeHtml = render({
   LANG: 'en', TITLE: esc(homeTitle + ' | ' + site.brand), DESCRIPTION: esc(homeDescription), CANONICAL: site.origin + '/',
-  HREFLANG: `<link rel="alternate" hreflang="en" href="${site.origin}/">\n<link rel="alternate" hreflang="x-default" href="${site.origin}/">`,
-  JSONLD: ldJson(homeGraph), PAGE_CSS: read('css/home.css').trim(), HEAD_EXTRA: '<noscript><style>.chips{display:none}</style></noscript>',
-  MAIN: read('home.html'), COUNT: tools.length, CAT_COUNT: liveCats.length, DATE_ISO: site.dateModified,
+  // / and /ms/ are the English and Malay directory hubs.
+  HREFLANG: `<link rel="alternate" hreflang="en-MY" href="${site.origin}/">\n<link rel="alternate" hreflang="ms-MY" href="${site.origin}${site.msHub.path}">\n<link rel="alternate" hreflang="x-default" href="${site.origin}/">`,
+  HEADER_CTA: `    <a href="${site.msHub.path}" class="btn ghost sm lang" hreflang="ms" lang="ms">BM<span class="sr-only"> – Baca dalam Bahasa Melayu</span></a>`,
+  JSONLD: ldJson(homeGraph), PAGE_CSS: read('css/home.css').trim() + '\n' + read('css/cards.css').trim(),
+  MAIN: read('home.html'), COUNT: tools.length, CAT_COUNT: liveCats.length, FLAGSHIP_COUNT: flagship.length, DATE_ISO: site.dateModified,
   DATE_TEXT: longDate(site.dateModified, 'en'), CHIPS: chips, CARDS: cards, CATEGORY_BLOCKS: categoryBlocks, FAQ_HTML: faqHtml(site.faq),
   PAGE_SCRIPTS: `<script>
 (function(){
-  var chips=document.querySelectorAll(".chip"),items=document.querySelectorAll("#toolsGrid>li"),st=document.getElementById("filterStatus");
-  function apply(f){
-    var n=0,i;
+  var chips=document.querySelectorAll(".chip"),items=document.querySelectorAll("#toolsGrid>li"),st=document.getElementById("filterStatus"),more=document.getElementById("hubMore");
+  var allHref=more.getAttribute("href"),allText=more.textContent;
+  function apply(chip){
+    var f=chip.getAttribute("data-filter"),n=0,i;
     for(i=0;i<items.length;i++){var show=f==="all"||items[i].getAttribute("data-cat")===f;items[i].hidden=!show;if(show)n++}
-    for(i=0;i<chips.length;i++)chips[i].setAttribute("aria-pressed",chips[i].getAttribute("data-filter")===f?"true":"false");
+    for(i=0;i<chips.length;i++){if(chips[i]===chip)chips[i].setAttribute("aria-current","true");else chips[i].removeAttribute("aria-current")}
+    if(f==="all"){more.setAttribute("href",allHref);more.textContent=allText}
+    else{more.setAttribute("href",chip.getAttribute("href"));more.textContent="See all "+chip.getAttribute("data-count")+" "+chip.getAttribute("data-label")+" \u2192"}
     st.textContent=n+" tools shown";
+    return n;
   }
   document.addEventListener("click",function(e){
-    var t=e.target.closest&&e.target.closest("[data-filter]");
-    if(t)apply(t.getAttribute("data-filter"));
+    var c=e.target.closest&&e.target.closest(".chip[data-filter]");
+    // New-tab clicks, and categories with no featured tool here, open the hub page as a normal link.
+    if(!c||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+    var f=c.getAttribute("data-filter");
+    if(f!=="all"&&!document.querySelector('#toolsGrid>li[data-cat="'+f+'"]'))return;
+    e.preventDefault();apply(c);
   });
-  // Footer and other pages link to /#tools with a category; apply it on arrival.
-  var q=/[?&]cat=([a-z]+)/.exec(location.search);
-  if(q&&document.querySelector('.chip[data-filter="'+q[1]+'"]'))apply(q[1]);
+  // Old links (/?cat=calc#tools) open the category hub.
+  var q=/[?&]cat=([a-z]+)/.exec(location.search),c=q&&document.querySelector('.chip[data-filter="'+q[1]+'"]');
+  if(c&&q[1]!=="all")location.replace(c.getAttribute("href"));
 })();
 </script>`
 });
@@ -2924,6 +3076,69 @@ Object.assign(RENDERERS, b18.renderers);
 const b19 = batch19({ require, esc, longDate });
 Object.assign(RENDERERS, b19.renderers);
 
+// ---- Related tools: a tag graph computed at build time. Every tool page links the 6 most similar tools in its own
+// language (same language is required; then shared tags ×3 and same category ×2), so bilingual pairs stay in their
+// language cluster and no tool page is left without internal links.
+const toolPages = new Map(); // record -> { en, ms } pages
+for (const t of tools.filter(t => t.url.startsWith(site.origin + '/'))) {
+  const own = pageByPath.get(local(t.url)), other = t.pair ? pageByPath.get('/' + t.pair + '/') : null;
+  toolPages.set(t, { [own.lang]: own, ...(other ? { [other.lang]: other } : {}) });
+}
+const recordOfPage = new Map();
+for (const [t, byLang] of toolPages) for (const pg of Object.values(byLang)) recordOfPage.set(pg, t);
+const recordBySlug = slug => tools.find(t => local(t.url) === '/' + slug + '/');
+// Pages outside the catalog belong to a parent tool: courier pages ("family") and the state prayer time pages.
+const parentOf = p => p.family ? recordBySlug(p.family) : p.solatState ? recordBySlug('waktu-solat') : null;
+function relatedFor(p, limit = 6) {
+  const own = recordOfPage.get(p), parent = own ? null : parentOf(p), base = own || parent;
+  if (!base) return [];
+  const scored = [];
+  for (const [t, byLang] of toolPages) {
+    const target = byLang[p.lang];
+    if (!target || target === p || t === own) continue;
+    // A page already linking the tool in its own text gets a different suggestion instead.
+    if (p.body.includes(`href="${target.path}"`)) continue;
+    const shared = t.tags.filter(g => base.tags.includes(g)).length;
+    const score = (t === parent ? 100 : 0) + shared * 3 + (t.cat === base.cat ? 2 : 0);
+    scored.push({ t, target, score });
+  }
+  const rank = x => (x.t.flagship || 99);
+  scored.sort((a, b) => b.score - a.score || rank(a) - rank(b) || tools.indexOf(a.t) - tools.indexOf(b.t));
+  // Similar tools first; small language clusters are topped up to 4 with the most-used tools in that language.
+  const similar = scored.filter(x => x.score > 0).slice(0, limit);
+  return similar.length >= 4 ? similar : similar.concat(scored.filter(x => x.score === 0).slice(0, 4 - similar.length));
+}
+// ---- Editorial silo: a tool with "blogUrl" gets a guide card right below its calculator, pointing to the full guide on
+// the main blog (written in Bahasa Melayu). The blog links back to the tools from its own posts and from featured.json.
+const GUIDE = {
+  en: { h: 'Full guide and latest dates', note: 'On The Bukit Besi blog, in Bahasa Melayu' },
+  ms: { h: 'Panduan Lengkap & Tarikh Terkini', note: 'Di blog The Bukit Besi' }
+};
+function withGuide(body, p) {
+  const t = recordOfPage.get(p);
+  if (!t || !t.blogUrl) return body;
+  const g = GUIDE[p.lang], at = body.indexOf('{{AD_TOP}}', body.indexOf('class="calc'));
+  if (at < 0) throw new Error(`No {{AD_TOP}} after the calculator on ${p.path} for the blog guide card`);
+  const card = `<aside class="container guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">${esc(g.h)}</h2>
+  <p><a href="${esc(t.blogUrl)}"${p.lang === 'ms' ? '' : ' hreflang="ms" lang="ms"'}>${esc(t.blogTitle)}</a></p>
+  <p class="guide-note">${esc(g.note)}</p>
+</aside>
+`;
+  return body.slice(0, at) + card + body.slice(at);
+}
+const RELATED_H = { en: 'More tools like this', ms: 'Alat lain yang serupa' };
+function relatedBlock(p) {
+  const list = relatedFor(p);
+  if (!list.length) return '';
+  return `<section class="container prose related-tools" aria-labelledby="related-heading">
+  <h2 id="related-heading">${RELATED_H[p.lang]}</h2>
+  <div class="related">
+${list.map(({ t, target }) => `    <a href="${target.path}">${esc(target.app ? target.app.name : t.name)}<small>${esc(catLabel(t.cat, p.lang))}</small></a>`).join('\n')}
+  </div>
+</section>`;
+}
+
 // ---- Share: plain links to each network (no third-party scripts), copy link, and the device share sheet
 // where supported. "Share result" shares the current URL, whose hash holds the calculator inputs.
 const SHARE_ICONS = {
@@ -2971,81 +3186,11 @@ const shareScript = `<script>
 // Page hero images carry Google's image licence properties; the same rights are embedded in the file as IPTC.
 const heroImage = img => ({
   '@type': 'ImageObject', '@id': abs(img.url) + '#image', url: abs(img.url), contentUrl: abs(img.url), width: img.width, height: img.height,
-  caption: img.caption, description: img.alt, creditText: site.brand, creator: { '@id': site.mainSite + '/#org' },
+  caption: img.caption, description: img.alt, creditText: site.brand, creator: { '@id': orgId },
   copyrightNotice: `© ${img.year} ${site.brand}`, license: site.origin + '/terms/#images', acquireLicensePage: site.origin + '/contact/'
 });
 
-// ---- content pages
-const outputs = new Map([['/', homeHtml]]);
-for (const p of pages) {
-  // The gold price pages change every day with the price.
-  if (p.render === 'goldprice' && goldDate) p.dateModified = goldDate;
-  // The mas kahwin pages quote today's gold value.
-  if (['maskahwin', 'rahnu', 'umur', 'bersalin', 'solar', 'saman'].includes(p.render) || (p.render === 'fx' && fxData.date > p.dateModified) && goldDate > p.dateModified) p.dateModified = goldDate;
-  if (p.render === 'ev' && [fuelLatest.date, goldDate].sort().pop() > p.dateModified) p.dateModified = [fuelLatest.date, goldDate].sort().pop();
-  // The fuel pages change every week with the prices.
-  if (p.render === 'fuel' && fuelLatest.date > p.dateModified) p.dateModified = fuelLatest.date;
-  // The Hijri pages show "today" and the next Islamic dates; they move with the daily gold rebuild (deterministic per commit).
-  // The prayer time pages show today's times.
-  if (p.render === 'solat' || p.render === 'solatState') p.dateModified = solatDay;
-  if (p.render === 'hijri') p.dateModified = [p.dateModified, goldDate, fuelLatest.date].filter(Boolean).sort().pop();
-  // Renderer values can appear in FAQ answers as {{KEY}} (plain text), so schema and page quote the same figures.
-  const rendered = p.render ? RENDERERS[p.render](p.lang, p) : {};
-  const fill = t => t.replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => k in rendered ? String(rendered[k]) : m);
-  if (p.faq) p.faq = p.faq.map(f => ({ ...f, q: fill(f.q), a: fill(f.a) }));
-  const url = site.origin + p.path;
-  const pageId = url + '#webpage';
-  const alternates = Object.entries(p.alternates || {});
-  const hreflang = [[p.lang === 'ms' ? 'ms-MY' : 'en-MY', p.path], ...alternates.map(([l, u]) => [l === 'ms' ? 'ms-MY' : 'en-MY', u])];
-  const xDefault = p.lang === 'en' ? p.path : (p.alternates && p.alternates.en) || p.path;
-  const crumbs = p.breadcrumb.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: abs(href) } : {}) }));
-  const graph = [organization, person, website, {
-    '@type': p.schemaType || 'WebPage', '@id': pageId, url, name: p.title, description: p.description,
-    inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY', isPartOf: { '@id': site.origin + '/#website' },
-    breadcrumb: { '@id': url + '#breadcrumb' }, datePublished: p.datePublished, dateModified: p.dateModified,
-    author: { '@id': p.policy ? site.mainSite + '/#org' : person['@id'] }, publisher: { '@id': site.mainSite + '/#org' },
-    primaryImageOfPage: p.image ? heroImage(p.image) : { '@type': 'ImageObject', url: abs(site.ogImage.url), width: site.ogImage.width, height: site.ogImage.height },
-    ...(p.about ? { about: p.about.map(name => ({ '@type': 'Thing', name })) } : {}),
-    ...(p.citations ? { citation: p.citations.map(c => ({ '@type': 'CreativeWork', name: c[0], url: c[1] })) } : {}),
-    ...(p.app ? { mainEntity: { '@id': url + '#app' } } : {})
-  }, {
-    '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs
-  }];
-  if (p.app) graph.push({
-    '@type': 'WebApplication', '@id': url + '#app', name: p.app.name, url, description: p.description,
-    applicationCategory: p.app.category, operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
-    inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY', isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'MYR' }, featureList: p.app.features,
-    publisher: { '@id': site.mainSite + '/#org' }, dateModified: p.dateModified
-  });
-  if (p.faq && p.faq.length) graph.push(faqSchema(p.faq, url + '#faq', pageId));
-
-  // Visible text starts the accessible name (WCAG 2.5.3); the rest is for screen readers.
-  const switcher = alternates.map(([l, u]) => `    <a href="${u}" class="btn ghost sm" hreflang="${l}" lang="${l}">${l === 'ms' ? 'BM<span class="sr-only"> – Baca dalam Bahasa Melayu</span>' : 'EN<span class="sr-only"> – Read in English</span>'}</a>`).join('\n');
-  const map = {
-    // Tool titles carry the keyword phrase; Google shows the site name separately, so only short policy titles get the brand.
-    LANG: p.lang, TITLE: esc(p.policy ? p.title + ' | ' + site.brand + ' Tools' : p.title), DESCRIPTION: esc(p.description), CANONICAL: url,
-    HREFLANG: [...hreflang.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${site.origin + u}">`),
-      `<link rel="alternate" hreflang="x-default" href="${site.origin + xDefault}">`].join('\n'),
-    JSONLD: ldJson(graph), PAGE_CSS: read('css/page.css').trim(),
-    CAT: p.cat, HEADER_CTA: switcher.replace(/class="btn ghost sm"/g, 'class="btn ghost sm lang"'),
-    // Tool pages get a share bar after the article and a "Share result" button beside the calculator's actions.
-    MAIN: p.app ? byline(p).replace('{{AD_BOTTOM}}', shareBlock(p, url) + '\n{{AD_BOTTOM}}').replace('<div class="tool-actions">', '<div class="tool-actions">' + shareResult(p.lang)) : p.body,
-    FAQ_HTML: faqHtml(p.faq || []), DATE_ISO: p.dateModified, DATE_TEXT: longDate(p.dateModified, p.lang),
-    PAGE_SCRIPTS: (p.scripts || []).map(s => `<script src="${s}" defer></script>`).join('\n') + (p.app ? '\n' + shareScript : ''),
-    ...(p.robots ? { ROBOTS: p.robots } : {}),
-    ...(p.image ? { OG_IMAGE: abs(p.image.url), OG_W: p.image.width, OG_H: p.image.height, OG_ALT: esc(p.image.alt) } : {}),
-    ...(p.salary ? salaryMap(p.lang) : {}),
-    ...rendered
-  };
-  const html = render(map);
-  fs.mkdirSync(path.join(pub, p.path), { recursive: true });
-  fs.writeFileSync(path.join(pub, p.path, 'index.html'), html);
-  outputs.set(p.path, html);
-}
-
-// ---- page scripts: concatenate sources into one deferred, cacheable file per tool
-fs.mkdirSync(path.join(pub, 'assets/js'), { recursive: true });
+// ---- page script bundles (declared before the pages: their cores give each tool's softwareVersion)
 const bundles = {
   'site.js': ['assets/js/site-ui.js'],
   'contact.js': ['assets/js/contact-ui.js'],
@@ -3158,6 +3303,104 @@ Object.assign(bundles, b16.bundles);
 Object.assign(bundles, b17.bundles);
 Object.assign(bundles, b18.bundles);
 Object.assign(bundles, b19.bundles);
+
+// softwareVersion: the newest rules-verified date among the calculation cores a tool page loads.
+const verifiedOf = p => (p.scripts || []).flatMap(src => bundles[src.replace('/assets/js/', '')] || []).filter(f => /-core\.js$/.test(f))
+  .map(f => { const m = require('../' + f); return ((m && (m.FACTS || m.RULES)) || {}).verified; })
+  .filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v || '')).sort().pop() || p.dateModified;
+
+// ---- content pages
+const outputs = new Map([['/', homeHtml]]);
+for (const p of pages) {
+  // The gold price pages change every day with the price.
+  if (p.render === 'goldprice' && goldDate) p.dateModified = goldDate;
+  // The mas kahwin pages quote today's gold value.
+  if (['maskahwin', 'rahnu', 'umur', 'bersalin', 'solar', 'saman'].includes(p.render) || (p.render === 'fx' && fxData.date > p.dateModified) && goldDate > p.dateModified) p.dateModified = goldDate;
+  if (p.render === 'ev' && [fuelLatest.date, goldDate].sort().pop() > p.dateModified) p.dateModified = [fuelLatest.date, goldDate].sort().pop();
+  // The fuel pages change every week with the prices.
+  if (p.render === 'fuel' && fuelLatest.date > p.dateModified) p.dateModified = fuelLatest.date;
+  // The Hijri pages show "today" and the next Islamic dates; they move with the daily gold rebuild (deterministic per commit).
+  // The prayer time pages show today's times.
+  if (p.render === 'solat' || p.render === 'solatState') p.dateModified = solatDay;
+  if (p.render === 'hijri') p.dateModified = [p.dateModified, goldDate, fuelLatest.date].filter(Boolean).sort().pop();
+  // Renderer values can appear in FAQ answers as {{KEY}} (plain text), so schema and page quote the same figures.
+  const rendered = p.render ? RENDERERS[p.render](p.lang, p) : {};
+  const fill = t => t.replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => k in rendered ? String(rendered[k]) : m);
+  if (p.faq) p.faq = p.faq.map(f => ({ ...f, q: fill(f.q), a: fill(f.a) }));
+  const url = site.origin + p.path;
+  const pageId = url + '#webpage';
+  const alternates = Object.entries(p.alternates || {});
+  const hreflang = [[p.lang === 'ms' ? 'ms-MY' : 'en-MY', p.path], ...alternates.map(([l, u]) => [l === 'ms' ? 'ms-MY' : 'en-MY', u])];
+  const xDefault = p.lang === 'en' ? p.path : (p.alternates && p.alternates.en) || p.path;
+  const crumbs = p.breadcrumb.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: abs(href) } : {}) }));
+  const graph = [organization, person, website, {
+    '@type': p.schemaType || 'WebPage', '@id': pageId, url, name: p.title, description: p.description,
+    inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY', isPartOf: { '@id': site.origin + '/#website' },
+    breadcrumb: { '@id': url + '#breadcrumb' }, datePublished: p.datePublished, dateModified: p.dateModified,
+    author: { '@id': p.policy ? orgId : person['@id'] }, publisher: { '@id': orgId },
+    primaryImageOfPage: p.image ? heroImage(p.image) : { '@type': 'ImageObject', url: abs(site.ogImage.url), width: site.ogImage.width, height: site.ogImage.height },
+    ...(p.about ? { about: p.about.map(name => ({ '@type': 'Thing', name })) } : {}),
+    ...(p.citations ? { citation: p.citations.map(c => ({ '@type': 'CreativeWork', name: c[0], url: c[1] })) } : {}),
+    ...(p.app ? { mainEntity: { '@id': url + '#app' } } : {}),
+    ...(p.itemList ? { isAccessibleForFree: true, mainEntity: { '@id': url + '#itemlist' } } : {})
+  }, {
+    '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs
+  }];
+  if (p.app) graph.push({
+    '@type': 'WebApplication', '@id': url + '#app', name: p.app.name, url, description: p.description,
+    applicationCategory: p.app.category, operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+    inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'MYR' }, featureList: p.app.features,
+    // The version is the date the tool's rules were last verified (FACTS.verified in its cores), else the page date.
+    softwareVersion: verifiedOf(p), publisher: { '@id': orgId }, dateModified: p.dateModified
+  });
+  // HowTo mirrors the visible <ol data-howto> list and the heading above it, step for step.
+  const howto = fill(p.body).match(/<h2 id="([^"]+)">([^<]+)<\/h2>\s*<ol data-howto>([\s\S]*?)<\/ol>/);
+  if (howto) {
+    const text = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    graph.push({
+      '@type': 'HowTo', '@id': url + '#howto', name: text(howto[2]), inLanguage: p.lang === 'ms' ? 'ms-MY' : 'en-MY',
+      isPartOf: { '@id': pageId },
+      step: [...howto[3].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m, i) => ({
+        '@type': 'HowToStep', position: i + 1, url: `${url}#${howto[1]}`,
+        name: text((m[1].match(/<strong>([\s\S]*?)<\/strong>/) || [, m[1]])[1]).replace(/:$/, ''), text: text(m[1])
+      }))
+    });
+  }
+  // Hub pages list only their own category's tools.
+  if (p.itemList) graph.push({
+    '@type': 'ItemList', '@id': url + '#itemlist', name: p.title, numberOfItems: p.itemList.length,
+    itemListElement: p.itemList.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, description: t.description, url: t.url }))
+  });
+  if (p.faq && p.faq.length) graph.push(faqSchema(p.faq, url + '#faq', pageId));
+
+  // Visible text starts the accessible name (WCAG 2.5.3); the rest is for screen readers.
+  const switcher = alternates.map(([l, u]) => `    <a href="${u}" class="btn ghost sm" hreflang="${l}" lang="${l}">${l === 'ms' ? 'BM<span class="sr-only"> – Baca dalam Bahasa Melayu</span>' : 'EN<span class="sr-only"> – Read in English</span>'}</a>`).join('\n');
+  const map = {
+    // Tool titles carry the keyword phrase; Google shows the site name separately, so only short policy titles get the brand.
+    LANG: p.lang, TITLE: esc(p.policy ? p.title + ' | ' + site.brand + ' Tools' : p.title), DESCRIPTION: esc(p.description), CANONICAL: url,
+    HREFLANG: [...hreflang.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${site.origin + u}">`),
+      `<link rel="alternate" hreflang="x-default" href="${site.origin + xDefault}">`].join('\n'),
+    JSONLD: ldJson(graph), PAGE_CSS: (p.css || ['head.css', 'page.css']).map(c => read('css/' + c).trim()).join('\n'),
+    CAT: p.cat, HEADER_CTA: switcher.replace(/class="btn ghost sm"/g, 'class="btn ghost sm lang"'),
+    // Tool pages get a share bar after the article and a "Share result" button beside the calculator's actions.
+    // Tool pages: similar tools (tag graph) above the share bar, then the bottom ad.
+    MAIN: p.app ? withGuide(byline(p), p).replace('{{AD_BOTTOM}}', [relatedBlock(p), shareBlock(p, url), '{{AD_BOTTOM}}'].filter(Boolean).join('\n')).replace('<div class="tool-actions">', '<div class="tool-actions">' + shareResult(p.lang)) : p.body,
+    FAQ_HTML: faqHtml(p.faq || []), DATE_ISO: p.dateModified, DATE_TEXT: longDate(p.dateModified, p.lang),
+    PAGE_SCRIPTS: (p.scripts || []).map(s => `<script src="${s}" defer></script>`).join('\n') + (p.app ? '\n' + shareScript : ''),
+    ...(p.robots ? { ROBOTS: p.robots } : {}),
+    ...(p.image ? { OG_IMAGE: abs(p.image.url), OG_W: p.image.width, OG_H: p.image.height, OG_ALT: esc(p.image.alt) } : {}),
+    ...(p.salary ? salaryMap(p.lang) : {}),
+    ...rendered
+  };
+  const html = render(map);
+  fs.mkdirSync(path.join(pub, p.path), { recursive: true });
+  fs.writeFileSync(path.join(pub, p.path, 'index.html'), html);
+  outputs.set(p.path, html);
+}
+
+// ---- page scripts: concatenate sources into one deferred, cacheable file per tool
+fs.mkdirSync(path.join(pub, 'assets/js'), { recursive: true });
 for (const [name, files] of Object.entries(bundles)) {
   // Minified with the vendored Terser (the same build the JavaScript Minifier page runs); validate.mjs compiles the result.
   const source = files.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
@@ -3184,7 +3427,8 @@ const llms = [
   '',
   ...liveCats.flatMap(c => [
     `## ${site.categories[c].label}`, '',
-    ...byCat(c).map(t => `- [${t.name}](${t.url}): ${t.desc}`), ''
+    `- [${site.categories[c].title}](${site.origin + hubPath(c)}): ${site.categories[c].description}`,
+    ...byCat(c).map(t => `- [${t.name}](${t.url}): ${t.desc}${t.pair ? ` ${t.lang === 'ms' ? 'English' : 'Bahasa Melayu'} version: ${site.origin}/${t.pair}/` : ''}`), ''
   ]),
   '## Optional',
   '',
@@ -3193,23 +3437,93 @@ const llms = [
 ].join('\n');
 fs.writeFileSync(path.join(pub, 'llms.txt'), llms);
 
-// ---- sitemap.xml with hreflang pairs (only this host's URLs)
-const sitemapPages = [{ path: '/', dateModified: site.dateModified, alternates: {} }, ...pages.filter(p => p.sitemap !== false)];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${sitemapPages.map(p => {
+// ---- sitemaps: an index (sitemap.xml) and one child per section, with hreflang pairs (only this host's URLs).
+// <lastmod> is the latest Git commit of what each URL is actually built from: its page source, its calculation cores
+// and, only for pages that print them, the gold, exchange rate, fuel or prayer time data. Shared files (layout, CSS,
+// build.mjs) are left out, so a site-wide change or the daily data rebuild does not mark every page as fresh.
+// Files changed but not yet committed count as today (Malaysia time), so a build and its commit agree.
+const mytDate = ms => new Date(ms + 8 * 3600e3).toISOString().slice(0, 10);
+const todayMyt = mytDate(Date.now());
+const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+const GIT_PATHS = ['tools-src/pages', 'tools-src/home.html', 'tools-src/site.json', 'tools-src/tools.json', 'tools-src/solat-states.mjs',
+  'tools-src/gold-data.json', 'tools-src/fx-data.json', 'tools-src/fuel-data.json', 'tools-src/solat-data.json', 'assets/js'];
+const committed = new Map(), dirty = new Set();
+{
+  let shallow;
+  try { shallow = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'; } catch { shallow = null; }
+  if (shallow) { console.error('Sitemap lastmod needs full Git history: use actions/checkout with fetch-depth: 0, or run git fetch --unshallow.'); process.exit(1); }
+  if (shallow === false) {
+    // Newest commit first, so the first date seen for a file is its last change.
+    let when = '';
+    for (const line of git(['log', '--format=%x01%cI', '--name-only', '--', ...GIT_PATHS]).split('\n')) {
+      if (line.startsWith('\x01')) when = mytDate(Date.parse(line.slice(1)));
+      else if (line && !committed.has(line)) committed.set(line, when);
+    }
+    for (const entry of git(['status', '--porcelain', '-z', '--untracked-files=all', '--', ...GIT_PATHS]).split('\0')) if (entry.length > 3) dirty.add(entry.slice(3));
+  } else console.log('Sitemap lastmod: not a Git checkout; using page dates.');
+}
+const fileDate = f => dirty.has(f) || !committed.has(f) ? todayMyt : committed.get(f);
+const DATA_FEEDS = { goldprice: 'gold-data.json', maskahwin: 'gold-data.json', rahnu: 'gold-data.json', fx: 'fx-data.json',
+  fuel: 'fuel-data.json', ev: 'fuel-data.json', solat: 'solat-data.json', solatState: 'solat-data.json' };
+const sourcesOf = p => {
+  if (p.path === '/') return ['tools-src/home.html', 'tools-src/site.json', 'tools-src/tools.json'];
+  if (p.hub || p.msHub) return ['tools-src/site.json', 'tools-src/tools.json'];
+  const own = p.file ? ['tools-src/pages/' + p.file] : p.solatState ? ['tools-src/solat-states.mjs'] : [];
+  const cores = (p.scripts || []).flatMap(s => bundles[s.replace('/assets/js/', '')] || []).filter(f => /-core\.js$/.test(f));
+  return [...own, ...cores, ...(DATA_FEEDS[p.render] ? ['tools-src/' + DATA_FEEDS[p.render]] : [])];
+};
+const lastmodOf = p => committed.size || dirty.size ? sourcesOf(p).map(fileDate).sort().pop() : p.dateModified;
+// Sections: calculators, other tools, prayer times (the largest generated set), and hubs plus site pages.
+const sectionOf = p => {
+  if (p.render === 'solat' || p.solatState) return 'solat';
+  if (!p.app) return 'pages';
+  const rec = recordOfPage.get(p) || parentOf(p);
+  return rec && rec.cat === 'calc' ? 'calculators' : 'tools';
+};
+const sitemapPages = [{ path: '/', alternates: { ms: site.msHub.path } }, ...pages.filter(p => p.sitemap !== false)];
+const urlEntry = p => {
   const alts = Object.keys(p.alternates || {}).length
-    ? [[p.lang, p.path], ...Object.entries(p.alternates)].map(([l, u]) => `\n    <xhtml:link rel="alternate" hreflang="${l === 'ms' ? 'ms-MY' : 'en-MY'}" href="${site.origin + u}"/>`).join('') +
-      `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.origin + (p.lang === 'en' ? p.path : p.alternates.en || p.path)}"/>`
+    ? [[p.lang || 'en', p.path], ...Object.entries(p.alternates)].map(([l, u]) => `\n    <xhtml:link rel="alternate" hreflang="${l === 'ms' ? 'ms-MY' : 'en-MY'}" href="${site.origin + u}"/>`).join('') +
+      `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.origin + (p.lang === 'ms' ? p.alternates.en || p.path : p.path)}"/>`
     : '';
-  return `  <url>\n    <loc>${esc(site.origin + p.path)}</loc>\n    <lastmod>${p.dateModified}</lastmod>${alts}\n  </url>`;
-}).join('\n')}
+  return `  <url>\n    <loc>${esc(site.origin + p.path)}</loc>\n    <lastmod>${lastmodOf(p)}</lastmod>${alts}\n  </url>`;
+};
+const SITEMAPS = ['pages', 'calculators', 'tools', 'solat'];
+const sitemapIndex = [];
+for (const name of SITEMAPS) {
+  const list = sitemapPages.filter(p => sectionOf(p) === name);
+  if (!list.length) continue;
+  const file = `sitemap-${name}.xml`;
+  fs.writeFileSync(path.join(pub, file), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${list.map(urlEntry).join('\n')}
 </urlset>
-`;
-fs.writeFileSync(path.join(pub, 'sitemap.xml'), sitemap);
+`);
+  sitemapIndex.push(`  <sitemap>\n    <loc>${site.origin}/${file}</loc>\n    <lastmod>${list.map(lastmodOf).sort().pop()}</lastmod>\n  </sitemap>`);
+}
+fs.writeFileSync(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapIndex.join('\n')}
+</sitemapindex>
+`);
 
-// Let crawlers fetch the 404 page so they can see its noindex directive.
-const robots = `# Public site: search and AI crawlers may access everything.\nUser-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`;
+// Let crawlers fetch the 404 page so they can see its noindex directive. UTM-tagged copies of pages (the Pinterest
+// feeds link with ?utm_...) are the same pages as their canonical URLs, so search crawlers skip them. The AdSense
+// crawler and Pinterest's bot have their own groups: they must fetch the exact URL a visitor lands on, UTM included,
+// or ads on those visits go untargeted and pins fail to validate.
+const robots = `# Public site: search and AI crawlers may access everything except UTM-tagged duplicates of pages.
+User-agent: *
+Allow: /
+Disallow: /*?*utm_
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+Sitemap: ${site.origin}/sitemap.xml
+`;
 fs.writeFileSync(path.join(pub, 'robots.txt'), robots);
 // ads.txt authorises the publisher on this host as well as the root domain.
 const adsTxt = path.join(pub, 'ads.txt');
@@ -3242,6 +3556,31 @@ const manifest = {
     ...appPages.filter(p => p.lang === 'en').map(p => ({ name: p.app.name, url: p.path, description: p.description.slice(0, 100) }))
   ]
 };
+// ---- featured.json: 8 calculators for widgets on the main blog (homepage and sidebar). Tools whose season includes
+// this month (tools.json featured.months) come first, at most 3, then the evergreen list by featured.rank. The month
+// follows the daily data date, so the file is the same for every build of one commit.
+{
+  const month = Number(solatDay.slice(5, 7));
+  const pool = tools.filter(t => t.featured).sort((a, b) => a.featured.rank - b.featured.rank);
+  const seasonal = pool.filter(t => (t.featured.months || []).includes(month)).slice(0, 3);
+  const picks = [...seasonal, ...pool.filter(t => !seasonal.includes(t))].slice(0, 8);
+  const featured = {
+    version: 1, generated: solatDay, source: site.origin + '/', brand: site.brand,
+    items: picks.map(t => {
+      const p = pageByPath.get(local(t.url));
+      return {
+        title: t.name, slug: local(t.url).replace(/\//g, ''), url: t.url, lang: t.lang,
+        ...(t.pair ? { altUrl: `${site.origin}/${t.pair}/` } : {}),
+        category: t.cat, categoryLabel: site.categories[t.cat].label, categoryUrl: site.origin + hubPath(t.cat),
+        badge: t.badge || '', seasonal: seasonal.includes(t), summary: t.desc,
+        ...(p && p.app ? { appName: p.app.name } : {})
+      };
+    })
+  };
+  if (featured.items.length !== 8) { console.error('featured.json needs 8 items: add "featured" to more tools'); process.exit(1); }
+  fs.writeFileSync(path.join(pub, 'featured.json'), JSON.stringify(featured, null, 2) + '\n');
+}
+
 // ---- search index for the header search: every catalogued tool plus the Malay pages, with each page's title as
 // extra keywords. Fetched only when a visitor opens search, so it never touches first paint.
 const searchIndex = tools.map(t => {
@@ -3287,7 +3626,7 @@ for (const f of fs.readdirSync(pub)) if (/^pinterest-[a-z]+\.xml$/.test(f)) fs.r
   const sizes = new Map(items.filter(i => fs.existsSync(path.join(root, i.image))).map(i => [i.image, fs.statSync(path.join(root, i.image)).size]));
   for (const cat of Object.keys(site.categories)) {
     if (!items.some(i => i.cat === cat && sizes.has(i.image))) continue;
-    fs.writeFileSync(path.join(pub, `pinterest-${cat}.xml`), pinFeed(cat, items, { origin: site.origin, brand: site.brand, label: BOARDS[cat] || site.categories[cat].label, blurb: site.categories[cat].blurb, sizes }));
+    fs.writeFileSync(path.join(pub, `pinterest-${cat}.xml`), pinFeed(cat, items, { origin: site.origin, brand: site.brand, label: BOARDS[cat] || site.categories[cat].label, blurb: site.categories[cat].blurb, sizes, hub: liveCats.includes(cat) ? hubPath(cat) : '' }));
   }
   const missing = items.filter(i => !sizes.has(i.image)).length;
   if (missing) console.log(`Pinterest: ${missing} page(s) have no pin image yet; run node tools-src/pins.mjs`);

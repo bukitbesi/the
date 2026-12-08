@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The Bukit Besi Tools: Free Developer Tools</title>
-    <link>https://tool.thebukitbesi.com/?cat=dev#tools</link>
+    <link>https://tool.thebukitbesi.com/developer-tools/</link>
     <atom:link href="https://tool.thebukitbesi.com/pinterest-dev.xml" rel="self" type="application/rss+xml"/>
     <description>Minify JavaScript, CSS and HTML, remove unused CSS, format HTML and JSON, generate tables and convert developer data.</description>
     <language>en-MY</language>

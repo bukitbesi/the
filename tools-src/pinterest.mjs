@@ -35,7 +35,8 @@ export function pinItems(pages, tools, origin) {
 
 // One feed. sizes: Map of image path → bytes (items without an image are left out, so a feed never points at a
 // missing file). Deterministic: no "now" timestamps, so rebuilding without changes leaves docs/ untouched.
-export function feed(cat, items, { origin, brand, label, blurb, sizes }) {
+// hub: the category page path (e.g. /calculators/); older callers fall back to the filtered home page.
+export function feed(cat, items, { origin, brand, label, blurb, sizes, hub }) {
   const list = items.filter(i => i.cat === cat && sizes.has(i.image))
     .sort((a, b) => b.published.localeCompare(a.published) || a.path.localeCompare(b.path));
   const last = list.reduce((d, i) => (i.modified > d ? i.modified : d), '2026-01-01');
@@ -57,7 +58,7 @@ export function feed(cat, items, { origin, brand, label, blurb, sizes }) {
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${xml(brand + ' Tools: ' + label)}</title>
-    <link>${xml(origin + '/?cat=' + cat + '#tools')}</link>
+    <link>${xml(origin + (hub || '/?cat=' + cat + '#tools'))}</link>
     <atom:link href="${xml(origin + '/pinterest-' + cat + '.xml')}" rel="self" type="application/rss+xml"/>
     <description>${xml(blurb)}</description>
     <language>en-MY</language>

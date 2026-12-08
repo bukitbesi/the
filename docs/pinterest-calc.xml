@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The Bukit Besi Tools: Malaysia Calculators (Kalkulator Malaysia)</title>
-    <link>https://tool.thebukitbesi.com/?cat=calc#tools</link>
+    <link>https://tool.thebukitbesi.com/calculators/</link>
     <atom:link href="https://tool.thebukitbesi.com/pinterest-calc.xml" rel="self" type="application/rss+xml"/>
     <description>Work out Malaysian take-home pay, income tax and EPF savings, CGPA and CGPA-to-percentage, zakat, faraid, BMI, calories and pregnancy dates.</description>
     <language>en-MY</language>

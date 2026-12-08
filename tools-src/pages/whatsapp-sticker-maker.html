@@ -12,7 +12,7 @@
   "render": "sticker",
   "shareTitle": "Share this WhatsApp sticker maker",
   "scripts": ["/assets/js/whatsapp-sticker-maker.js"],
-  "breadcrumb": [["Tools", "/"], ["Design Tools", "/?cat=design#tools"], ["WhatsApp Sticker Maker", null]],
+  "breadcrumb": [["Tools", "/"], ["Design Tools", "/design-tools/"], ["WhatsApp Sticker Maker", null]],
   "about": ["WhatsApp", "Sticker (messaging)", "WebP", "Background removal"],
   "app": {
     "name": "WhatsApp Sticker Maker",
@@ -38,7 +38,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/?cat=design#tools">Design Tools</a></li><li aria-current="page">WhatsApp Sticker Maker</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/design-tools/">Design Tools</a></li><li aria-current="page">WhatsApp Sticker Maker</li></ol></nav>
   <h1>WhatsApp Sticker Maker</h1>
   <p class="answer">A WhatsApp sticker must be <strong>exactly {{ST_SIZE}} × {{ST_SIZE}} pixels, WebP, and no more than 100 KB</strong>, in packs of {{ST_MIN}} to {{ST_MAX}} with a {{ST_TRAY}} × {{ST_TRAY}} tray icon. This free sticker maker turns photos into stickers that meet those rules: it removes plain backgrounds, adds the white outline and captions, and downloads single stickers or a whole pack. Nothing is uploaded.</p>
   <p class="meta"><span>Updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span><span>Rules verified {{ST_VERIFIED}}</span><a href="#rules">WhatsApp's sticker rules</a></p>
@@ -115,7 +115,7 @@
 {{AD_TOP}}
 <div class="container prose cv">
   <h2 id="how">How to make WhatsApp stickers</h2>
-  <ol>
+  <ol data-howto>
     <li><strong>Add photos</strong> (up to {{ST_MAX}}). Plain backgrounds are removed automatically.</li>
     <li><strong>Touch up</strong> with the eraser and restore brushes; adjust the tolerance and press Remove background to try again.</li>
     <li><strong>Frame it:</strong> drag to move, zoom and rotate, then set the outline and shadow. Add a caption if you want a meme sticker.</li>

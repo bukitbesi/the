@@ -8,6 +8,8 @@ const PAGES = new Set(__PAGES_JSON__);
 const ASSETS = new Set(PRECACHE.filter(url => !PAGES.has(url)));
 // Large libraries (code minifiers) are cached on first use, not on install.
 const LAZY = new Set(__LAZY_JSON__);
+// Network only: crawl and feed files must always be the live copy, never a cached or offline response.
+const NETWORK_ONLY = /^\/(sitemap[a-z0-9-]*\.xml|robots\.txt|llms\.txt|featured\.json|pinterest-[a-z]+\.xml)$/;
 
 self.addEventListener('install', event => {
   // Updates wait until the user chooses Update, or all old app tabs close.
@@ -86,6 +88,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   // Leave Blogger, API calls, analytics, ads, POSTs and worker update checks alone.
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname === '/sw.js') return;
+  // Not calling respondWith hands the request straight to the network, including when it is opened as a page.
+  if (NETWORK_ONLY.test(url.pathname)) return;
   if (request.mode === 'navigate') {
     event.respondWith(navigate(event));
   } else if (!url.search && (ASSETS.has(url.pathname) || LAZY.has(url.pathname))) {

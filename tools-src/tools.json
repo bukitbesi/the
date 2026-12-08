@@ -4,6 +4,13 @@
     "desc": "Minify JavaScript and configure obfuscation options to reduce file size and transform your code.",
     "url": "https://tool.thebukitbesi.com/javascript-minifier/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "minify",
+      "javascript",
+      "page-speed",
+      "code"
+    ],
     "icon": "javascript-minifier-obfuscator",
     "badge": "popular",
     "live": true
@@ -13,6 +20,13 @@
     "desc": "Compress CSS by removing unnecessary whitespace and comments, then copy or download the result.",
     "url": "https://tool.thebukitbesi.com/css-minifier/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "minify",
+      "css",
+      "page-speed",
+      "code"
+    ],
     "icon": "css-minifier-tool",
     "badge": "popular",
     "live": true
@@ -22,6 +36,13 @@
     "desc": "Remove CSS that no page uses: compare stylesheets with pages, files, URLs or live captures, including Blogger themes.",
     "url": "https://tool.thebukitbesi.com/unused-css-remover/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "css",
+      "page-speed",
+      "blogger",
+      "code"
+    ],
     "icon": "unused-css-remover",
     "badge": "new",
     "live": true
@@ -31,6 +52,13 @@
     "desc": "Format messy HTML for readability or minify it for a smaller file in one tool.",
     "url": "https://tool.thebukitbesi.com/html-beautifier/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "html",
+      "minify",
+      "formatting",
+      "code"
+    ],
     "icon": "html-beautifier-online",
     "badge": "",
     "live": true
@@ -40,6 +68,13 @@
     "desc": "Escape HTML to show code in Blogger posts; encode or decode HTML entities, URLs, Base64, JavaScript strings and Unicode.",
     "url": "https://tool.thebukitbesi.com/parse-html/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "html",
+      "encoding",
+      "blogger",
+      "code"
+    ],
     "icon": "parse-html",
     "badge": "new",
     "live": true
@@ -49,6 +84,13 @@
     "desc": "Edit cells or paste from Excel, Sheets, CSV or Markdown; copy responsive, accessible table HTML, with inline styles for Blogger.",
     "url": "https://tool.thebukitbesi.com/html-table-generator/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "html",
+      "tables",
+      "blogger",
+      "code"
+    ],
     "icon": "html-table-generator",
     "badge": "hot",
     "live": true
@@ -58,8 +100,16 @@
     "desc": "Validate JSON with line and column errors, fix common mistakes, beautify, minify, tree view, JSONPath and JSON to CSV.",
     "url": "https://tool.thebukitbesi.com/json-formatter/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "json",
+      "formatting",
+      "data",
+      "code"
+    ],
     "icon": "json-formatter-validator",
     "badge": "new",
+    "flagship": 17,
     "live": true
   },
   {
@@ -67,6 +117,13 @@
     "desc": "Turn GitHub file and raw links into jsDelivr CDN URLs with minified versions and ready script or link tags.",
     "url": "https://tool.thebukitbesi.com/github-to-jsdelivr/",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "cdn",
+      "javascript",
+      "css",
+      "code"
+    ],
     "icon": "github-link-converter",
     "badge": "new",
     "live": true
@@ -76,6 +133,13 @@
     "desc": "JSON-LD for Article, Product, Local Business, Event, Recipe, Video and more, checked against Google's required properties.",
     "url": "https://tool.thebukitbesi.com/schema-markup-generator/",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "schema",
+      "seo",
+      "json",
+      "rich-results"
+    ],
     "icon": "json-schema-markup-generator",
     "badge": "new",
     "live": true
@@ -85,6 +149,13 @@
     "desc": "Build and test robots.txt for Blogger or WordPress, block AI crawlers like GPTBot, and check any URL against Google's rules.",
     "url": "https://tool.thebukitbesi.com/robots-txt-generator/",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "robots-txt",
+      "seo",
+      "crawling",
+      "blogger"
+    ],
     "icon": "robotstxt-generator",
     "badge": "",
     "live": true
@@ -94,6 +165,13 @@
     "desc": "Preview your Google result on mobile and desktop and check title, description, Open Graph, canonical, robots and JSON-LD.",
     "url": "https://tool.thebukitbesi.com/meta-tag-checker/",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "meta-tags",
+      "seo",
+      "social-preview",
+      "rich-results"
+    ],
     "icon": "seo-meta-analyzer-tool",
     "badge": "new",
     "live": true
@@ -103,8 +181,16 @@
     "desc": "Words, characters, reading and speaking time, keyword density, Flesch readability and X, Instagram and YouTube limits as you type.",
     "url": "https://tool.thebukitbesi.com/word-counter/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "writing",
+      "text",
+      "counting",
+      "social-media"
+    ],
     "icon": "word-counter",
     "badge": "popular",
+    "flagship": 16,
     "live": true
   },
   {
@@ -112,6 +198,13 @@
     "desc": "Plain text or Markdown to clean HTML paragraphs, line breaks, lists and links with a live preview; also HTML back to text.",
     "url": "https://tool.thebukitbesi.com/text-to-html/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "writing",
+      "text",
+      "html",
+      "blogger"
+    ],
     "icon": "text-to-html-converter",
     "badge": "new",
     "live": true
@@ -121,6 +214,13 @@
     "desc": "Several find-and-replace rules with regex, plus one-click removal of line breaks, extra spaces, emoji, duplicates and special characters.",
     "url": "https://tool.thebukitbesi.com/find-and-replace/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "text",
+      "text-cleanup",
+      "regex",
+      "writing"
+    ],
     "icon": "find-replace-text",
     "badge": "new",
     "live": true
@@ -130,6 +230,13 @@
     "desc": "Sentence case, AP-style Title Case, UPPERCASE, lowercase, camelCase, snake_case, kebab-case and URL slugs. Keeps acronyms.",
     "url": "https://tool.thebukitbesi.com/case-converter/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "text",
+      "formatting",
+      "writing",
+      "slug"
+    ],
     "icon": "convert-case",
     "badge": "",
     "live": true
@@ -139,6 +246,13 @@
     "desc": "Many notes with autosave, Markdown preview, find and replace, version history, share links and TXT, Markdown or Word export.",
     "url": "https://tool.thebukitbesi.com/online-notepad/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "writing",
+      "text",
+      "notes",
+      "markdown"
+    ],
     "icon": "online-notepad",
     "badge": "",
     "live": true
@@ -148,6 +262,13 @@
     "desc": "Turn a list into a paragraph or comma-separated line with \"and\" and the Oxford comma, or split a paragraph into bullets, numbers or an HTML list.",
     "url": "https://tool.thebukitbesi.com/list-to-paragraph/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "text",
+      "lists",
+      "formatting",
+      "writing"
+    ],
     "icon": "list-to-paragraph",
     "badge": "new",
     "live": true
@@ -157,6 +278,13 @@
     "desc": "Delete duplicate lines (ignore case or spaces), keep unique or repeated lines only, or remove line breaks from PDF text while keeping paragraphs.",
     "url": "https://tool.thebukitbesi.com/remove-duplicate-lines/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "text",
+      "text-cleanup",
+      "lists",
+      "pdf"
+    ],
     "icon": "remove-duplicate-lines",
     "badge": "new",
     "live": true
@@ -166,6 +294,13 @@
     "desc": "Sort lines A to Z or Z to A in natural order, by number, length, last word or CSV column, remove duplicates, or shuffle at random.",
     "url": "https://tool.thebukitbesi.com/sort-lines/",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "text",
+      "lists",
+      "text-cleanup",
+      "data"
+    ],
     "icon": "sort-lines",
     "badge": "new",
     "live": true
@@ -175,6 +310,13 @@
     "desc": "View and edit photo metadata: date, camera, GPS, and the copyright and credit Google Images shows. JPEG, PNG, WebP.",
     "url": "https://tool.thebukitbesi.com/exif-editor/",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "photo",
+      "exif",
+      "metadata",
+      "privacy"
+    ],
     "icon": "exif-editor",
     "badge": "new",
     "live": true
@@ -184,6 +326,13 @@
     "desc": "Remove GPS, camera and other metadata from photos without losing quality, one by one or as a ZIP.",
     "url": "https://tool.thebukitbesi.com/exif-remover/",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "photo",
+      "exif",
+      "metadata",
+      "privacy"
+    ],
     "icon": "exif-remover",
     "badge": "new",
     "live": true
@@ -193,8 +342,16 @@
     "desc": "Batch convert JPG, PNG, WebP, AVIF, ICO and BMP with resizing, quality or target file size, and optional EXIF removal.",
     "url": "https://tool.thebukitbesi.com/image-converter/",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "image",
+      "webp",
+      "compression",
+      "page-speed"
+    ],
     "icon": "image-converter",
     "badge": "popular",
+    "flagship": 13,
     "live": true
   },
   {
@@ -202,6 +359,13 @@
     "desc": "WCAG AA and AAA contrast ratio for text and UI, nearest passing color, color-blind preview and palette grid.",
     "url": "https://tool.thebukitbesi.com/color-contrast-checker/",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "color",
+      "accessibility",
+      "design",
+      "wcag"
+    ],
     "icon": "color-contrast",
     "badge": "new",
     "live": true
@@ -211,6 +375,14 @@
     "desc": "Design a fast Blogger theme with live preview, dark mode and WCAG contrast checks, download the XML, and audit your current theme's speed and SEO.",
     "url": "https://tool.thebukitbesi.com/blogger-template-generator/",
     "cat": "design",
+    "lang": "en",
+    "pair": "penjana-template-blogger",
+    "tags": [
+      "blogger",
+      "design",
+      "page-speed",
+      "accessibility"
+    ],
     "icon": "blogger-template",
     "badge": "new",
     "live": true
@@ -220,6 +392,13 @@
     "desc": "Crop, adjust and filter photos, add text, shapes and drawings on layers, then export JPG, PNG or WebP. A free Photoshop alternative.",
     "url": "https://tool.thebukitbesi.com/photo-editor/",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "photo",
+      "image",
+      "editing",
+      "design"
+    ],
     "icon": "online-photoshop",
     "badge": "",
     "live": true
@@ -229,6 +408,13 @@
     "desc": "Turn photos into WhatsApp stickers: background removal, white outline, captions, and 512 px WebP packs under 100 KB.",
     "url": "https://tool.thebukitbesi.com/whatsapp-sticker-maker/",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "whatsapp",
+      "stickers",
+      "photo",
+      "background-removal"
+    ],
     "icon": "whatsapp-sticker-maker",
     "badge": "",
     "live": true
@@ -238,15 +424,31 @@
     "desc": "Build prompts for Midjourney, Stable Diffusion, ChatGPT, Flux, Veo, Sora, Kling and Runway, with style chips and 3 variations.",
     "url": "https://tool.thebukitbesi.com/ai-prompt-generator/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-prompt-ai",
+    "tags": [
+      "ai",
+      "prompts",
+      "image-generation",
+      "video"
+    ],
     "icon": "ai-prompt-generator",
     "badge": "hot",
     "live": true
   },
   {
     "name": "AI Image Generator",
-    "desc": "Text to image with FLUX.1 schnell: prompts in English or Malay, AI prompt improver, 10 styles including Malaysian batik, download. No sign-up. English and Bahasa Melayu.",
+    "desc": "Text to image with FLUX.1 schnell: prompts in English or Malay, AI prompt improver, 10 styles including Malaysian batik, download. No sign-up.",
     "url": "https://tool.thebukitbesi.com/ai-image-generator/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-gambar-ai",
+    "tags": [
+      "ai",
+      "image-generation",
+      "prompts",
+      "image"
+    ],
     "icon": "free-ai-image-generator",
     "badge": "new",
     "live": true
@@ -256,168 +458,333 @@
     "desc": "Upload a picture and get AI prompts describing its subject, style, lighting, camera angle, mood and colours.",
     "url": "https://tool.thebukitbesi.com/image-to-prompt/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "gambar-ke-prompt",
+    "tags": [
+      "ai",
+      "prompts",
+      "image",
+      "image-generation"
+    ],
     "icon": "image-to-prompt",
     "badge": "new",
     "live": true
   },
   {
     "name": "AI Paraphraser & Grammar Checker",
-    "desc": "Rewrite text in 8 modes or fix grammar in English or Bahasa Melayu, rewrite into the other language, with every changed word highlighted. English and Bahasa Melayu.",
+    "desc": "Rewrite text in 8 modes or fix grammar in English or Bahasa Melayu, rewrite into the other language, with every changed word highlighted.",
     "url": "https://tool.thebukitbesi.com/paraphrasing-tool/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "parafrasa-ayat",
+    "tags": [
+      "ai",
+      "writing",
+      "grammar",
+      "malay"
+    ],
     "icon": "ai-paraphraser-tool",
     "badge": "new",
+    "flagship": 18,
     "live": true
   },
   {
     "name": "Photo to Cartoon",
-    "desc": "Turn a photo into a cartoon, comic, anime, pop art, painting or pencil sketch in your browser, never uploaded, with a before/after slider. English and Bahasa Melayu.",
+    "desc": "Turn a photo into a cartoon, comic, anime, pop art, painting or pencil sketch in your browser, never uploaded, with a before/after slider.",
     "url": "https://tool.thebukitbesi.com/photo-to-cartoon/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "gambar-ke-kartun",
+    "tags": [
+      "ai",
+      "photo",
+      "image",
+      "filters"
+    ],
     "icon": "cartoonizer-ai-tool",
     "badge": "new",
     "live": true
   },
   {
     "name": "Background Remover",
-    "desc": "Remove the background from any photo with AI that runs in your browser, never uploaded: transparent PNG, white, colour or blur backgrounds, brush touch-ups and crop. English and Bahasa Melayu.",
+    "desc": "Remove the background from any photo with AI that runs in your browser, never uploaded: transparent PNG, white, colour or blur backgrounds, brush touch-ups and crop.",
     "url": "https://tool.thebukitbesi.com/remove-background/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "buang-background-gambar",
+    "tags": [
+      "ai",
+      "background-removal",
+      "photo",
+      "image"
+    ],
     "icon": "remove-background",
     "badge": "new",
+    "flagship": 15,
     "live": true
   },
   {
     "name": "Passport Photo Maker",
-    "desc": "Make a 35 × 50 mm Malaysian passport photo on white from a phone photo, a MyOnline Passport JPG of 100–300 KB, visa sizes and 4R or A4 print sheets. English and Bahasa Melayu.",
+    "desc": "Make a 35 × 50 mm Malaysian passport photo on white from a phone photo, a MyOnline Passport JPG of 100–300 KB, visa sizes and 4R or A4 print sheets.",
     "url": "https://tool.thebukitbesi.com/passport-photo-malaysia/",
     "cat": "design",
+    "lang": "en",
+    "pair": "gambar-passport",
+    "tags": [
+      "photo",
+      "passport",
+      "background-removal",
+      "printing"
+    ],
     "icon": "passport-photo-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "Cups to Grams Converter",
-    "desc": "Convert cups, tablespoons and teaspoons to grams for 23 ingredients with a 250 ml, 240 ml or US cup, convert whole recipes and resize for a different cake tin. English and Bahasa Melayu.",
+    "desc": "Convert cups, tablespoons and teaspoons to grams for 23 ingredients with a 250 ml, 240 ml or US cup, convert whole recipes and resize for a different cake tin.",
     "url": "https://tool.thebukitbesi.com/cups-to-grams/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "sukatan-cawan-ke-gram",
+    "tags": [
+      "cooking",
+      "conversion",
+      "measurement",
+      "baking"
+    ],
     "icon": "cups-to-grams",
     "badge": "new",
     "live": true
   },
   {
     "name": "Spin the Wheel",
-    "desc": "Spin a wheel of names or run a lucky draw of several winners with no repeats, using fair cryptographic randomness, weights, full screen and a share link. English and Bahasa Melayu.",
+    "desc": "Spin a wheel of names or run a lucky draw of several winners with no repeats, using fair cryptographic randomness, weights, full screen and a share link.",
     "url": "https://tool.thebukitbesi.com/spin-the-wheel/",
     "cat": "util",
+    "lang": "en",
+    "pair": "cabutan-bertuah",
+    "tags": [
+      "random",
+      "lucky-draw",
+      "games",
+      "classroom"
+    ],
     "icon": "spin-the-wheel",
     "badge": "new",
     "live": true
   },
   {
     "name": "Typing Test",
-    "desc": "Check your typing speed in WPM with 15-second to 2-minute tests in English or Bahasa Melayu: net and gross WPM, accuracy, missed keys and a WPM chart. English and Bahasa Melayu.",
+    "desc": "Check your typing speed in WPM with 15-second to 2-minute tests in English or Bahasa Melayu: net and gross WPM, accuracy, missed keys and a WPM chart.",
     "url": "https://tool.thebukitbesi.com/typing-test/",
     "cat": "util",
+    "lang": "en",
+    "pair": "ujian-menaip",
+    "tags": [
+      "typing",
+      "games",
+      "skills",
+      "classroom"
+    ],
     "icon": "typing-test",
     "badge": "new",
     "live": true
   },
   {
     "name": "QR Code Generator",
-    "desc": "Make static QR codes that never expire for links, Wi-Fi, WhatsApp, contact cards, email, SMS and maps, with colours, dot styles, a logo and PNG or SVG download. English and Bahasa Melayu.",
+    "desc": "Make static QR codes that never expire for links, Wi-Fi, WhatsApp, contact cards, email, SMS and maps, with colours, dot styles, a logo and PNG or SVG download.",
     "url": "https://tool.thebukitbesi.com/qr-code-generator/",
     "cat": "design",
+    "lang": "en",
+    "pair": "buat-qr-code",
+    "tags": [
+      "qr-code",
+      "links",
+      "whatsapp",
+      "printing"
+    ],
     "icon": "qr-code-generator",
     "badge": "new",
+    "flagship": 14,
     "live": true
   },
   {
     "name": "Online Timer and Stopwatch",
-    "desc": "Countdown timer with alarm, stopwatch with laps and a Pomodoro timer in one page, exact in background tabs, with presets, full screen and shareable links. English and Bahasa Melayu.",
+    "desc": "Countdown timer with alarm, stopwatch with laps and a Pomodoro timer in one page, exact in background tabs, with presets, full screen and shareable links.",
     "url": "https://tool.thebukitbesi.com/online-timer/",
     "cat": "util",
+    "lang": "en",
+    "pair": "jam-randik",
+    "tags": [
+      "timer",
+      "productivity",
+      "classroom",
+      "time"
+    ],
     "icon": "online-timer",
     "badge": "new",
     "live": true
   },
   {
     "name": "Image to Text (OCR)",
-    "desc": "Copy text from photos, screenshots and scans in your browser, never uploaded, in English, Malay, Chinese and Tamil, then copy or save as .txt. English and Bahasa Melayu.",
+    "desc": "Copy text from photos, screenshots and scans in your browser, never uploaded, in English, Malay, Chinese and Tamil, then copy or save as .txt.",
     "url": "https://tool.thebukitbesi.com/image-to-text/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "gambar-ke-teks",
+    "tags": [
+      "ocr",
+      "ai",
+      "image",
+      "text"
+    ],
     "icon": "image-to-text",
     "badge": "new",
     "live": true
   },
   {
     "name": "Invoice Generator Malaysia",
-    "desc": "Make free invoices, quotations and receipts in ringgit with SST per line, discounts, deposit and the amount in words, then save as PDF; drafts stay on your device. English and Bahasa Melayu.",
+    "desc": "Make free invoices, quotations and receipts in ringgit with SST per line, discounts, deposit and the amount in words, then save as PDF; drafts stay on your device.",
     "url": "https://tool.thebukitbesi.com/invoice-generator/",
     "cat": "util",
+    "lang": "en",
+    "pair": "buat-invois",
+    "tags": [
+      "business",
+      "invoices",
+      "sst",
+      "pdf"
+    ],
     "icon": "invoice-generator",
     "badge": "new",
     "live": true
   },
   {
     "name": "e-Invoice Malaysia Checker",
-    "desc": "Check whether your business must issue LHDN e-invoices or is exempt under the RM3 million rule from 1 September 2026, with your start date and relaxation period. English and Bahasa Melayu.",
+    "desc": "Check whether your business must issue LHDN e-invoices or is exempt under the RM3 million rule from 1 September 2026, with your start date and relaxation period.",
     "url": "https://tool.thebukitbesi.com/e-invoice-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "e-invois-lhdn",
+    "tags": [
+      "business",
+      "invoices",
+      "lhdn",
+      "tax"
+    ],
     "icon": "e-invoice-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "Pension Calculator Malaysia",
-    "desc": "Work out a civil servant's monthly pension, gratuity and GCR leave cash with JPA's formula, the RM1,000 minimum, optional retirement and the SSPA adjustment for pensioners. English and Bahasa Melayu.",
+    "desc": "Work out a civil servant's monthly pension, gratuity and GCR leave cash with JPA's formula, the RM1,000 minimum, optional retirement and the SSPA adjustment for pensioners.",
     "url": "https://tool.thebukitbesi.com/pension-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-pencen",
+    "tags": [
+      "retirement",
+      "civil-servants",
+      "pension",
+      "jpa"
+    ],
     "icon": "pension-calculator-malaysia",
     "badge": "new",
-    "live": true
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2026/10/pencen-minimum-rm1350.html",
+    "blogTitle": "Pencen Minimum RM1,350: Siapa Layak dan Berapa Naik (2027)"
   },
   {
     "name": "LPPSA Calculator",
-    "desc": "Work out a civil servant's LPPSA home financing limit by net income (up to RM1 million from 4 October 2026), the instalment at 4% or the blended 4.5% rate, tenure up to 40 years and second financing. English and Bahasa Melayu.",
+    "desc": "Work out a civil servant's LPPSA home financing limit by net income (up to RM1 million from 4 October 2026), the instalment at 4% or the blended 4.5% rate, tenure up to 40 years and second financing.",
     "url": "https://tool.thebukitbesi.com/lppsa-calculator/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-lppsa",
+    "tags": [
+      "home-loan",
+      "civil-servants",
+      "loans",
+      "property"
+    ],
     "icon": "lppsa-calculator",
     "badge": "new",
     "live": true
   },
   {
     "name": "UPU Merit Calculator",
-    "desc": "Work out your UPU merit score with the official 2026/2027 formula: SPM (STEM A, B, C, Arts and Humanities), STPM, matriculation, asasi and STAM, 90% academic and 10% co-curriculum. English and Bahasa Melayu.",
+    "desc": "Work out your UPU merit score with the official 2026/2027 formula: SPM (STEM A, B, C, Arts and Humanities), STPM, matriculation, asasi and STAM, 90% academic and 10% co-curriculum.",
     "url": "https://tool.thebukitbesi.com/upu-merit-calculator/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-merit-upu",
+    "tags": [
+      "education",
+      "students",
+      "university",
+      "grades"
+    ],
     "icon": "upu-merit-calculator",
     "badge": "new",
-    "live": true
+    "live": true,
+    "featured": {
+      "rank": 12,
+      "months": [
+        2,
+        3,
+        4
+      ]
+    }
   },
   {
     "name": "MyKad IC Number Decoder",
-    "desc": "Read a Malaysian IC number: date of birth, age and state or country of birth from JPN's official codes, with a list mode and masked CSV. Nothing is stored or sent. English and Bahasa Melayu.",
+    "desc": "Read a Malaysian IC number: date of birth, age and state or country of birth from JPN's official codes, with a list mode and masked CSV. Nothing is stored or sent.",
     "url": "https://tool.thebukitbesi.com/malaysia-ic-number-decoder/",
     "cat": "util",
+    "lang": "en",
+    "pair": "kod-negeri-ic",
+    "tags": [
+      "mykad",
+      "identity",
+      "dates",
+      "privacy"
+    ],
     "icon": "malaysia-ic-number-decoder",
     "badge": "new",
     "live": true
   },
   {
     "name": "AI Summarizer",
-    "desc": "Summarize articles, essays and notes of up to 12,000 characters as bullets, a paragraph or key points, in English or Malay, with reading time saved. English and Bahasa Melayu.",
+    "desc": "Summarize articles, essays and notes of up to 12,000 characters as bullets, a paragraph or key points, in English or Malay, with reading time saved.",
     "url": "https://tool.thebukitbesi.com/ai-summarizer/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "ringkaskan-teks",
+    "tags": [
+      "ai",
+      "writing",
+      "summaries",
+      "malay"
+    ],
     "icon": "ai-summarizer",
     "badge": "new",
     "live": true
   },
   {
     "name": "AI Caption Generator",
-    "desc": "Five captions for Instagram, TikTok, Facebook, X, LinkedIn or Threads in English, Malay or Manglish, with Malaysian occasions and hashtags within the 2026 limits. English and Bahasa Melayu.",
+    "desc": "Five captions for Instagram, TikTok, Facebook, X, LinkedIn or Threads in English, Malay or Manglish, with Malaysian occasions and hashtags within the 2026 limits.",
     "url": "https://tool.thebukitbesi.com/caption-generator/",
     "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-kapsyen",
+    "tags": [
+      "ai",
+      "social-media",
+      "writing",
+      "hashtags"
+    ],
     "icon": "caption-generator",
     "badge": "new",
     "live": true
@@ -427,6 +794,13 @@
     "desc": "PDPA 2010 privacy policy in English and Bahasa Melayu with the Google AdSense and Analytics statements. Copy or download as Word.",
     "url": "https://tool.thebukitbesi.com/privacy-policy-generator/",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "legal",
+      "pdpa",
+      "adsense",
+      "blogger"
+    ],
     "icon": "free-privacy-policy-generator",
     "badge": "new",
     "live": true
@@ -436,6 +810,13 @@
     "desc": "Tag links with utm_source, medium and campaign, see which GA4 channel the visits land in, and get a QR code.",
     "url": "https://tool.thebukitbesi.com/utm-builder/",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "links",
+      "analytics",
+      "marketing",
+      "qr-code"
+    ],
     "icon": "secure-link-generator",
     "badge": "new",
     "live": true
@@ -445,15 +826,30 @@
     "desc": "wa.me click-to-chat link with a pre-filled message, QR code and website button. Converts Malaysian numbers like 012.",
     "url": "https://tool.thebukitbesi.com/whatsapp-link-generator/",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "whatsapp",
+      "links",
+      "qr-code",
+      "marketing"
+    ],
     "icon": "whatsapp-link-creator",
     "badge": "new",
     "live": true
   },
   {
     "name": "Parcel Tracking Malaysia",
-    "desc": "Paste any tracking number to identify the courier and open its official tracking page: Pos Laju, J&T, SPX, Ninja Van, DHL, GDEX and more. English and Bahasa Melayu.",
+    "desc": "Paste any tracking number to identify the courier and open its official tracking page: Pos Laju, J&T, SPX, Ninja Van, DHL, GDEX and more.",
     "url": "https://tool.thebukitbesi.com/parcel-tracking-malaysia/",
     "cat": "util",
+    "lang": "en",
+    "pair": "semak-tracking-parcel",
+    "tags": [
+      "courier",
+      "parcel-tracking",
+      "shopping",
+      "business"
+    ],
     "icon": "parcel-tracking-malaysia",
     "badge": "new",
     "live": true
@@ -463,15 +859,31 @@
     "desc": "JPG to PDF, PDF to JPG, merge, split and organise pages, PDF to Word, Word to PDF and compress, all in your browser.",
     "url": "https://tool.thebukitbesi.com/pdf-converter/",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "pdf",
+      "documents",
+      "image",
+      "conversion"
+    ],
     "icon": "pdf-converter",
     "badge": "",
+    "flagship": 12,
     "live": true
   },
   {
     "name": "Currency Converter Malaysia",
-    "desc": "Ringgit converter at Bank Negara's 12:00 middle rate, updated daily, with a money changer rate check and a ringgit table for every currency. English and Bahasa Melayu.",
+    "desc": "Ringgit converter at Bank Negara's 12:00 middle rate, updated daily, with a money changer rate check and a ringgit table for every currency.",
     "url": "https://tool.thebukitbesi.com/currency-converter-malaysia/",
     "cat": "util",
+    "lang": "en",
+    "pair": "penukar-mata-wang",
+    "tags": [
+      "currency",
+      "bnm",
+      "conversion",
+      "travel"
+    ],
     "icon": "currency-converter-malaysia",
     "badge": "new",
     "live": true
@@ -481,6 +893,14 @@
     "desc": "See your public IP, country and ISP, and look up any IP or domain: owner, range, abuse email, reverse DNS and private or public type.",
     "url": "https://tool.thebukitbesi.com/ip-lookup/",
     "cat": "util",
+    "lang": "en",
+    "pair": "semak-ip",
+    "tags": [
+      "network",
+      "ip-address",
+      "internet",
+      "privacy"
+    ],
     "icon": "ip-lookup",
     "badge": "new",
     "live": true
@@ -490,6 +910,14 @@
     "desc": "Convert length, weight, volume, temperature, speed, data, pressure, energy, power and fuel economy, plus kati, tahil, pikul and gantang.",
     "url": "https://tool.thebukitbesi.com/unit-converter/",
     "cat": "util",
+    "lang": "en",
+    "pair": "penukar-unit",
+    "tags": [
+      "conversion",
+      "measurement",
+      "units",
+      "land"
+    ],
     "icon": "unit-converter",
     "badge": "new",
     "live": true
@@ -499,6 +927,13 @@
     "desc": "Measure download, upload, ping and jitter for your internet connection.",
     "url": "https://www.thebukitbesi.com/p/tm-speed-test.html",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "internet",
+      "speed-test",
+      "network",
+      "unifi"
+    ],
     "icon": "tm-speed-test",
     "badge": "",
     "live": true
@@ -508,501 +943,1024 @@
     "desc": "Run an internet speed test and review bandwidth and connection latency.",
     "url": "https://www.thebukitbesi.com/p/internet-speed-test.html",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "internet",
+      "speed-test",
+      "network"
+    ],
     "icon": "internet-speed-test",
     "badge": "",
     "live": true
   },
   {
     "name": "Malaysia Salary Calculator",
-    "desc": "Work out 2026 take-home pay after EPF, SOCSO, EIS, LINDUNG 24 Jam and PCB tax, plus your employer's cost. English and Bahasa Melayu.",
+    "desc": "Work out 2026 take-home pay after EPF, SOCSO, EIS, LINDUNG 24 Jam and PCB tax, plus your employer's cost.",
     "url": "https://tool.thebukitbesi.com/salary-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-gaji",
+    "tags": [
+      "salary",
+      "epf",
+      "socso",
+      "pcb",
+      "payroll"
+    ],
     "icon": "salary-calculator-malaysia",
     "badge": "new",
-    "live": true
+    "flagship": 1,
+    "live": true,
+    "featured": {
+      "rank": 1
+    }
   },
   {
     "name": "Income Tax Calculator Malaysia",
-    "desc": "Work out YA2026 income tax with every LHDN relief, rebates, zakat and a PCB refund check, and compare it with the Budget 2027 proposal. English and Bahasa Melayu.",
+    "desc": "Work out YA2026 income tax with every LHDN relief, rebates, zakat and a PCB refund check, and compare it with the Budget 2027 proposal.",
     "url": "https://tool.thebukitbesi.com/income-tax-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-cukai-pendapatan",
+    "tags": [
+      "tax",
+      "lhdn",
+      "pcb",
+      "tax-relief",
+      "salary"
+    ],
     "icon": "income-tax-calculator-malaysia",
     "badge": "new",
-    "live": true
+    "flagship": 2,
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2025/10/pelepasan-cukai-2024-2025.html",
+    "blogTitle": "10 Pelepasan Cukai 2024 Paling Bernilai Untuk e-Filing 2025",
+    "featured": {
+      "rank": 3,
+      "months": [
+        3,
+        4,
+        5
+      ]
+    }
   },
   {
     "name": "Car Loan Calculator Malaysia",
-    "desc": "Monthly car loan instalment under the 2026 hire purchase rules: EIR or flat rate, flat-to-EIR conversion, total interest and early settlement with the Rule of 78. English and Bahasa Melayu.",
+    "desc": "Monthly car loan instalment under the 2026 hire purchase rules: EIR or flat rate, flat-to-EIR conversion, total interest and early settlement with the Rule of 78.",
     "url": "https://tool.thebukitbesi.com/car-loan-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-loan-kereta",
+    "tags": [
+      "car",
+      "loans",
+      "hire-purchase",
+      "interest"
+    ],
     "icon": "car-loan-calculator-malaysia",
     "badge": "new",
-    "live": true
+    "flagship": 9,
+    "live": true,
+    "featured": {
+      "rank": 8
+    }
   },
   {
     "name": "ASB Dividend Calculator",
-    "desc": "Work out your ASB dividend and bonus from each month's lowest balance, project 10+ years of compounding and test whether ASB financing pays. English and Bahasa Melayu.",
+    "desc": "Work out your ASB dividend and bonus from each month's lowest balance, project 10+ years of compounding and test whether ASB financing pays.",
     "url": "https://tool.thebukitbesi.com/asb-dividend-calculator/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-dividen-asb",
+    "tags": [
+      "savings",
+      "dividends",
+      "asb",
+      "investing"
+    ],
     "icon": "asb-dividend-calculator",
     "badge": "new",
-    "live": true
+    "live": true,
+    "featured": {
+      "rank": 11,
+      "months": [
+        12,
+        1
+      ]
+    }
   },
   {
     "name": "Prorated Salary Calculator Malaysia",
-    "desc": "Pay for a part month when joining, resigning or taking unpaid leave, by section 18A of the Employment Act, with working-day and 26-day comparisons. English and Bahasa Melayu.",
+    "desc": "Pay for a part month when joining, resigning or taking unpaid leave, by section 18A of the Employment Act, with working-day and 26-day comparisons.",
     "url": "https://tool.thebukitbesi.com/prorated-salary-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-gaji-prorata",
+    "tags": [
+      "salary",
+      "payroll",
+      "employment-act",
+      "work-days"
+    ],
     "icon": "prorated-salary-calculator-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "Overtime Calculator Malaysia",
-    "desc": "Work out OT, rest day and public holiday pay under the Employment Act 1955: hourly rate, 1.5×, 2× and 3× rates, the RM4,000 rule and the 104-hour limit. English and Bahasa Melayu.",
+    "desc": "Work out OT, rest day and public holiday pay under the Employment Act 1955: hourly rate, 1.5×, 2× and 3× rates, the RM4,000 rule and the 104-hour limit.",
     "url": "https://tool.thebukitbesi.com/overtime-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-ot",
+    "tags": [
+      "salary",
+      "overtime",
+      "employment-act",
+      "payroll"
+    ],
     "icon": "overtime-calculator-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Minyak (Fuel Cost Calculator)",
-    "desc": "Trip cost and RM per km at this week's official RON95 BUDI95, RON95, RON97 and diesel prices, fuel consumption from a fill-up and the 300-litre BUDI95 quota. Bahasa Melayu and English.",
+    "desc": "Trip cost and RM per km at this week's official RON95 BUDI95, RON95, RON97 and diesel prices, fuel consumption from a fill-up and the 300-litre BUDI95 quota.",
     "url": "https://tool.thebukitbesi.com/kalkulator-minyak/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "fuel-cost-calculator-malaysia",
+    "tags": [
+      "fuel",
+      "car",
+      "budi95",
+      "travel"
+    ],
     "icon": "kalkulator-minyak",
     "badge": "new",
-    "live": true
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2025/09/cara-semak-budi95-setel.html",
+    "blogTitle": "Cara Semak BUDI95: Status Kelayakan & Baki Kuota RON95 di Setel"
   },
   {
     "name": "Kalkulator NCD Insurans Kereta",
-    "desc": "Your no claim discount by claim-free years (25% to 55% for cars, up to 25% for motorcycles), premium after NCD and 8% SST, and whether a claim is worth losing your NCD. Bahasa Melayu and English.",
+    "desc": "Your no claim discount by claim-free years (25% to 55% for cars, up to 25% for motorcycles), premium after NCD and 8% SST, and whether a claim is worth losing your NCD.",
     "url": "https://tool.thebukitbesi.com/kalkulator-ncd/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "ncd-calculator-malaysia",
+    "tags": [
+      "car",
+      "insurance",
+      "ncd",
+      "sst"
+    ],
     "icon": "kalkulator-ncd",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Iddah & Ihdad",
-    "desc": "When the iddah ends after divorce (three periods of purity, three Hijri months or pregnancy) or a husband's death (4 months 10 days), with ihdad and rujuk dates on the Malaysian takwim. Bahasa Melayu and English.",
+    "desc": "When the iddah ends after divorce (three periods of purity, three Hijri months or pregnancy) or a husband's death (4 months 10 days), with ihdad and rujuk dates on the Malaysian takwim.",
     "url": "https://tool.thebukitbesi.com/kalkulator-iddah/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "iddah-calculator",
+    "tags": [
+      "islamic",
+      "marriage",
+      "hijri",
+      "dates"
+    ],
     "icon": "kalkulator-iddah",
     "badge": "new",
     "live": true
   },
   {
     "name": "Tukar Tarikh Hijrah ke Masihi",
-    "desc": "Convert Hijri and Gregorian dates on Malaysia's official takwim (MABIMS criteria), today's Hijri date and the next Ramadan, Hari Raya and Islamic holidays. Bahasa Melayu and English.",
+    "desc": "Convert Hijri and Gregorian dates on Malaysia's official takwim (MABIMS criteria), today's Hijri date and the next Ramadan, Hari Raya and Islamic holidays.",
     "url": "https://tool.thebukitbesi.com/tukar-tarikh-hijrah/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "hijri-date-converter",
+    "tags": [
+      "hijri",
+      "islamic",
+      "dates",
+      "calendar"
+    ],
     "icon": "tukar-tarikh-hijrah",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Bil Elektrik TNB",
-    "desc": "Your TNB domestic bill by the RP4 tariff: 44.43 sen/kWh less the EEI rebate, AFA, the RM10 retail charge, KWTBB and SST, with the 800 kWh protection to December 2026. Bahasa Melayu and English.",
+    "desc": "Your TNB domestic bill by the RP4 tariff: 44.43 sen/kWh less the EEI rebate, AFA, the RM10 retail charge, KWTBB and SST, with the 800 kWh protection to December 2026.",
     "url": "https://tool.thebukitbesi.com/kalkulator-bil-elektrik-tnb/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "tnb-bill-calculator",
+    "tags": [
+      "bills",
+      "electricity",
+      "tnb",
+      "home"
+    ],
     "icon": "kalkulator-bil-elektrik-tnb",
     "badge": "new",
-    "live": true
+    "flagship": 7,
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2025/08/cara-guna-mytnb-semak-bil-online.html",
+    "blogTitle": "Cara Guna MyTNB & Semak Bil Elektrik Online",
+    "featured": {
+      "rank": 7
+    }
   },
   {
     "name": "Kalkulator PTPTN",
-    "desc": "PTPTN monthly instalment with the 1% a year ujrah, total repaid, early settlement saving and the restructuring minimum. Bahasa Melayu and English.",
+    "desc": "PTPTN monthly instalment with the 1% a year ujrah, total repaid, early settlement saving and the restructuring minimum.",
     "url": "https://tool.thebukitbesi.com/kalkulator-ptptn/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "ptptn-repayment-calculator",
+    "tags": [
+      "education",
+      "loans",
+      "ptptn",
+      "students"
+    ],
     "icon": "kalkulator-ptptn",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Fidyah",
-    "desc": "Fidyah for missed Ramadan fasts at each state's 2026 rate, multiplied for every Ramadan passed, for pregnant and nursing women and those unable to fast. Bahasa Melayu and English.",
+    "desc": "Fidyah for missed Ramadan fasts at each state's 2026 rate, multiplied for every Ramadan passed, for pregnant and nursing women and those unable to fast.",
     "url": "https://tool.thebukitbesi.com/kalkulator-fidyah/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "fidyah-calculator",
+    "tags": [
+      "islamic",
+      "fidyah",
+      "ramadan",
+      "zakat"
+    ],
     "icon": "kalkulator-fidyah",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Gabung Hutang (Debt Consolidation)",
-    "desc": "Compare paying 15–18% credit card debt as it is with one personal loan: interest, stamp duty, EIR, monthly payment and the real saving. Bahasa Melayu and English.",
+    "desc": "Compare paying 15–18% credit card debt as it is with one personal loan: interest, stamp duty, EIR, monthly payment and the real saving.",
     "url": "https://tool.thebukitbesi.com/kalkulator-gabung-hutang/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "debt-consolidation-calculator-malaysia",
+    "tags": [
+      "debt",
+      "loans",
+      "credit-cards",
+      "interest"
+    ],
     "icon": "kalkulator-gabung-hutang",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Refinance Rumah",
-    "desc": "Is refinancing your home loan worth it: old against new instalment, interest saved, 0.5% stamp duty, SRO 2023 legal fees, lock-in penalty, cash-out and break-even. Bahasa Melayu and English.",
+    "desc": "Is refinancing your home loan worth it: old against new instalment, interest saved, 0.5% stamp duty, SRO 2023 legal fees, lock-in penalty, cash-out and break-even.",
     "url": "https://tool.thebukitbesi.com/kalkulator-refinance-rumah/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "refinance-calculator-malaysia",
+    "tags": [
+      "home-loan",
+      "property",
+      "refinance",
+      "interest"
+    ],
     "icon": "kalkulator-refinance-rumah",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Sewa atau Beli Rumah",
-    "desc": "Rent or buy in Malaysia: your wealth after 5, 10 or 20 years with stamp duty, legal fees, instalments, rising rent, price growth and investment returns. Bahasa Melayu and English.",
+    "desc": "Rent or buy in Malaysia: your wealth after 5, 10 or 20 years with stamp duty, legal fees, instalments, rising rent, price growth and investment returns.",
     "url": "https://tool.thebukitbesi.com/kalkulator-sewa-atau-beli-rumah/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "rent-vs-buy-calculator-malaysia",
+    "tags": [
+      "property",
+      "home-loan",
+      "rent",
+      "investing"
+    ],
     "icon": "kalkulator-sewa-atau-beli-rumah",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Fixed Deposit (FD)",
-    "desc": "Fixed deposit interest for 1 to 60 months, maturity amount, monthly interest, renewals, return after inflation and the RM250,000 PIDM limit. Bahasa Melayu and English.",
+    "desc": "Fixed deposit interest for 1 to 60 months, maturity amount, monthly interest, renewals, return after inflation and the RM250,000 PIDM limit.",
     "url": "https://tool.thebukitbesi.com/kalkulator-fixed-deposit/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "fixed-deposit-calculator-malaysia",
+    "tags": [
+      "savings",
+      "interest",
+      "fixed-deposit",
+      "banking"
+    ],
     "icon": "kalkulator-fixed-deposit",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Kos Pekerja (Employer Cost)",
-    "desc": "What an employee really costs: employer EPF, SOCSO, EIS, the HRD Corp levy, bonus and foreign workers, monthly and yearly. Bahasa Melayu and English.",
+    "desc": "What an employee really costs: employer EPF, SOCSO, EIS, the HRD Corp levy, bonus and foreign workers, monthly and yearly.",
     "url": "https://tool.thebukitbesi.com/kalkulator-kos-pekerja/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "employer-cost-calculator-malaysia",
+    "tags": [
+      "payroll",
+      "employer",
+      "epf",
+      "socso",
+      "business"
+    ],
     "icon": "kalkulator-kos-pekerja",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Margin Untung (Profit Margin)",
-    "desc": "Profit per unit after marketplace fees, shipping and ads, margin vs markup, break-even price and the price for a target margin. Bahasa Melayu and English.",
+    "desc": "Profit per unit after marketplace fees, shipping and ads, margin vs markup, break-even price and the price for a target margin.",
     "url": "https://tool.thebukitbesi.com/kalkulator-margin-untung/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "profit-margin-calculator-malaysia",
+    "tags": [
+      "business",
+      "pricing",
+      "online-selling",
+      "profit"
+    ],
     "icon": "kalkulator-margin-untung",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator ROAS (ROAS Calculator)",
-    "desc": "Return on ad spend, ROI, break-even ROAS from your margin, CPA, ACoS and the 8% service tax on ad spend. Bahasa Melayu and English.",
+    "desc": "Return on ad spend, ROI, break-even ROAS from your margin, CPA, ACoS and the 8% service tax on ad spend.",
     "url": "https://tool.thebukitbesi.com/kalkulator-roas/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "roas-calculator",
+    "tags": [
+      "business",
+      "marketing",
+      "ads",
+      "profit"
+    ],
     "icon": "kalkulator-roas",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Caj Freelance (Freelance Rate)",
-    "desc": "The hourly and day rate a freelancer needs to take home a target income after expenses, EPF i-Saraan and income tax. Bahasa Melayu and English.",
+    "desc": "The hourly and day rate a freelancer needs to take home a target income after expenses, EPF i-Saraan and income tax.",
     "url": "https://tool.thebukitbesi.com/kalkulator-caj-freelance/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "freelance-rate-calculator-malaysia",
+    "tags": [
+      "freelance",
+      "pricing",
+      "tax",
+      "business"
+    ],
     "icon": "kalkulator-caj-freelance",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Hari Bekerja (Working Days)",
-    "desc": "Working days between two dates in every state for 2026 and 2027, minus weekends, public holidays and leave, plus deadline dates. Bahasa Melayu and English.",
+    "desc": "Working days between two dates in every state for 2026 and 2027, minus weekends, public holidays and leave, plus deadline dates.",
     "url": "https://tool.thebukitbesi.com/kalkulator-hari-bekerja/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "working-days-calculator-malaysia",
+    "tags": [
+      "work-days",
+      "public-holidays",
+      "dates",
+      "employment-act"
+    ],
     "icon": "kalkulator-hari-bekerja",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Umur Bersara (Retirement Age)",
-    "desc": "Retirement date at 60, time left, EPF ages 50, 55, 60 and 75, and a civil servant's pension and gratuity. Bahasa Melayu and English.",
+    "desc": "Retirement date at 60, time left, EPF ages 50, 55, 60 and 75, and a civil servant's pension and gratuity.",
     "url": "https://tool.thebukitbesi.com/kalkulator-umur-bersara/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "retirement-age-calculator-malaysia",
+    "tags": [
+      "retirement",
+      "age",
+      "epf",
+      "civil-servants"
+    ],
     "icon": "kalkulator-umur-bersara",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator SSPN (SSPN Calculator)",
-    "desc": "Simpan SSPN balance with the 4.10% dividend for 2025, the RM8,000 tax relief and the tax you save at your income. Bahasa Melayu and English.",
+    "desc": "Simpan SSPN balance with the 4.10% dividend for 2025, the RM8,000 tax relief and the tax you save at your income.",
     "url": "https://tool.thebukitbesi.com/kalkulator-sspn/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "sspn-calculator",
+    "tags": [
+      "education",
+      "savings",
+      "tax-relief",
+      "dividends"
+    ],
     "icon": "kalkulator-sspn",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Bil Air (Water Bill)",
-    "desc": "Domestic water bill from m³ at the current block tariffs for Selangor, KL, Putrajaya, Johor, Penang, Melaka, Kedah, Kelantan and Terengganu. Bahasa Melayu and English.",
+    "desc": "Domestic water bill from m³ at the current block tariffs for Selangor, KL, Putrajaya, Johor, Penang, Melaka, Kedah, Kelantan and Terengganu.",
     "url": "https://tool.thebukitbesi.com/kalkulator-bil-air/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "water-bill-calculator-malaysia",
+    "tags": [
+      "bills",
+      "water",
+      "home"
+    ],
     "icon": "kalkulator-bil-air",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Unit Trust (Unit Trust Returns)",
-    "desc": "Unit trust value after the sales charge and yearly fees, net return a year, and the same plan through EPF i-Invest at 0.5%. Bahasa Melayu and English.",
+    "desc": "Unit trust value after the sales charge and yearly fees, net return a year, and the same plan through EPF i-Invest at 0.5%.",
     "url": "https://tool.thebukitbesi.com/kalkulator-unit-trust/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "unit-trust-calculator-malaysia",
+    "tags": [
+      "investing",
+      "savings",
+      "epf",
+      "fees"
+    ],
     "icon": "kalkulator-unit-trust",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Kos Pendidikan Anak (Education Cost)",
-    "desc": "Your child's university cost at future prices and the monthly saving needed, with education inflation and a savings return. Bahasa Melayu and English.",
+    "desc": "Your child's university cost at future prices and the monthly saving needed, with education inflation and a savings return.",
     "url": "https://tool.thebukitbesi.com/kalkulator-kos-pendidikan-anak/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "education-cost-calculator-malaysia",
+    "tags": [
+      "education",
+      "savings",
+      "inflation",
+      "family"
+    ],
     "icon": "kalkulator-kos-pendidikan-anak",
     "badge": "new",
     "live": true
   },
   {
     "name": "Waktu Solat (Prayer Times)",
-    "desc": "Today's prayer times for all 60 JAKIM zones with a live countdown, monthly timetable, imsak and syuruk, and your zone from GPS. Bahasa Melayu and English.",
+    "desc": "Today's prayer times for all 60 JAKIM zones with a live countdown, monthly timetable, imsak and syuruk, and your zone from GPS.",
     "url": "https://tool.thebukitbesi.com/waktu-solat/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "prayer-times-malaysia",
+    "tags": [
+      "prayer-times",
+      "islamic",
+      "jakim",
+      "daily"
+    ],
     "icon": "waktu-solat",
     "badge": "new",
-    "live": true
+    "flagship": 5,
+    "live": true,
+    "featured": {
+      "rank": 2
+    }
   },
   {
     "name": "Arah Kiblat (Qibla Direction)",
-    "desc": "Qibla bearing from true north for 18 Malaysian towns or your GPS location, with a compass, degrees and minutes, and distance to the Kaaba. Bahasa Melayu and English.",
+    "desc": "Qibla bearing from true north for 18 Malaysian towns or your GPS location, with a compass, degrees and minutes, and distance to the Kaaba.",
     "url": "https://tool.thebukitbesi.com/arah-kiblat/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "qibla-direction-malaysia",
+    "tags": [
+      "qibla",
+      "islamic",
+      "prayer-times",
+      "location"
+    ],
     "icon": "arah-kiblat",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Simpanan Persaraan (Retirement Savings)",
-    "desc": "How much you need at retirement for your monthly expenses with inflation, whether your EPF savings are enough and how long they last. Bahasa Melayu and English.",
+    "desc": "How much you need at retirement for your monthly expenses with inflation, whether your EPF savings are enough and how long they last.",
     "url": "https://tool.thebukitbesi.com/kalkulator-simpanan-persaraan/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "retirement-savings-calculator-malaysia",
+    "tags": [
+      "retirement",
+      "savings",
+      "epf",
+      "inflation"
+    ],
     "icon": "kalkulator-simpanan-persaraan",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Cuti Tahunan (Annual Leave)",
-    "desc": "Annual leave under the Employment Act (8, 12 or 16 days), pro rata for joiners and leavers, unused leave pay, sick, maternity and paternity leave. Bahasa Melayu and English.",
+    "desc": "Annual leave under the Employment Act (8, 12 or 16 days), pro rata for joiners and leavers, unused leave pay, sick, maternity and paternity leave.",
     "url": "https://tool.thebukitbesi.com/kalkulator-cuti-tahunan/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "annual-leave-calculator-malaysia",
+    "tags": [
+      "leave",
+      "employment-act",
+      "work-days",
+      "payroll"
+    ],
     "icon": "kalkulator-cuti-tahunan",
     "badge": "new",
-    "live": true
+    "live": true,
+    "featured": {
+      "rank": 13,
+      "months": [
+        12,
+        1
+      ]
+    }
   },
   {
     "name": "Kalkulator Faedah Penamatan (Termination Benefits)",
-    "desc": "Minimum termination or retrenchment benefit (10, 15 or 20 days a year), notice period and pay in lieu of notice. Bahasa Melayu and English.",
+    "desc": "Minimum termination or retrenchment benefit (10, 15 or 20 days a year), notice period and pay in lieu of notice.",
     "url": "https://tool.thebukitbesi.com/kalkulator-faedah-penamatan/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "termination-benefits-calculator-malaysia",
+    "tags": [
+      "employment-act",
+      "termination",
+      "salary",
+      "payroll"
+    ],
     "icon": "kalkulator-faedah-penamatan",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Roadtax (Road Tax Calculator)",
-    "desc": "JPJ road tax by engine cc or EV motor kW: saloon or non-saloon, private or company, Peninsular, Sabah, Sarawak, Labuan, Langkawi; motorcycles and e-motorcycles; 6 or 12 months. Bahasa Melayu and English.",
+    "desc": "JPJ road tax by engine cc or EV motor kW: saloon or non-saloon, private or company, Peninsular, Sabah, Sarawak, Labuan, Langkawi; motorcycles and e-motorcycles; 6 or 12 months.",
     "url": "https://tool.thebukitbesi.com/kalkulator-roadtax/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "road-tax-calculator-malaysia",
+    "tags": [
+      "car",
+      "road-tax",
+      "jpj",
+      "motorcycle"
+    ],
     "icon": "kalkulator-roadtax",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator SST (SST Calculator)",
-    "desc": "Add or remove Malaysian sales and service tax at 8%, 6%, 10% or 5%, with the restaurant service charge rule, current rates and registration thresholds. Bahasa Melayu and English.",
+    "desc": "Add or remove Malaysian sales and service tax at 8%, 6%, 10% or 5%, with the restaurant service charge rule, current rates and registration thresholds.",
     "url": "https://tool.thebukitbesi.com/kalkulator-sst/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "sst-calculator-malaysia",
+    "tags": [
+      "tax",
+      "sst",
+      "business",
+      "pricing"
+    ],
     "icon": "kalkulator-sst",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Saham Bursa (Bursa Share Fees)",
-    "desc": "Bursa Malaysia trading costs: brokerage with minimum, 0.03% clearing fee, 0.1% stamp duty, SST on ETFs and REITs, net profit and break-even price. Bahasa Melayu and English.",
+    "desc": "Bursa Malaysia trading costs: brokerage with minimum, 0.03% clearing fee, 0.1% stamp duty, SST on ETFs and REITs, net profit and break-even price.",
     "url": "https://tool.thebukitbesi.com/kalkulator-saham-bursa/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "bursa-share-fee-calculator",
+    "tags": [
+      "investing",
+      "shares",
+      "fees",
+      "stamp-duty"
+    ],
     "icon": "kalkulator-saham-bursa",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Duti Setem Sewa (Tenancy Stamp Duty)",
-    "desc": "Tenancy agreement stamp duty at RM1, RM3, RM5 or RM7 per RM250 of yearly rent, copies, the old rule, and gross and net rental yield. Bahasa Melayu and English.",
+    "desc": "Tenancy agreement stamp duty at RM1, RM3, RM5 or RM7 per RM250 of yearly rent, copies, the old rule, and gross and net rental yield.",
     "url": "https://tool.thebukitbesi.com/kalkulator-duti-setem-sewa/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "tenancy-stamp-duty-calculator-malaysia",
+    "tags": [
+      "property",
+      "rent",
+      "stamp-duty",
+      "legal"
+    ],
     "icon": "kalkulator-duti-setem-sewa",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator SIP PERKESO (EIS Calculator)",
-    "desc": "PERKESO EIS Job Search Allowance month by month (80% to 30% for 3 to 6 months), the 50% early re-employment allowance and mobility aid from October 2026. Bahasa Melayu and English.",
+    "desc": "PERKESO EIS Job Search Allowance month by month (80% to 30% for 3 to 6 months), the 50% early re-employment allowance and mobility aid from October 2026.",
     "url": "https://tool.thebukitbesi.com/kalkulator-sip-perkeso/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "eis-calculator-malaysia",
+    "tags": [
+      "socso",
+      "termination",
+      "salary",
+      "payroll",
+      "benefits"
+    ],
     "icon": "kalkulator-sip-perkeso",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Mas Kahwin (Mas Kahwin Malaysia)",
-    "desc": "Mas kahwin rates by state with verification status, the value in 999 and 916 gold and gold dinars at today's price, and a wedding cost planner. Bahasa Melayu and English.",
+    "desc": "Mas kahwin rates by state with verification status, the value in 999 and 916 gold and gold dinars at today's price, and a wedding cost planner.",
     "url": "https://tool.thebukitbesi.com/kalkulator-mas-kahwin/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "mas-kahwin-malaysia",
+    "tags": [
+      "marriage",
+      "gold",
+      "islamic",
+      "wedding"
+    ],
     "icon": "kalkulator-mas-kahwin",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Tabung Haji (Hajj Cost Calculator)",
-    "desc": "Hajj cost for B40, M40 and T20 in 2026 and 2027, and how long your Tabung Haji savings take to reach the RM15,000 offer threshold with hibah. Bahasa Melayu and English.",
+    "desc": "Hajj cost for B40, M40 and T20 in 2026 and 2027, and how long your Tabung Haji savings take to reach the RM15,000 offer threshold with hibah.",
     "url": "https://tool.thebukitbesi.com/kalkulator-tabung-haji/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "hajj-cost-calculator-malaysia",
+    "tags": [
+      "hajj",
+      "savings",
+      "islamic",
+      "tabung-haji"
+    ],
     "icon": "kalkulator-tabung-haji",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator STR dan SARA (STR Calculator)",
-    "desc": "STR 2026 by household income and children, SARA RM1,200 or RM2,400, singles and senior citizens, with the payment phases. Bahasa Melayu and English.",
+    "desc": "STR 2026 by household income and children, SARA RM1,200 or RM2,400, singles and senior citizens, with the payment phases.",
     "url": "https://tool.thebukitbesi.com/kalkulator-str/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "str-calculator-malaysia",
+    "tags": [
+      "government-aid",
+      "str",
+      "sara",
+      "household"
+    ],
     "icon": "kalkulator-str",
     "badge": "new",
-    "live": true
+    "flagship": 6,
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2025/08/bantuan-sara-rm100-mykad.html",
+    "blogTitle": "SARA RM100 One-Off: Semakan Bantuan & Penebusan Guna MyKad",
+    "featured": {
+      "rank": 10,
+      "months": [
+        1,
+        2
+      ]
+    }
   },
   {
     "name": "Kalkulator Gaji SSPA (SSPA Salary Calculator)",
-    "desc": "New civil service salary under SSPA: phase 1 8% with the RM240 minimum and phase 2 7% compounding, Top Management rates and pensions. Bahasa Melayu and English.",
+    "desc": "New civil service salary under SSPA: phase 1 8% with the RM240 minimum and phase 2 7% compounding, Top Management rates and pensions.",
     "url": "https://tool.thebukitbesi.com/kalkulator-gaji-sspa/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "sspa-salary-calculator",
+    "tags": [
+      "civil-servants",
+      "salary",
+      "sspa",
+      "pension"
+    ],
     "icon": "kalkulator-gaji-sspa",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Ar-Rahnu (Ar-Rahnu Calculator)",
-    "desc": "Islamic gold pawn financing and charges at today's gold price: bank tawarruq rates against safekeeping fees for Bank Muamalat, Bank Islam, TEKUN and YaPEIM. Bahasa Melayu and English.",
+    "desc": "Islamic gold pawn financing and charges at today's gold price: bank tawarruq rates against safekeeping fees for Bank Muamalat, Bank Islam, TEKUN and YaPEIM.",
     "url": "https://tool.thebukitbesi.com/kalkulator-ar-rahnu/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "ar-rahnu-calculator-malaysia",
+    "tags": [
+      "gold",
+      "islamic",
+      "loans",
+      "pawn"
+    ],
     "icon": "kalkulator-ar-rahnu",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Umur (Age Calculator)",
-    "desc": "Exact age in years, months and days, Hijri age on Malaysia's takwim, next birthday and Malaysia's official ages from MyKad to retirement. Bahasa Melayu and English.",
+    "desc": "Exact age in years, months and days, Hijri age on Malaysia's takwim, next birthday and Malaysia's official ages from MyKad to retirement.",
     "url": "https://tool.thebukitbesi.com/kalkulator-umur/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "age-calculator-malaysia",
+    "tags": [
+      "age",
+      "dates",
+      "hijri",
+      "calendar"
+    ],
     "icon": "kalkulator-umur",
     "badge": "new",
-    "live": true
+    "flagship": 4,
+    "live": true,
+    "featured": {
+      "rank": 6
+    }
   },
   {
     "name": "Kalkulator Tarikh Bersalin (Due Date Calculator)",
-    "desc": "Due date from the last period, pregnancy week and trimester, and the 98-day maternity and 7-day paternity leave dates in Malaysia. Bahasa Melayu and English.",
+    "desc": "Due date from the last period, pregnancy week and trimester, and the 98-day maternity and 7-day paternity leave dates in Malaysia.",
     "url": "https://tool.thebukitbesi.com/kalkulator-tarikh-bersalin/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "due-date-calculator-malaysia",
+    "tags": [
+      "pregnancy",
+      "dates",
+      "family",
+      "leave"
+    ],
     "icon": "kalkulator-tarikh-bersalin",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Solar ATAP (Solar Calculator)",
-    "desc": "Home solar under Solar ATAP 2026: TNB bill with and without solar, export credit at 27.03 sen, SuRIA rebate and payback. Bahasa Melayu and English.",
+    "desc": "Home solar under Solar ATAP 2026: TNB bill with and without solar, export credit at 27.03 sen, SuRIA rebate and payback.",
     "url": "https://tool.thebukitbesi.com/kalkulator-solar/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "solar-calculator-malaysia",
+    "tags": [
+      "solar",
+      "electricity",
+      "tnb",
+      "home"
+    ],
     "icon": "kalkulator-solar",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kos Lesen Memandu (Driving Licence Cost)",
-    "desc": "JPJ learner, probationary and competent licence fees by class, renewal for 1 to 10 years, physical print and IDP. Bahasa Melayu and English.",
+    "desc": "JPJ learner, probationary and competent licence fees by class, renewal for 1 to 10 years, physical print and IDP.",
     "url": "https://tool.thebukitbesi.com/kos-lesen-memandu/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "driving-licence-cost-malaysia",
+    "tags": [
+      "driving-licence",
+      "jpj",
+      "car",
+      "motorcycle"
+    ],
     "icon": "kos-lesen-memandu",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Saman Trafik",
-    "desc": "JPJ, PDRM and AwAS summons compound under the 2026 pay-early scheme: 50% within 15 days, RM200 to day 30, full to day 60, with every deadline. Bahasa Melayu and English.",
+    "desc": "JPJ, PDRM and AwAS summons compound under the 2026 pay-early scheme: 50% within 15 days, RM200 to day 30, full to day 60, with every deadline.",
     "url": "https://tool.thebukitbesi.com/kalkulator-saman-trafik/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "traffic-summons-calculator-malaysia",
+    "tags": [
+      "traffic-summons",
+      "jpj",
+      "car",
+      "pdrm"
+    ],
     "icon": "kalkulator-saman-trafik",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Cukai Taksiran",
-    "desc": "Assessment tax from rent or annual value at DBKL, MBPJ and MBPP rates, the two half-yearly payments and Selangor's 25% increase cap, or any council's rate. Bahasa Melayu and English.",
+    "desc": "Assessment tax from rent or annual value at DBKL, MBPJ and MBPP rates, the two half-yearly payments and Selangor's 25% increase cap, or any council's rate.",
     "url": "https://tool.thebukitbesi.com/kalkulator-cukai-taksiran/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "assessment-tax-calculator-malaysia",
+    "tags": [
+      "property",
+      "assessment-tax",
+      "home",
+      "local-council"
+    ],
     "icon": "kalkulator-cukai-taksiran",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Kos EV vs Petrol",
-    "desc": "EV against petrol per month: the real rise in your TNB bill from home charging, public charging prices, BUDI95 or unsubsidised petrol, popular models and payback. Bahasa Melayu and English.",
+    "desc": "EV against petrol per month: the real rise in your TNB bill from home charging, public charging prices, BUDI95 or unsubsidised petrol, popular models and payback.",
     "url": "https://tool.thebukitbesi.com/kalkulator-kos-ev/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "ev-vs-petrol-cost-calculator-malaysia",
+    "tags": [
+      "ev",
+      "car",
+      "electricity",
+      "fuel"
+    ],
     "icon": "kalkulator-kos-ev",
     "badge": "new",
     "live": true
   },
   {
     "name": "Land Size Converter Malaysia",
-    "desc": "Convert land between acres, hectares, square feet and square metres and the traditional relung and orlong, read acre-rood-pole titles and get the price per sq ft. English and Bahasa Melayu.",
+    "desc": "Convert land between acres, hectares, square feet and square metres and the traditional relung and orlong, read acre-rood-pole titles and get the price per sq ft.",
     "url": "https://tool.thebukitbesi.com/land-size-converter-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-ukuran-tanah",
+    "tags": [
+      "land",
+      "property",
+      "conversion",
+      "measurement"
+    ],
     "icon": "land-size-converter-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "Personal Loan Calculator Malaysia",
-    "desc": "Monthly instalment, total interest and the real EIR behind a flat rate, with 0.5% stamp duty and the amount you receive, before flat rates end in 2027. English and Bahasa Melayu.",
+    "desc": "Monthly instalment, total interest and the real EIR behind a flat rate, with 0.5% stamp duty and the amount you receive, before flat rates end in 2027.",
     "url": "https://tool.thebukitbesi.com/personal-loan-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-pinjaman-peribadi",
+    "tags": [
+      "loans",
+      "interest",
+      "personal-loan",
+      "stamp-duty"
+    ],
     "icon": "personal-loan-calculator-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "RPGT Calculator Malaysia",
-    "desc": "Real property gains tax when you sell: holding-year rates for citizens, non-citizens and companies, the RM10,000 or 10% exemption and the 3% retention. English and Bahasa Melayu.",
+    "desc": "Real property gains tax when you sell: holding-year rates for citizens, non-citizens and companies, the RM10,000 or 10% exemption and the 3% retention.",
     "url": "https://tool.thebukitbesi.com/rpgt-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-rpgt",
+    "tags": [
+      "property",
+      "tax",
+      "rpgt",
+      "lhdn"
+    ],
     "icon": "rpgt-calculator-malaysia",
     "badge": "new",
     "live": true
   },
   {
     "name": "Home Loan Calculator Malaysia",
-    "desc": "Work out your monthly housing loan instalment, total interest, stamp duty and SRO 2023 legal fees, the first-home exemption and how much you can borrow. English and Bahasa Melayu.",
+    "desc": "Work out your monthly housing loan instalment, total interest, stamp duty and SRO 2023 legal fees, the first-home exemption and how much you can borrow.",
     "url": "https://tool.thebukitbesi.com/home-loan-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-pinjaman-perumahan",
+    "tags": [
+      "home-loan",
+      "property",
+      "loans",
+      "interest"
+    ],
     "icon": "home-loan-calculator-malaysia",
     "badge": "new",
-    "live": true
+    "flagship": 10,
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2025/08/cara-kira-kelayakan-pinjaman-perumahan.html",
+    "blogTitle": "Cara Kira Kelayakan Pinjaman Perumahan (Guna Formula DSR)",
+    "featured": {
+      "rank": 9
+    }
   },
   {
     "name": "EPF Calculator (KWSP)",
-    "desc": "Project your EPF savings to 55 or 60 with the latest 6.15% dividend, see Akaun Persaraan, Sejahtera and Fleksibel, and check EPF's retirement targets. English and Bahasa Melayu.",
+    "desc": "Project your EPF savings to 55 or 60 with the latest 6.15% dividend, see Akaun Persaraan, Sejahtera and Fleksibel, and check EPF's retirement targets.",
     "url": "https://tool.thebukitbesi.com/epf-calculator/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-kwsp",
+    "tags": [
+      "epf",
+      "retirement",
+      "savings",
+      "dividends"
+    ],
     "icon": "epf-calculator",
     "badge": "new",
-    "live": true
+    "flagship": 3,
+    "live": true,
+    "blogUrl": "https://www.thebukitbesi.com/2025/08/pengeluaran-kwsp-terkini.html",
+    "blogTitle": "Pengeluaran KWSP: Akaun Persaraan, Sejahtera & Fleksibel (2025)",
+    "featured": {
+      "rank": 4,
+      "months": [
+        2,
+        3
+      ]
+    }
   },
   {
     "name": "CGPA to Percentage Calculator",
     "desc": "Convert CGPA to percentage with your university's formula: CBSE, VTU, AKTU, MAKAUT, SPPU, GTU, Mumbai and Anna, plus a full conversion table.",
     "url": "https://tool.thebukitbesi.com/cgpa-to-percentage/",
     "cat": "calc",
+    "lang": "en",
+    "tags": [
+      "grades",
+      "students",
+      "education",
+      "cgpa"
+    ],
     "icon": "cgpa-to-percentage",
     "badge": "new",
     "live": true
@@ -1012,69 +1970,137 @@
     "desc": "Turn semester SGPAs into a credit-weighted CGPA, or course grades into GPA on India's 10-point or Malaysia's 4.00 scale.",
     "url": "https://tool.thebukitbesi.com/cgpa-calculator/",
     "cat": "calc",
+    "lang": "en",
+    "tags": [
+      "grades",
+      "students",
+      "education",
+      "cgpa"
+    ],
     "icon": "cgpa-calculator",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Faraid",
-    "desc": "Shafi'i faraid shares for 23 heirs with hajb, 'awl, Umariyyatain and Baitulmal or radd residue, after harta sepencarian, funeral costs, debts and the one-third wasiat cap. Bahasa Melayu and English.",
+    "desc": "Shafi'i faraid shares for 23 heirs with hajb, 'awl, Umariyyatain and Baitulmal or radd residue, after harta sepencarian, funeral costs, debts and the one-third wasiat cap.",
     "url": "https://tool.thebukitbesi.com/kalkulator-faraid/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "faraid-calculator",
+    "tags": [
+      "islamic",
+      "inheritance",
+      "faraid",
+      "family"
+    ],
     "icon": "kalkulator-faraid",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Zakat Pendapatan",
-    "desc": "Income zakat with the 2026 nisab: gross or had kifayah and EPF method, the monthly salary-deduction amount and the 100% income tax rebate. Bahasa Melayu and English.",
+    "desc": "Income zakat with the 2026 nisab: gross or had kifayah and EPF method, the monthly salary-deduction amount and the 100% income tax rebate.",
     "url": "https://tool.thebukitbesi.com/kalkulator-zakat-pendapatan/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "zakat-calculator-malaysia",
+    "tags": [
+      "zakat",
+      "islamic",
+      "salary",
+      "tax-relief"
+    ],
     "icon": "kalkulator-zakat",
     "badge": "new",
+    "flagship": 11,
     "live": true
   },
   {
     "name": "Harga Emas Hari Ini",
-    "desc": "Today's gold price per gram for 999, 916, 750 and more, refreshed every minute, with Bank Negara's Kijang Emas prices, a chart and a jewellery price check. Bahasa Melayu and English.",
+    "desc": "Today's gold price per gram for 999, 916, 750 and more, refreshed every minute, with Bank Negara's Kijang Emas prices, a chart and a jewellery price check.",
     "url": "https://tool.thebukitbesi.com/harga-emas-hari-ini/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "gold-price-malaysia",
+    "tags": [
+      "gold",
+      "prices",
+      "daily",
+      "investing"
+    ],
     "icon": "harga-emas-hari-ini",
     "badge": "new",
-    "live": true
+    "flagship": 8,
+    "live": true,
+    "featured": {
+      "rank": 5
+    }
   },
   {
     "name": "Kalkulator Zakat Emas & Simpanan",
-    "desc": "Zakat on kept gold from 85 g, worn gold above your state's uruf (Selangor 800 g) and savings above the nisab, with an editable gold price. Bahasa Melayu and English.",
+    "desc": "Zakat on kept gold from 85 g, worn gold above your state's uruf (Selangor 800 g) and savings above the nisab, with an editable gold price.",
     "url": "https://tool.thebukitbesi.com/kalkulator-zakat-emas/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "gold-zakat-calculator-malaysia",
+    "tags": [
+      "zakat",
+      "gold",
+      "islamic",
+      "savings"
+    ],
     "icon": "kalkulator-zakat-emas",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Saiz Kasut",
-    "desc": "Shoe size from foot length in cm, or convert UK, EU, US men's and women's, kids' and Mondopoint, with brand chart differences. Bahasa Melayu and English.",
+    "desc": "Shoe size from foot length in cm, or convert UK, EU, US men's and women's, kids' and Mondopoint, with brand chart differences.",
     "url": "https://tool.thebukitbesi.com/kalkulator-saiz-kasut/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "shoe-size-converter",
+    "tags": [
+      "conversion",
+      "measurement",
+      "shopping",
+      "sizes"
+    ],
     "icon": "kalkulator-saiz-kasut",
     "badge": "new",
     "live": true
   },
   {
     "name": "Kalkulator Kalori",
-    "desc": "BMR (Mifflin-St Jeor), daily calories for your activity and weight goal, macros, Asian BMI and Malaysia's RNI 2017 energy table. Bahasa Melayu and English.",
+    "desc": "BMR (Mifflin-St Jeor), daily calories for your activity and weight goal, macros, Asian BMI and Malaysia's RNI 2017 energy table.",
     "url": "https://tool.thebukitbesi.com/kalkulator-kalori/",
     "cat": "calc",
+    "lang": "ms",
+    "pair": "calorie-calculator-malaysia",
+    "tags": [
+      "health",
+      "calories",
+      "diet",
+      "bmi"
+    ],
     "icon": "kalkulator-kalori",
     "badge": "new",
     "live": true
   },
   {
     "name": "BMI Calculator Malaysia",
-    "desc": "BMI with the Malaysian Ministry of Health (Asian) cut-offs and WHO comparison, healthy weight for your height, kg to lose or gain, and waist risk. English and Bahasa Melayu.",
+    "desc": "BMI with the Malaysian Ministry of Health (Asian) cut-offs and WHO comparison, healthy weight for your height, kg to lose or gain, and waist risk.",
     "url": "https://tool.thebukitbesi.com/bmi-calculator-malaysia/",
     "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-bmi",
+    "tags": [
+      "health",
+      "bmi",
+      "weight",
+      "diet"
+    ],
     "icon": "bmi-calculator-malaysia",
     "badge": "new",
     "live": true
@@ -1084,6 +2110,13 @@
     "desc": "Compress HTML by removing unnecessary whitespace, comments, and redundant code.",
     "url": "https://www.thebukitbesi.com/p/html-minifier.html",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "html",
+      "minify",
+      "page-speed",
+      "code"
+    ],
     "icon": "</>",
     "badge": "",
     "live": false
@@ -1093,6 +2126,12 @@
     "desc": "Generate relevant keyword ideas for content strategy and SEO planning.",
     "url": "https://www.thebukitbesi.com/p/keywords-generator.html",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "seo",
+      "keywords",
+      "writing"
+    ],
     "icon": "🗝️",
     "badge": "",
     "live": false
@@ -1102,6 +2141,12 @@
     "desc": "Create optimized meta title, description, and Open Graph tags for better SEO.",
     "url": "https://www.thebukitbesi.com/p/meta-tags-generator.html",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "seo",
+      "meta-tags",
+      "html"
+    ],
     "icon": "🏷️",
     "badge": "new",
     "live": false
@@ -1111,6 +2156,12 @@
     "desc": "Generate placeholder text in various lengths for design mockups.",
     "url": "https://www.thebukitbesi.com/p/lorem-ipsum-generator.html",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "text",
+      "design",
+      "placeholder"
+    ],
     "icon": "📄",
     "badge": "",
     "live": false
@@ -1120,6 +2171,12 @@
     "desc": "Convert Markdown syntax to clean, semantic HTML ready for any CMS.",
     "url": "https://www.thebukitbesi.com/p/markdown-to-html.html",
     "cat": "content",
+    "lang": "en",
+    "tags": [
+      "markdown",
+      "html",
+      "writing"
+    ],
     "icon": "📑",
     "badge": "",
     "live": false
@@ -1129,6 +2186,12 @@
     "desc": "Encode and decode Base64 strings for data URIs, APIs, and embeds.",
     "url": "https://www.thebukitbesi.com/p/base64-encoder.html",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "encoding",
+      "code",
+      "data"
+    ],
     "icon": "🔐",
     "badge": "",
     "live": false
@@ -1138,6 +2201,12 @@
     "desc": "Encode and decode URLs for safe sharing and API parameter passing.",
     "url": "https://www.thebukitbesi.com/p/url-encoder.html",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "encoding",
+      "links",
+      "code"
+    ],
     "icon": "🌐",
     "badge": "",
     "live": false
@@ -1147,6 +2216,12 @@
     "desc": "Generate beautiful color palettes and extract hex, RGB, HSL values.",
     "url": "https://www.thebukitbesi.com/p/color-palette-generator.html",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "color",
+      "design",
+      "palettes"
+    ],
     "icon": "🎨",
     "badge": "",
     "live": false
@@ -1156,6 +2231,12 @@
     "desc": "Create stunning CSS gradients with visual editor and copy-ready code.",
     "url": "https://www.thebukitbesi.com/p/css-gradient-generator.html",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "css",
+      "color",
+      "design"
+    ],
     "icon": "🌈",
     "badge": "new",
     "live": false
@@ -1165,6 +2246,12 @@
     "desc": "Create favicons in multiple sizes from any image for your website.",
     "url": "https://www.thebukitbesi.com/p/favicon-generator.html",
     "cat": "design",
+    "lang": "en",
+    "tags": [
+      "image",
+      "icons",
+      "design"
+    ],
     "icon": "⭐",
     "badge": "",
     "live": false
@@ -1174,6 +2261,12 @@
     "desc": "Generate customizable QR codes for URLs, text, WiFi, and more.",
     "url": "https://www.thebukitbesi.com/p/qr-code-generator.html",
     "cat": "util",
+    "lang": "en",
+    "tags": [
+      "qr-code",
+      "links",
+      "printing"
+    ],
     "icon": "▣",
     "badge": "",
     "live": false
@@ -1183,6 +2276,12 @@
     "desc": "Convert any text to SEO-friendly URL slugs with custom separators.",
     "url": "https://www.thebukitbesi.com/p/slug-generator.html",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "slug",
+      "seo",
+      "text"
+    ],
     "icon": "🔗",
     "badge": "",
     "live": false
@@ -1192,6 +2291,12 @@
     "desc": "Generate XML sitemaps for better search engine crawling and indexing.",
     "url": "https://www.thebukitbesi.com/p/sitemap-generator.html",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "seo",
+      "sitemap",
+      "crawling"
+    ],
     "icon": "🗺️",
     "badge": "",
     "live": false
@@ -1201,6 +2306,12 @@
     "desc": "Preview how your page looks when shared on Facebook, Twitter, and LinkedIn.",
     "url": "https://www.thebukitbesi.com/p/og-preview.html",
     "cat": "seo",
+    "lang": "en",
+    "tags": [
+      "social-preview",
+      "meta-tags",
+      "seo"
+    ],
     "icon": "👁️",
     "badge": "",
     "live": false
@@ -1210,6 +2321,12 @@
     "desc": "Test and debug regular expressions with real-time matching and syntax highlighting.",
     "url": "https://www.thebukitbesi.com/p/regex-tester.html",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "regex",
+      "code",
+      "text"
+    ],
     "icon": ".*",
     "badge": "",
     "live": false
@@ -1219,6 +2336,12 @@
     "desc": "Compare two texts side by side and highlight the differences instantly.",
     "url": "https://www.thebukitbesi.com/p/diff-checker.html",
     "cat": "dev",
+    "lang": "en",
+    "tags": [
+      "text",
+      "compare",
+      "code"
+    ],
     "icon": "⟷",
     "badge": "",
     "live": false

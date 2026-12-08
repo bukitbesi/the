@@ -1,5 +1,12 @@
-# Public site: search and AI crawlers may access everything.
+# Public site: search and AI crawlers may access everything except UTM-tagged duplicates of pages.
 User-agent: *
+Allow: /
+Disallow: /*?*utm_
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Pinterestbot
 Allow: /
 
 Sitemap: https://tool.thebukitbesi.com/sitemap.xml

@@ -6,7 +6,7 @@
       <p class="lead">Explore {{COUNT}} free online tools from {{BRAND}} for developers, bloggers and everyday tasks. Minify code, validate JSON, generate schema, edit images, write AI prompts, check internet speed and use Malaysian calculators.</p>
       <p class="updated">Last updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></p>
       <div class="actions">
-        <a href="#tools" class="btn">Browse all {{COUNT}} tools</a>
+        <a href="#categories" class="btn">Browse all {{COUNT}} tools</a>
         <a href="{{MAIN_SITE}}/" class="btn ghost">Visit the blog</a>
       </div>
       <div class="stats">
@@ -20,16 +20,17 @@
 {{AD_TOP}}
 <section class="section alt" id="tools" aria-labelledby="tools-h">
   <div class="container">
-    <span class="label">Tools collection</span>
-    <h2 id="tools-h">All {{COUNT}} <span class="grad">free tools</span></h2>
-    <p class="lead">Pick a category or scroll through every tool. Each one opens on its own page and is free to use.</p>
-    <div class="chips" role="group" aria-label="Filter tools by category">
+    <span class="label">Most used</span>
+    <h2 id="tools-h">{{FLAGSHIP_COUNT}} most-used <span class="grad">free tools</span></h2>
+    <p class="lead">The calculators and tools visitors open most. Pick a category to see its featured tools here, or open its page for the full list.</p>
+    <nav class="chips" aria-label="Tool categories">
 {{CHIPS}}
-    </div>
+    </nav>
     <p id="filterStatus" class="sr-only" role="status" aria-live="polite"></p>
     <ul class="grid" id="toolsGrid">
 {{CARDS}}
     </ul>
+    <p class="hub-more"><a id="hubMore" href="#categories">Browse all {{COUNT}} tools by category</a></p>
   </div>
 </section>
 
@@ -37,12 +38,12 @@
   <div class="container">
     <div class="center">
       <span class="label">Categories</span>
-      <h2 id="cats-h">What tools are <span class="grad">included?</span></h2>
-      <p class="lead">The hub covers {{CAT_COUNT}} categories. Here is what each one contains.</p>
+      <h2 id="cats-h">Browse every tool <span class="grad">by category</span></h2>
+      <p class="lead">All {{COUNT}} tools are grouped into {{CAT_COUNT}} categories, each with its own page.</p>
     </div>
-    <div class="cats">
+    <ul class="grid hubs">
 {{CATEGORY_BLOCKS}}
-    </div>
+    </ul>
   </div>
 </section>
 {{AD_MIDDLE}}
@@ -95,7 +96,7 @@
     <div class="cta">
       <h2 id="cta-h">Ready to speed up <span class="grad">your workflow?</span></h2>
       <p class="lead">Pick a tool and get your result in seconds. Free, with no signup.</p>
-      <a href="#tools" class="btn">Start using the tools</a>
+      <a href="#categories" class="btn">Start using the tools</a>
     </div>
   </div>
 </section>

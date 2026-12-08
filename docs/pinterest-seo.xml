@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The Bukit Besi Tools: Free SEO Tools</title>
-    <link>https://tool.thebukitbesi.com/?cat=seo#tools</link>
+    <link>https://tool.thebukitbesi.com/seo-tools/</link>
     <atom:link href="https://tool.thebukitbesi.com/pinterest-seo.xml" rel="self" type="application/rss+xml"/>
     <description>Build schema and robots.txt, format FAQs and review meta tags or keyword frequency.</description>
     <language>en-MY</language>
