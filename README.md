@@ -40,7 +40,31 @@ The full, always-current list is generated into [`llms.txt`](llms.txt).
   through the Webmaster API every 6 hours (see [Bing and IndexNow](#bing-and-indexnow)).
 - **PWA:** web app manifest with maskable icons and install screenshots, a
   versioned service worker (network-first directory, offline fallback,
-  consent-based updates). See [PWA details](documentation/pwa.md).
+  consent-based updates; sitemaps, robots.txt, llms.txt and featured.json are
+  always network only). See [PWA details](documentation/pwa.md).
+- **Site structure:** seven static category hubs (`/calculators/`,
+  `/developer-tools/`, `/seo-tools/`, `/content-tools/`, `/design-tools/`,
+  `/ai-tools/`, `/utilities/`; title, H1 and 200–300 word intro in
+  `site.json` `categories`) and a Bahasa Melayu hub at `/ms/` (`site.json`
+  `msHub`). The home page shows the 18 `flagship` tools; its category chips
+  are real hub links that filter in place when JavaScript runs.
+- **Catalog fields (`tools.json`):** `lang` (`en`/`ms`), `pair` (slug of the
+  other-language page, checked both ways), `tags` (3–6; drive the automatic
+  picks in the single "Related tools" block: the page's hand-picked links
+  first, then at least 3 tag-graph picks in the same language), `flagship`
+  (home page rank 1–18), optional `blogUrl` + `blogTitle` (a post on the main
+  blog, shown as a guide card below the calculator on both language pages;
+  never a `bloggerFrom` URL) and optional `featured` (`rank`, seasonal
+  `months`) for `docs/featured.json`, the 8 calculators the main blog's
+  widgets read. The validator fails any live tool page with fewer than 3
+  incoming internal links.
+- **Sitemaps:** `sitemap.xml` is an index of `sitemap-pages`, `-calculators`,
+  `-tools` and `-solat`. Each `<lastmod>` is the last git commit date (Malaysia
+  time) of the files that page is built from: its page source, its `-core.js`
+  files and its data feed. CI checks out full history (`fetch-depth: 0`) for this.
+- **Entity graph:** Organization `https://www.thebukitbesi.com/#organization`
+  and WebSite `isPartOf` the blog's `#website`, shared with the main blog.
+  HowTo schema is generated from a visible `<ol data-howto>` list only.
 
 - **Theme:** light by default (matches standard AdSense creatives), with a
   dark-mode toggle. The choice is stored per browser and applied before

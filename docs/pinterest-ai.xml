@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The Bukit Besi Tools: Free AI Tools</title>
-    <link>https://tool.thebukitbesi.com/?cat=ai#tools</link>
+    <link>https://tool.thebukitbesi.com/ai-tools/</link>
     <atom:link href="https://tool.thebukitbesi.com/pinterest-ai.xml" rel="self" type="application/rss+xml"/>
     <description>Create image and video prompts, paraphrase text and explore image generation or cartoon effects.</description>
     <language>en-MY</language>

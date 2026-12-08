@@ -11,7 +11,7 @@
   "render": "purge",
   "shareTitle": "Share this unused CSS remover",
   "scripts": ["/assets/js/unused-css.js"],
-  "breadcrumb": [["Tools", "/"], ["Developer Tools", "/?cat=dev#tools"], ["Unused CSS Remover", null]],
+  "breadcrumb": [["Tools", "/"], ["Developer Tools", "/developer-tools/"], ["Unused CSS Remover", null]],
   "about": ["Cascading Style Sheets", "Unused CSS", "Web performance", "Core Web Vitals", "Render-blocking resources"],
   "app": {
     "name": "Unused CSS Remover",
@@ -38,7 +38,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/?cat=dev#tools">Developer Tools</a></li><li aria-current="page">Unused CSS Remover</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/developer-tools/">Developer Tools</a></li><li aria-current="page">Unused CSS Remover</li></ol></nav>
   <h1>Unused CSS Remover</h1>
   <p class="answer">An <strong>unused CSS remover deletes the style rules no element on your pages uses</strong>, so the browser downloads and parses less CSS before it can show the page. Add your CSS and your pages (paste them, upload files, load URLs or capture a live page), and the tool tests every selector against them. The example below removes {{PURGE_REMOVED}} unused selectors and shrinks the stylesheet by <strong>{{PURGE_PCT}}%</strong>.</p>
   <p class="meta"><span>Updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span><span>Runs in your browser; nothing is uploaded</span><a href="#blogger">Blogger guide</a></p>
@@ -165,7 +165,7 @@
 {{AD_TOP}}
 <div class="container prose cv">
   <h2 id="how">How to remove unused CSS</h2>
-  <ol>
+  <ol data-howto>
     <li><strong>Add your CSS</strong>: paste it, upload files, or let the tool load the stylesheets of the pages you add.</li>
     <li><strong>Add every type of page</strong> your CSS serves: home, article, product, category, search, contact. A rule used only on one page type is removed if that page is missing.</li>
     <li><strong>Add what JavaScript changes</strong>: capture pages with menus and popups open, add the scripts that add classes, or keep the JavaScript states safelist on.</li>

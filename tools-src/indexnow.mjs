@@ -18,6 +18,16 @@ export function sitemapUrls(xml) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 }
 
+// docs/sitemap.xml is a sitemap index: the page URLs are in the child sitemaps it lists (sitemap-*.xml on this host).
+export function listedUrls(readDoc, origin) {
+  const top = readDoc('sitemap.xml');
+  if (!/<sitemapindex\b/.test(top)) return sitemapUrls(top);
+  return sitemapUrls(top).flatMap((child) => {
+    if (!child.startsWith(origin + '/')) throw new Error(`Child sitemap on another host: ${child}`);
+    return sitemapUrls(readDoc(child.slice(origin.length + 1)));
+  });
+}
+
 // docs/foo/index.html → origin/foo/, docs/index.html → origin/, docs/llms.txt → origin/llms.txt.
 // Only URLs that are in the sitemap (or llms.txt) are kept, so 404/offline pages and assets are never sent.
 export function changedUrls(files, origin, listed) {
@@ -34,7 +44,7 @@ async function main() {
   const args = process.argv.slice(2);
   const origin = site.origin.replace(/\/$/, '');
   const key = site.indexNowKey;
-  const listed = sitemapUrls(fs.readFileSync(path.join(root, 'docs/sitemap.xml'), 'utf8'));
+  const listed = listedUrls((name) => fs.readFileSync(path.join(root, 'docs', name), 'utf8'), origin);
 
   let urls;
   if (args[0] === '--all') {

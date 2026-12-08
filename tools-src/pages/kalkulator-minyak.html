@@ -10,7 +10,7 @@
   "dateModified": "2026-10-14",
   "render": "fuel",
   "scripts": ["/assets/js/fuel.js"],
-  "breadcrumb": [["Alat", "/"], ["Kalkulator", "/?cat=calc#tools"], ["Kalkulator Minyak", null]],
+  "breadcrumb": [["Alat", "/"], ["Kalkulator", "/calculators/"], ["Kalkulator Minyak", null]],
   "about": ["Harga minyak Malaysia", "Penggunaan minyak kereta", "BUDI95", "Kos perjalanan"],
   "app": {
     "name": "Kalkulator Minyak",
@@ -35,7 +35,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/?cat=calc#tools">Kalkulator</a></li><li aria-current="page">Kalkulator minyak</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/calculators/">Kalkulator</a></li><li aria-current="page">Kalkulator minyak</li></ol></nav>
   <h1>Kalkulator Minyak dan Harga Minyak Minggu Ini</h1>
   <p class="answer">Harga minyak minggu ini (<time datetime="{{F_WEEK_ISO}}">{{F_WEEK}}</time>): <strong>RON95 BUDI95 {{F_BUDI95}}</strong>, RON95 tanpa subsidi {{F_RON95}}, <strong>RON97 {{F_RON97}}</strong> dan diesel {{F_DIESEL}} seliter. Kos minyak = jarak × liter setiap 100 km ÷ 100 × harga seliter, jadi 350 km dengan kereta 7 L/100 km kos <strong>{{F_EX_BUDI}}</strong> dengan BUDI95. Masukkan perjalanan anda di bawah.</p>
   <p class="meta"><span>Harga dikemas kini setiap minggu · fakta disemak <time datetime="{{F_VERIFIED_ISO}}">{{F_VERIFIED}}</time></span><span>Dikira dalam pelayar; tiada data dihantar</span><a href="/fuel-cost-calculator-malaysia/" hreflang="en" lang="en">Read in English</a></p>

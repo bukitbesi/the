@@ -12,7 +12,7 @@
   "render": "js",
   "shareTitle": "Share this JavaScript minifier",
   "scripts": ["/assets/js/js-minifier.js"],
-  "breadcrumb": [["Tools", "/"], ["Developer Tools", "/?cat=dev#tools"], ["JavaScript Minifier", null]],
+  "breadcrumb": [["Tools", "/"], ["Developer Tools", "/developer-tools/"], ["JavaScript Minifier", null]],
   "about": ["Minification (programming)", "JavaScript", "Obfuscation (software)", "Source map", "Web performance"],
   "app": {
     "name": "JavaScript Minifier & Obfuscator",
@@ -39,7 +39,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/?cat=dev#tools">Developer Tools</a></li><li aria-current="page">JavaScript Minifier</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/developer-tools/">Developer Tools</a></li><li aria-current="page">JavaScript Minifier</li></ol></nav>
   <h1>JavaScript Minifier &amp; Obfuscator</h1>
   <p class="answer">A <strong>JavaScript minifier shrinks a script without changing what it does</strong>: it removes comments and whitespace, renames local variables and rewrites code into shorter equivalents. This one runs <strong>Terser</strong>, the minifier behind webpack and Vite, in your browser. The example below drops from {{JS_BEFORE}} to {{JS_AFTER}} bytes, <strong>{{JS_PCT}}% smaller</strong>. Switch to Obfuscate to make code hard to read, or Beautify to make minified code readable again.</p>
   <p class="meta"><span>Updated <time datetime="{{DATE_ISO}}">{{DATE_TEXT}}</time></span><span>Runs in your browser; nothing is uploaded</span><a href="#options">What each option does</a></p>

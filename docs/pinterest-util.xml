@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The Bukit Besi Tools: Free Online Utilities</title>
-    <link>https://tool.thebukitbesi.com/?cat=util#tools</link>
+    <link>https://tool.thebukitbesi.com/utilities/</link>
     <atom:link href="https://tool.thebukitbesi.com/pinterest-util.xml" rel="self" type="application/rss+xml"/>
     <description>Create protected and WhatsApp links, generate a privacy policy, convert PDF and Word files, convert currency, test internet speed and track Malaysian couriers.</description>
     <language>en-MY</language>

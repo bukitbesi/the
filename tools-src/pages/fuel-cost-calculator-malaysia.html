@@ -10,7 +10,7 @@
   "dateModified": "2026-10-14",
   "render": "fuel",
   "scripts": ["/assets/js/fuel.js"],
-  "breadcrumb": [["Tools", "/"], ["Calculators", "/?cat=calc#tools"], ["Fuel Cost Calculator", null]],
+  "breadcrumb": [["Tools", "/"], ["Calculators", "/calculators/"], ["Fuel Cost Calculator", null]],
   "about": ["Fuel prices in Malaysia", "Fuel consumption", "BUDI95", "Trip cost"],
   "app": {
     "name": "Fuel Cost Calculator Malaysia",
@@ -35,7 +35,7 @@
 -->
 <div class="page">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/?cat=calc#tools">Calculators</a></li><li aria-current="page">Fuel cost calculator</li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">Fuel cost calculator</li></ol></nav>
   <h1>Fuel Cost Calculator Malaysia and This Week's Fuel Prices</h1>
   <p class="answer">Fuel prices this week (<time datetime="{{F_WEEK_ISO}}">{{F_WEEK}}</time>): <strong>RON95 BUDI95 {{F_BUDI95}}</strong>, unsubsidised RON95 {{F_RON95}}, <strong>RON97 {{F_RON97}}</strong> and diesel {{F_DIESEL}} a litre. Fuel cost = distance × litres per 100 km ÷ 100 × price per litre, so 350 km in a 7 L/100 km car costs <strong>{{F_EX_BUDI}}</strong> with BUDI95. Enter your trip below.</p>
   <p class="meta"><span>Prices updated weekly · facts verified <time datetime="{{F_VERIFIED_ISO}}">{{F_VERIFIED}}</time></span><span>Runs in your browser; nothing is sent</span><a href="/kalkulator-minyak/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The Bukit Besi Tools: Free Design and Image Tools</title>
-    <link>https://tool.thebukitbesi.com/?cat=design#tools</link>
+    <link>https://tool.thebukitbesi.com/design-tools/</link>
     <atom:link href="https://tool.thebukitbesi.com/pinterest-design.xml" rel="self" type="application/rss+xml"/>
     <description>Edit or remove photo EXIF metadata, convert images, check color contrast, edit photos and prepare WhatsApp stickers.</description>
     <language>en-MY</language>

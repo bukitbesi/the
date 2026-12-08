@@ -18,31 +18,105 @@
   "categories": {
     "dev": {
       "label": "Developer Tools",
-      "blurb": "Minify JavaScript, CSS and HTML, remove unused CSS, format HTML and JSON, generate tables and convert developer data."
+      "blurb": "Minify JavaScript, CSS and HTML, remove unused CSS, format HTML and JSON, generate tables and convert developer data.",
+      "slug": "developer-tools",
+      "title": "Free Developer Tools: Minify JS, CSS, HTML and Format JSON",
+      "description": "Free online developer tools to minify JavaScript, CSS and HTML, remove unused CSS, format and validate JSON, escape HTML and build tables.",
+      "h1": "Free developer tools",
+      "intro": [
+        "These developer tools handle the small, repetitive jobs that sit between writing code and shipping it: shrinking files, cleaning markup, checking data and preparing snippets for a blog or CMS.",
+        "The JavaScript Minifier runs the same Terser build used by many bundlers and can add obfuscation options. The CSS Minifier strips whitespace and comments, and the Unused CSS Remover compares a stylesheet with the pages that use it, including Blogger themes, so you only ship the rules a page needs. Smaller files help Largest Contentful Paint and the other Core Web Vitals, which you can confirm in PageSpeed Insights before and after a change.",
+        "For markup and data, the HTML Beautifier formats or minifies HTML, Parse HTML escapes code so it shows correctly inside Blogger or WordPress posts and encodes or decodes URLs, Base64 and HTML entities, and the HTML Table Generator turns pasted spreadsheet, CSV or Markdown data into accessible table HTML. The JSON Formatter validates JSON with line and column errors, fixes common mistakes, and converts JSON to CSV. The GitHub to jsDelivr Converter turns GitHub file links into CDN URLs with ready script and link tags.",
+        "The tools open in your browser with no account or install. Review the output before you publish it, and keep a copy of the original file until you have tested the result on your site."
+      ]
     },
     "seo": {
       "label": "SEO Tools",
-      "blurb": "Build schema and robots.txt, format FAQs and review meta tags or keyword frequency."
+      "blurb": "Build schema and robots.txt, format FAQs and review meta tags or keyword frequency.",
+      "slug": "seo-tools",
+      "title": "Free SEO Tools: Schema Generator, Robots.txt and Meta Tags",
+      "description": "Free SEO tools to generate JSON-LD schema, build and test robots.txt, and check title, description, Open Graph and canonical tags with a SERP preview.",
+      "h1": "Free SEO tools",
+      "intro": [
+        "These SEO tools cover the technical layer of a page that search engines and AI assistants read before your content: structured data, crawl rules and the tags that decide how a result looks.",
+        "The Schema Markup Generator writes JSON-LD for common types such as Article, Product, Local Business, Event, Recipe, Video and FAQ, and checks each one against the properties Google lists as required for rich results. Structured data does not guarantee a rich result, but missing required properties rules one out.",
+        "The Robots.txt Generator and Tester builds a robots.txt file with presets for Blogger and WordPress, lets you block or allow AI crawlers such as GPTBot, and tests any URL against the rules the way Google matches them, including wildcards and the longest-match rule. A wrong Disallow line can remove a whole section from search, so test before you publish.",
+        "The Meta Tag Checker and SERP Preview shows how a page may appear in Google on mobile and desktop, flags titles and descriptions that are likely to be cut short, and reviews Open Graph, canonical, robots and JSON-LD tags in one place.",
+        "Use these tools alongside Google Search Console, which reports how Google actually crawls, indexes and shows your pages."
+      ]
     },
     "content": {
       "label": "Content Tools",
-      "blurb": "Count words, clean and replace text, change letter case and write notes in your browser."
+      "blurb": "Count words, clean and replace text, change letter case and write notes in your browser.",
+      "slug": "content-tools",
+      "title": "Free Content Tools: Word Counter, Case Converter and Text Cleanup",
+      "description": "Free writing tools to count words and reading time, change letter case, find and replace, remove duplicate lines, sort lists and convert text to HTML.",
+      "h1": "Free content and writing tools",
+      "intro": [
+        "These content tools help with the editing jobs writers, students and bloggers do every day: counting, cleaning, reformatting and converting text.",
+        "The Word Counter shows words, characters, sentences, reading and speaking time, keyword density and a Flesch readability score as you type, with the character limits of X, Instagram and YouTube. The Case Converter switches between sentence case, title case, upper and lower case, and programming styles such as camelCase, snake_case and kebab-case, and can turn a title into a URL slug.",
+        "For cleanup, Find and Replace Text applies several rules at once, with regular expressions when you need them, and removes line breaks, extra spaces, emoji or special characters in one click. Remove Duplicate Lines deletes repeated lines and joins text copied from a PDF back into paragraphs, Sort Lines orders lists alphabetically, by number, by length or at random, and the List to Paragraph Converter turns a list into a sentence or a paragraph back into bullets.",
+        "Text to HTML converts plain text or Markdown into clean paragraphs, lists and links for a blog post, and the Online Notepad keeps several notes with autosave, Markdown preview and export to TXT, Markdown or Word.",
+        "All of these run in your browser, so you can paste drafts without creating an account."
+      ]
     },
     "design": {
       "label": "Design Tools",
-      "blurb": "Edit or remove photo EXIF metadata, convert images, check color contrast, edit photos and prepare WhatsApp stickers."
+      "blurb": "Edit or remove photo EXIF metadata, convert images, check color contrast, edit photos and prepare WhatsApp stickers.",
+      "slug": "design-tools",
+      "title": "Free Design Tools: Image Converter, Photo Editor and QR Codes",
+      "description": "Free image and design tools: convert to WebP, edit photos, remove EXIF data, make passport photos, WhatsApp stickers and QR codes, and check contrast.",
+      "h1": "Free design and image tools",
+      "intro": [
+        "These design tools prepare images and visual assets for the web, for print and for messaging apps, without installing desktop software.",
+        "The Image Converter batch converts JPG, PNG, WebP, AVIF, ICO and BMP files, resizes them and can aim for a target file size, which is the quickest way to cut image weight on a slow page. The Online Photo Editor crops, adjusts and filters photos and adds text, shapes and drawings on layers. The EXIF Editor reads and edits photo metadata such as the date, camera, GPS location and copyright credit, and the EXIF Remover strips that metadata before you share a photo publicly.",
+        "For everyday Malaysian needs, the Passport Photo Maker produces a 35 × 50 mm photo on a white background and a MyOnline Passport JPG within the required file size, plus visa sizes and print sheets. The WhatsApp Sticker Maker turns photos into 512 px WebP stickers with background removal, outlines and captions. The QR Code Generator makes static codes for links, Wi-Fi, WhatsApp, contact cards and more, with colours and a logo, that never expire.",
+        "For accessible design, the Color Contrast Checker tests text and interface colours against WCAG AA and AAA and suggests the nearest passing colour, and the Blogger Template Generator builds a fast Blogger theme with a live preview and contrast checks."
+      ]
     },
     "ai": {
       "label": "AI Tools",
-      "blurb": "Create image and video prompts, paraphrase text and explore image generation or cartoon effects."
+      "blurb": "Create image and video prompts, paraphrase text and explore image generation or cartoon effects.",
+      "slug": "ai-tools",
+      "title": "Free AI Tools: Image Generator, Paraphraser and Summarizer",
+      "description": "Free AI tools to generate images, write image and video prompts, paraphrase and summarize text in English or Malay, remove backgrounds and read text.",
+      "h1": "Free AI tools",
+      "intro": [
+        "These AI tools cover writing, images and prompts, with support for both English and Bahasa Melayu where it matters for Malaysian users.",
+        "For writing, the AI Paraphraser and Grammar Checker rewrites text in several modes or fixes grammar and highlights every changed word, the AI Summarizer turns long articles and notes into bullets, a paragraph or key points, and the AI Caption Generator writes captions and hashtags for Instagram, TikTok, Facebook, X, LinkedIn and Threads in English, Malay or Manglish.",
+        "For images, the AI Image Generator creates pictures from a text prompt with style presets, Image to Prompt describes an uploaded picture as a prompt you can reuse, and the AI Prompt Generator builds detailed prompts for image and video models such as Midjourney, Stable Diffusion, Flux, Veo, Sora, Kling and Runway.",
+        "Some tools run entirely on your device. Background Remover, Photo to Cartoon and Image to Text (OCR) process your photo in the browser, so the image is never uploaded. Tools that need a language or image model send your text or prompt to the service named on the tool page; read that page before pasting anything private.",
+        "AI output can be wrong or biased, so check facts, names and figures before you publish or rely on a result."
+      ]
     },
     "util": {
       "label": "Utilities",
-      "blurb": "Create protected and WhatsApp links, generate a privacy policy, convert PDF and Word files, convert currency, test internet speed and track Malaysian couriers."
+      "blurb": "Create protected and WhatsApp links, generate a privacy policy, convert PDF and Word files, convert currency, test internet speed and track Malaysian couriers.",
+      "slug": "utilities",
+      "title": "Free Online Utilities: PDF Converter, Invoices and Parcel Tracking",
+      "description": "Free online utilities: convert and merge PDFs, make invoices in ringgit, track parcels, convert currencies and units, build WhatsApp and UTM links.",
+      "h1": "Free online utilities",
+      "intro": [
+        "These utilities handle everyday tasks for work, small businesses and home, with several built around Malaysian needs.",
+        "For documents, the PDF Converter turns JPG into PDF and back, merges, splits and reorders pages, and converts between PDF and Word in your browser. The Invoice Generator makes invoices, quotations and receipts in ringgit with SST per line, discounts, deposits and the amount in words, then saves them as PDF. The Privacy Policy Generator writes a PDPA 2010 policy in English and Bahasa Melayu with the statements Google AdSense and Analytics require.",
+        "For money and measurement, the Currency Converter uses Bank Negara Malaysia's daily middle rate for the ringgit, and the Unit Converter covers length, weight, volume, temperature and more, including traditional units such as kati, tahil and gantang.",
+        "For online work, the WhatsApp Link Generator creates wa.me click-to-chat links with a pre-filled message and a QR code, the UTM Builder tags campaign links and shows the GA4 channel they land in, and IP Lookup shows your public IP address and details for any IP or domain. Parcel Tracking Malaysia identifies the courier from a tracking number and opens its official tracking page, and the MyKad IC Number Decoder reads the date and place of birth from an IC number without storing it.",
+        "There are also lighter tools: Spin the Wheel for fair random draws, a Typing Test, an online timer and stopwatch, and internet speed tests."
+      ]
     },
     "calc": {
       "label": "Calculators",
-      "blurb": "Work out Malaysian take-home pay, income tax and EPF savings, CGPA and CGPA-to-percentage, zakat, faraid, BMI, calories and pregnancy dates."
+      "blurb": "Work out Malaysian take-home pay, income tax and EPF savings, CGPA and CGPA-to-percentage, zakat, faraid, BMI, calories and pregnancy dates.",
+      "slug": "calculators",
+      "title": "Malaysian Calculators: Salary, Tax, EPF, Zakat and Loans",
+      "description": "Free Malaysian calculators for salary, income tax, EPF, zakat, loans, bills and dates, built on official 2026 rates with every source listed.",
+      "h1": "Malaysian calculators",
+      "intro": [
+        "These calculators answer the money and date questions Malaysians ask most: what you take home after EPF, SOCSO, EIS and PCB, how much income tax you owe for the year, what a car, home or personal loan costs each month, and how much zakat, fidyah or faraid applies to you.",
+        "Each calculator uses the published rates of the body that sets them, such as LHDN for tax and PCB, KWSP for EPF, PERKESO for SOCSO and EIS, Bank Negara Malaysia for interest and exchange rates, JPJ for road tax and licences, and the state zakat authorities. Every page lists its sources and the date its rules were last verified, and figures that official sources disagree on are left out and explained rather than guessed.",
+        "The collection covers payroll and employment (salary, overtime, prorated pay, annual leave, termination benefits, employer cost), tax and savings (income tax, EPF, ASB, SSPN, fixed deposits, unit trusts, retirement), property and loans (home loan, refinancing, rent or buy, LPPSA, RPGT, stamp duty, assessment tax), bills and vehicles (TNB, water, fuel, EV running cost, road tax, NCD, traffic summonses), and Islamic and family matters (zakat, fidyah, faraid, iddah, Hijri dates, prayer times, qibla, Tabung Haji, mas kahwin).",
+        "Most calculators come in English and Bahasa Melayu, open with a worked example already filled in, and keep your inputs in your browser. Results are estimates for planning; check large decisions with the agency or a qualified adviser."
+      ]
     }
   },
   "faq": [
@@ -111,5 +185,18 @@
     "jobTitle": "Web developer and SEO specialist",
     "path": "/about/#author",
     "alternateName": "Armal Afdli"
+  },
+  "msHub": {
+    "path": "/ms/",
+    "title": "Alat Percuma dan Kalkulator Malaysia dalam Bahasa Melayu",
+    "description": "Kalkulator gaji, cukai, KWSP, zakat, pinjaman dan bil serta alat AI dan utiliti percuma dalam Bahasa Melayu, menggunakan kadar rasmi 2026.",
+    "h1": "Alat percuma dalam Bahasa Melayu",
+    "intro": [
+      "Halaman ini mengumpulkan semua kalkulator dan alat The Bukit Besi yang tersedia dalam Bahasa Melayu, supaya anda boleh terus membuka versi bahasa yang anda mahu.",
+      "Kalkulator Malaysia di sini mengira perkara yang paling kerap ditanya: gaji bersih selepas KWSP, PERKESO, SIP dan PCB, cukai pendapatan tahunan, ansuran pinjaman kereta, rumah dan peribadi, bil elektrik TNB dan air, kos minyak, cukai jalan, zakat, fidyah, faraid serta tarikh Hijrah dan waktu solat. Setiap kalkulator menggunakan kadar yang diterbitkan oleh badan yang menetapkannya, seperti LHDN, KWSP, PERKESO, Bank Negara Malaysia, JPJ dan pihak berkuasa zakat negeri, dan setiap halaman menyenaraikan sumbernya serta tarikh peraturan itu terakhir disemak.",
+      "Selain kalkulator, terdapat juga alat AI, alat reka bentuk dan utiliti dalam Bahasa Melayu, contohnya penjana imej AI, parafrasa dan semakan tatabahasa, pembuang latar belakang, pembuat gambar pasport, penjejak bungkusan dan penjana invois dalam ringgit.",
+      "Semua alat boleh digunakan tanpa daftar akaun. Kalkulator dibuka dengan contoh yang sudah diisi, menyimpan input anda dalam pelayar sahaja, dan boleh dikongsi melalui pautan yang mengekalkan nilai yang anda masukkan. Aplikasi ini juga boleh dipasang pada telefon dan dibuka semula tanpa sambungan internet selepas lawatan pertama.",
+      "Kebanyakan alat mempunyai versi Bahasa Inggeris. Gunakan butang EN di bahagian atas setiap halaman untuk bertukar bahasa. Keputusan kalkulator ialah anggaran untuk perancangan; sahkan keputusan besar dengan agensi berkenaan atau penasihat bertauliah."
+    ]
   }
 }
