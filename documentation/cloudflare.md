@@ -79,8 +79,11 @@ Security → Security rules → Create rule → Custom rule:
 - Expression (Edit expression):
 
   ```
-  (http.host eq "tool.thebukitbesi.com" and http.request.uri.path in {"/robots.txt" "/sitemap.xml" "/llms.txt" "/ads.txt" "/9d56c171df1cfe0535b521f4e72344ea.txt" "/manifest.webmanifest"})
+  (http.host eq "tool.thebukitbesi.com" and (http.request.uri.path in {"/robots.txt" "/llms.txt" "/ads.txt" "/9d56c171df1cfe0535b521f4e72344ea.txt" "/manifest.webmanifest" "/featured.json"} or (starts_with(http.request.uri.path, "/sitemap") and ends_with(http.request.uri.path, ".xml")) or (starts_with(http.request.uri.path, "/pinterest-") and ends_with(http.request.uri.path, ".xml"))))
   ```
+
+  Patterns cover the sitemap index and its child sitemaps (`sitemap-*.xml`) and the Pinterest RSS feeds, so new
+  files of either kind need no rule change. `featured.json` is read by the main blog's widgets.
 
 - Action: **Skip** → tick all remaining custom rules, all rate limiting rules, all managed rules, all Super Bot Fight
   Mode rules; under More settings tick Browser Integrity Check, Security Level and Hotlink Protection.
