@@ -3089,6 +3089,19 @@ for (const [t, byLang] of toolPages) for (const pg of Object.values(byLang)) rec
 const recordBySlug = slug => tools.find(t => local(t.url) === '/' + slug + '/');
 // Pages outside the catalog belong to a parent tool: courier pages ("family") and the state prayer time pages.
 const parentOf = p => p.family ? recordBySlug(p.family) : p.solatState ? recordBySlug('waktu-solat') : null;
+// Each page source carries a hand-picked "Related tools" section. It is lifted out of the body and merged with the
+// tag-graph picks into one block above the share bar: hand-picked links first (the generic home link is dropped,
+// the header already has it), then automatic picks, so a page never shows two competing related lists.
+const CURATED_RE = /<section class="container prose" aria-labelledby="related-h">\s*<h2 id="related-h">([^<]*)<\/h2>\s*<div class="(?:related|guides)">([\s\S]*?)<\/div>\s*(<p class="note">[\s\S]*?<\/p>)?\s*<\/section>\n?/;
+const curatedOf = new Map();
+for (const p of pages) {
+  if (!p.app) continue;
+  const m = p.body.match(CURATED_RE);
+  if (!m) continue;
+  const links = [...m[2].matchAll(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)].filter(x => x[1] !== '/').map(x => ({ href: x[1], html: x[0].trim() }));
+  curatedOf.set(p, { h: m[1].trim(), links, note: m[3] || '' });
+  p.body = p.body.replace(CURATED_RE, '');
+}
 function relatedFor(p, limit = 6) {
   const own = recordOfPage.get(p), parent = own ? null : parentOf(p), base = own || parent;
   if (!base) return [];
@@ -3097,7 +3110,7 @@ function relatedFor(p, limit = 6) {
     const target = byLang[p.lang];
     if (!target || target === p || t === own) continue;
     // A page already linking the tool in its own text gets a different suggestion instead.
-    if (p.body.includes(`href="${target.path}"`)) continue;
+    if (p.body.includes(`href="${target.path}"`) || curatedOf.get(p)?.links.some(l => l.href === target.path)) continue;
     const shared = t.tags.filter(g => base.tags.includes(g)).length;
     const score = (t === parent ? 100 : 0) + shared * 3 + (t.cat === base.cat ? 2 : 0);
     scored.push({ t, target, score });
@@ -3106,7 +3119,7 @@ function relatedFor(p, limit = 6) {
   scored.sort((a, b) => b.score - a.score || rank(a) - rank(b) || tools.indexOf(a.t) - tools.indexOf(b.t));
   // Similar tools first; small language clusters are topped up to 4 with the most-used tools in that language.
   const similar = scored.filter(x => x.score > 0).slice(0, limit);
-  return similar.length >= 4 ? similar : similar.concat(scored.filter(x => x.score === 0).slice(0, 4 - similar.length));
+  return similar.length >= limit ? similar : similar.concat(scored.filter(x => x.score === 0).slice(0, limit - similar.length));
 }
 // ---- Editorial silo: a tool with "blogUrl" gets a guide card right below its calculator, pointing to the full guide on
 // the main blog (written in Bahasa Melayu). The blog links back to the tools from its own posts and from featured.json.
@@ -3127,15 +3140,17 @@ function withGuide(body, p) {
 `;
   return body.slice(0, at) + card + body.slice(at);
 }
-const RELATED_H = { en: 'More tools like this', ms: 'Alat lain yang serupa' };
+const RELATED_H = { en: 'Related tools', ms: 'Alat berkaitan' };
 function relatedBlock(p) {
-  const list = relatedFor(p);
-  if (!list.length) return '';
+  const cur = curatedOf.get(p) || { h: RELATED_H[p.lang], links: [], note: '' };
+  // At least three tag-graph picks on every page, more when the hand-picked list has fewer than seven tool links.
+  const auto = relatedFor(p, Math.max(3, 7 - cur.links.filter(l => l.href.startsWith('/')).length));
+  if (!cur.links.length && !auto.length) return '';
   return `<section class="container prose related-tools" aria-labelledby="related-heading">
-  <h2 id="related-heading">${RELATED_H[p.lang]}</h2>
+  <h2 id="related-heading">${esc(cur.h)}</h2>
   <div class="related">
-${list.map(({ t, target }) => `    <a href="${target.path}">${esc(target.app ? target.app.name : t.name)}<small>${esc(catLabel(t.cat, p.lang))}</small></a>`).join('\n')}
-  </div>
+${[...cur.links.map(l => '    ' + l.html), ...auto.map(({ t, target }) => `    <a href="${target.path}">${esc(target.app ? target.app.name : t.name)}<small>${esc(catLabel(t.cat, p.lang))}</small></a>`)].join('\n')}
+  </div>${cur.note ? '\n  ' + cur.note : ''}
 </section>`;
 }
 
@@ -3507,19 +3522,10 @@ ${sitemapIndex.join('\n')}
 </sitemapindex>
 `);
 
-// Let crawlers fetch the 404 page so they can see its noindex directive. UTM-tagged copies of pages (the Pinterest
-// feeds link with ?utm_...) are the same pages as their canonical URLs, so search crawlers skip them. The AdSense
-// crawler and Pinterest's bot have their own groups: they must fetch the exact URL a visitor lands on, UTM included,
-// or ads on those visits go untargeted and pins fail to validate.
-const robots = `# Public site: search and AI crawlers may access everything except UTM-tagged duplicates of pages.
+// Everything stays crawlable, including the noindex 404 (so crawlers see its directive) and UTM-tagged links from the
+// Pinterest feeds: blocking those would hide their canonical tag, so Google could not fold them into the clean URL.
+const robots = `# Public site: search and AI crawlers may access everything.
 User-agent: *
-Allow: /
-Disallow: /*?*utm_
-
-User-agent: Mediapartners-Google
-Allow: /
-
-User-agent: Pinterestbot
 Allow: /
 
 Sitemap: ${site.origin}/sitemap.xml

@@ -120,16 +120,19 @@ for (const t of tools.filter(t => t.pair && t.url.startsWith(site.origin))) {
   assert(msHub.includes(`class="card-link" href="${ms}"`), `/ms/ lists ${ms}`);
 }
 assert(!/(English and Bahasa Melayu|Bahasa Melayu and English)\.<\/p>/.test(html + msHub), 'No language suffix in card descriptions');
-// Tag-graph internal links: every tool page has a "More tools like this" block of 4-6 pages in its own language,
-// placed before the share bar.
-const langOf = page => page.match(/^<!DOCTYPE html>\n<html lang="([a-z]+)"/)[1];
+// Related tools: one merged block per tool page (hand-picked links first, then at least three tag-graph picks), with at
+// least 4 internal tool links, placed before the share bar. The old separate hand-picked section must be gone.
 const toolPagePaths = [...pageHtml].filter(([, page]) => page.includes('"@type":"WebApplication"')).map(([p]) => p);
 for (const p of toolPagePaths) {
   const page = pageHtml.get(p), block = page.match(/<section class="container prose related-tools" aria-labelledby="related-heading">([\s\S]*?)<\/section>/);
   assert(block, `Related tools block on ${p}`);
-  const links = [...block[1].matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
-  assert(links.length >= 4 && links.length <= 6, `4-6 related tools on ${p} (${links.length})`);
-  for (const l of links) assert(pageHtml.has(l) && langOf(pageHtml.get(l)) === langOf(page) && l !== p, `Related link ${l} on ${p} is another page in the same language`);
+  assert(!page.includes('id="related-h"'), `One related tools block on ${p}`);
+  const links = [...block[1].match(/<div class="related">([\s\S]*?)<\/div>/)[1].matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  assert(new Set(links).size === links.length, `No duplicate related links on ${p}`);
+  const internal = links.filter(l => l.startsWith('/'));
+  assert(internal.length >= 4, `At least 4 internal related tools on ${p} (${internal.length})`);
+  for (const l of internal) assert(pageHtml.has(l) && l !== p, `Related link ${l} on ${p} is another page on this site`);
+  for (const l of links.filter(l => !l.startsWith('/'))) assert(/^https:\/\//.test(l), `Related link ${l} on ${p} is absolute https`);
   if (page.includes('class="container share"')) assert(page.indexOf('related-heading') < page.indexOf('class="container share"'), `Related tools sit above the share bar on ${p}`);
 }
 // One entity graph with the blog: the Organization and blog WebSite @ids the main site declares.
@@ -199,18 +202,12 @@ for (const f of feeds) {
 }
 for (const [p, page] of pageHtml) if (page.includes('"@type":"WebApplication"') && (p === '/prayer-times-malaysia/' || !/^\/(waktu-solat|prayer-times)-/.test(p))) assert(pinned.has(p), `Missing Pinterest pin for ${p}: run node tools-src/pins.mjs`);
 assert(read('robots.txt').includes(`Sitemap: ${site.origin}/sitemap.xml`), 'Robots sitemap URL');
-// Robots, checked with the site's own Google-style matcher: only UTM-tagged duplicates are blocked for search
-// crawlers; pages, assets, the noindex 404 and other queries stay crawlable; AdSense and Pinterest bots see everything.
+// Robots: nothing is disallowed. UTM-tagged URLs stay crawlable so Google can read their canonical tag and merge them.
 {
   const robotsCore = createRequire(import.meta.url)('../assets/js/robots-core.js'), robots = read('robots.txt');
-  assert.deepEqual([...robots.matchAll(/^Disallow:\s*(\S*)/gm)].map(m => m[1]), ['/*?*utm_'], 'Only UTM URLs are disallowed');
-  const can = (u, bot) => robotsCore.test(robots, site.origin + u, bot).allowed;
-  for (const u of ['/', '/word-counter/', '/kalkulator-gaji/', '/404.html', '/assets/js/site.js', '/sitemap.xml', '/?q=zakat'])
-    for (const bot of ['Googlebot', 'Bingbot']) assert(can(u, bot), `${bot} may crawl ${u}`);
-  for (const u of ['/word-counter/?utm_source=pinterest&utm_medium=social', '/?cat=calc&utm_campaign=x']) {
-    assert(!can(u, 'Googlebot') && !can(u, 'Bingbot'), `Search crawlers skip ${u}`);
-    assert(can(u, 'Mediapartners-Google') && can(u, 'Pinterestbot'), `AdSense and Pinterest bots may fetch ${u}`);
-  }
+  assert(!robots.includes('Disallow:'), 'Public resources, noindex 404 and UTM URLs remain crawlable');
+  for (const u of ['/', '/word-counter/', '/404.html', '/sitemap.xml', '/word-counter/?utm_source=pinterest&utm_medium=social'])
+    for (const bot of ['Googlebot', 'Bingbot', 'Mediapartners-Google']) assert(robotsCore.test(robots, site.origin + u, bot).allowed, `${bot} may crawl ${u}`);
 }
 // Canonical and og:url: absolute, this host, no query or fragment, trailing slash, the page's own path, identical.
 for (const [p, page] of [['/', html], ...pageHtml]) {

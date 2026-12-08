@@ -50,7 +50,8 @@ The full, always-current list is generated into [`llms.txt`](llms.txt).
   are real hub links that filter in place when JavaScript runs.
 - **Catalog fields (`tools.json`):** `lang` (`en`/`ms`), `pair` (slug of the
   other-language page, checked both ways), `tags` (3–6; drive the automatic
-  "More tools like this" block of 4–6 same-language links), `flagship`
+  picks in the single "Related tools" block: the page's hand-picked links
+  first, then at least 3 tag-graph picks in the same language), `flagship`
   (home page rank 1–18), optional `blogUrl` + `blogTitle` (a post on the main
   blog, shown as a guide card below the calculator on both language pages;
   never a `bloggerFrom` URL) and optional `featured` (`rank`, seasonal
