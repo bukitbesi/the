@@ -209,6 +209,8 @@ assert(read('robots.txt').includes(`Sitemap: ${site.origin}/sitemap.xml`), 'Robo
   for (const u of ['/', '/word-counter/', '/404.html', '/sitemap.xml', '/word-counter/?utm_source=pinterest&utm_medium=social'])
     for (const bot of ['Googlebot', 'Bingbot', 'Mediapartners-Google']) assert(robotsCore.test(robots, site.origin + u, bot).allowed, `${bot} may crawl ${u}`);
 }
+// The Blogger redirect block is pasted into an XML theme: every "&" must start an entity or Blogger refuses to save.
+assert(!/&(?!(amp|lt|gt|quot|apos|#\d+);)/.test(fs.readFileSync(new URL('../documentation/blogger-redirects.xml', import.meta.url), 'utf8')), 'blogger-redirects.xml is valid XML (escape & as &amp;)');
 // Canonical and og:url: absolute, this host, no query or fragment, trailing slash, the page's own path, identical.
 for (const [p, page] of [['/', html], ...pageHtml]) {
   const canon = page.match(/<link rel="canonical" href="([^"]+)">/)[1], og = page.match(/<meta property="og:url" content="([^"]+)">/)[1];
