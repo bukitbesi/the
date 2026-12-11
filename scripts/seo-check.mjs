@@ -25,18 +25,23 @@ function checkHtml(filePath) {
 
   // Skip HTML partials/fragments that do not contain a full document
   if (!/<html[\s>]/i.test(html)) return;
+  // Blogger XML themes (expr:/b: markup) and build templates ({{PLACEHOLDER}}) are not served pages
+  if (/^\s*<\?xml/.test(html) || /\sexpr:[a-z]+=|<b:/i.test(html)) return;
+  if (/\{\{[A-Z0-9_]+\}\}/.test(html)) return;
+  // noindex pages (404, offline) need no canonical or description
+  const noindex = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
 
   // 1. Title & Meta Description
   if (!/<title>[^<]+<\/title>/i.test(html)) {
     errors.push(`${filePath}: Missing or empty <title> tag`);
   }
-  if (!/<meta[^>]+name=["']description["'][^>]+content=["'][^"']+["']/i.test(html)) {
+  if (!noindex && !/<meta[^>]+name=["']description["'][^>]+content=["'][^"']+["']/i.test(html)) {
     warnings.push(`${filePath}: Missing or empty meta description`);
   }
 
   // 2. Canonical Tag (must exist and appear once)
   const canonicals = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/gi) || [];
-  if (canonicals.length === 0) {
+  if (canonicals.length === 0 && !noindex) {
     errors.push(`${filePath}: Missing <link rel="canonical">`);
   } else if (canonicals.length > 1) {
     errors.push(`${filePath}: Multiple canonical tags found (${canonicals.length})`);
