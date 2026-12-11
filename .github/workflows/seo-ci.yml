@@ -1,0 +1,39 @@
+name: Technical SEO & Data Freshness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Runs every Monday at 02:00 UTC to catch stale fares.json entries
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate XML files (Blogger themes & sitemaps)
+        run: |
+          XML_FILES=$(find . -maxdepth 3 -name "*.xml" -not -path "./node_modules/*" -not -path "./.git/*")
+          if [ -n "$XML_FILES" ]; then
+            command -v xmllint >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils)
+            for f in $XML_FILES; do
+              echo "Checking XML well-formedness: $f"
+              xmllint --noout "$f"
+            done
+          else
+            echo "No XML files found; skipping xmllint."
+          fi
+
+      - name: Run Technical SEO & Freshness checks
+        run: node scripts/seo-check.mjs
