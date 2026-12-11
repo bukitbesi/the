@@ -8,7 +8,7 @@
   "description": "Penjana prompt AI percuma untuk gambar dan video: pilih gaya, cahaya dan kamera, dapat 3 prompt sedia salin untuk Midjourney, Stable Diffusion, Flux atau Veo.",
   "llms": "Penjana prompt AI dalam Bahasa Melayu yang membina prompt gambar dan video daripada subjek serta pilihan gaya, pencahayaan, sudut kamera, lensa, suasana, warna, pergerakan kamera dan kelajuan, lalu menulisnya dalam format setiap platform dengan tiga variasi (pilihan anda, sinematik, artistik): Midjourney dengan parameter --ar, --no dan --stylize; Stable Diffusion sebagai kata kunci berkoma dengan prompt negatif berasingan dan kiraan token CLIP (kira-kira 75 token dibaca); ChatGPT/DALL·E dan Flux sebagai ayat biasa tanpa prompt negatif; Google Veo dan Sora dengan baris kamera, dialog dan audio; Runway dengan pergerakan kamera di depan; Kling dengan kotak prompt negatifnya sendiri. Prompt kekal dalam bahasa Inggeris kerana model AI paling memahaminya.",
   "datePublished": "2026-10-13",
-  "dateModified": "2026-10-13",
+  "dateModified": "2026-12-11",
   "render": "prompt",
   "scripts": ["/assets/js/prompt-generator.js"],
   "breadcrumb": [["Alat", "/"], ["Alat AI", "/ai-tools/"], ["Penjana Prompt AI", null]],
@@ -16,7 +16,7 @@
   "app": {
     "name": "Penjana Prompt AI (Gambar & Video)",
     "category": "DesignApplication",
-    "features": ["Mod gambar dan video", "Format untuk Midjourney, Stable Diffusion, ChatGPT/DALL·E, Flux, Veo, Sora, Kling dan Runway", "Tiga variasi setiap prompt", "Cip gaya, cahaya, kamera, suasana dan warna", "Prompt negatif ikut platform", "Kiraan token Stable Diffusion", "Idea rawak (Cuba nasib)", "Simpan prompt dan pautan kongsi"]
+    "features": ["Pilihan Tulis semula dengan AI ikut format aplikasi", "Mod gambar dan video", "Format untuk Midjourney, Stable Diffusion, ChatGPT/DALL·E, Flux, Veo, Sora, Kling dan Runway", "Tiga variasi setiap prompt", "Cip gaya, cahaya, kamera, suasana dan warna", "Prompt negatif ikut platform", "Kiraan token Stable Diffusion", "Idea rawak (Cuba nasib)", "Simpan prompt dan pautan kongsi"]
   },
   "citations": [
     ["Midjourney: Parameter list", "https://docs.midjourney.com/docs/parameter-list"],
@@ -34,7 +34,7 @@
     { "q": "Berapa panjang prompt Stable Diffusion sepatutnya?", "a": "Pengekod teks CLIP Stable Diffusion membaca 77 token, kira-kira 75 boleh digunakan, dan selebihnya dibuang tanpa amaran. Itu lebih kurang 50 hingga 60 perkataan. Kad prompt menunjukkan anggaran token untuk Stable Diffusion dan memberi amaran melebihi 75, jadi letak perkataan paling penting di depan." },
     { "q": "Bagaimana menulis prompt video AI untuk Veo, Sora, Kling atau Runway?", "a": "Terangkan satu syot: subjek dan satu aksi, latar, pergerakan kamera (slow dolly in, orbit, drone flyover), kemudian gaya, cahaya dan suasana. Untuk Veo dan Sora tambah bunyi, dan letak dialog dalam tanda petik. Untuk Runway mulakan dengan pergerakan kamera, contohnya 'Slow dolly in: a chef tossing noodles in a flaming wok', dan guna ayat positif sahaja." },
     { "q": "Patutkah saya tulis prompt dalam bahasa Inggeris atau Bahasa Melayu?", "a": "Bahasa Inggeris. Kebanyakan model gambar dan video belajar daripada kapsyen bahasa Inggeris, jadi mereka paling tepat mengikut prompt bahasa Inggeris. Cip gaya di halaman ini sudah dalam bahasa Inggeris; anda boleh taip subjek dalam Bahasa Melayu, tetapi menterjemahnya ke bahasa Inggeris biasanya memberi gambar yang lebih tepat." },
-    { "q": "Adakah Penjana Prompt AI ini percuma dan adakah prompt saya disimpan?", "a": "Ia percuma tanpa daftar dan berjalan sepenuhnya dalam pelayar anda; apa yang anda taip tidak dihantar ke laman ini. Prompt yang anda simpan dengan butang Simpan kekal dalam storan pelayar anda pada peranti ini, dan setiap prompt boleh dikongsi sebagai pautan yang membina semula prompt yang sama." }
+    { "q": "Adakah Penjana Prompt AI ini percuma dan adakah prompt saya disimpan?", "a": "Ia percuma tanpa daftar dan prompt dibina dalam pelayar anda, jadi apa yang anda taip tidak dihantar kecuali anda menekan Tulis semula dengan AI, yang menghantar prompt pertama sekali kepada perkhidmatan AI laman ini untuk dikemas kini dan tidak menyimpannya. Prompt yang anda simpan dengan butang Simpan kekal dalam storan pelayar anda pada peranti ini, dan setiap prompt boleh dikongsi sebagai pautan yang membina semula prompt yang sama." }
   ]
 }
 -->
@@ -43,7 +43,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/ai-tools/">Alat AI</a></li><li aria-current="page">Penjana prompt AI</li></ol></nav>
   <h1>Penjana Prompt AI untuk Gambar dan Video</h1>
   <p class="answer">Terangkan idea anda sekali dan dapatkan <strong>3 prompt sedia salin</strong> (pilihan anda, sinematik dan artistik) dalam format terbaik setiap aplikasi: <strong>Midjourney, Stable Diffusion, ChatGPT/DALL·E dan Flux</strong> untuk gambar, <strong>Veo, Sora, Kling dan Runway</strong> untuk video. Tekan cip di bawah atau <strong>Cuba nasib</strong>.</p>
-  <p class="meta"><span>Format disemak <time datetime="{{P_VERIFIED_ISO}}">{{P_VERIFIED}}</time></span><span>Berjalan dalam pelayar; tiada data dihantar</span><a href="/ai-prompt-generator/" hreflang="en" lang="en">Read in English</a></p>
+  <p class="meta"><span>Format disemak <time datetime="{{P_VERIFIED_ISO}}">{{P_VERIFIED}}</time></span><span>Dibina dalam pelayar; tulis semula AI pilihan</span><a href="/ai-prompt-generator/" hreflang="en" lang="en">Read in English</a></p>
 
   <div class="calc">
     <form class="box" id="promptForm" novalidate aria-labelledby="prompt-h">
@@ -74,6 +74,7 @@
       <div class="pcards">
 {{P_CARDS}}
       </div>
+      {{P_AI}}
       <ul class="pc-notes" id="pNotes"{{P_NOTES_HIDDEN}}>{{P_NOTES}}</ul>
       <div class="tool-actions"><a class="btn ghost sm" href="/penjana-gambar-ai/">Cuba dalam Penjana Gambar AI</a><button type="button" class="btn ghost sm" id="pPrint">Cetak atau simpan PDF</button></div>
       <p class="note">Ada gambar? <a href="/gambar-ke-prompt/">Tukar gambar kepada prompt</a>.</p>

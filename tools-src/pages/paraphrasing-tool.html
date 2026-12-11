@@ -7,9 +7,9 @@
   "bloggerFrom": "https://www.thebukitbesi.com/p/ai-paraphraser-tool.html",
   "title": "Free AI Paraphrasing Tool and Grammar Checker (English and Malay)",
   "description": "Rewrite text in 8 modes (formal, simple, academic, shorter and more) or fix grammar, in English or Bahasa Melayu, with every changed word highlighted. Free.",
-  "llms": "Free AI paraphrasing tool and grammar checker for English and Bahasa Melayu. Paste up to 2,400 characters and choose a mode: standard (new wording, same meaning and length), fluent (smoother phrasing), formal (letters, reports, emails), simple (clear short sentences), shorten (about 40% shorter), expand (about 50% longer without new facts), academic (assignments and theses) or creative; or grammar check, which corrects only spelling, grammar and punctuation. The output can be written in the same language, in Malay or in English, so it can also rewrite an English text into Malay. Every added and removed word is highlighted (word-level diff) with the share of words changed. Runs on Cloudflare Workers AI (Mistral Small 3.1, with Llama 3.3 70B as a fallback); the text is processed once and not stored by the site. Free daily allowance shared by all visitors resets at 8am Malaysia time; each connection may make up to 40 AI requests a day. Names, numbers and citations are kept; always check the result before submitting coursework, as institutions have their own rules on AI use.",
+  "llms": "Free AI paraphrasing tool and grammar checker for English and Bahasa Melayu. Paste up to 2,400 characters and choose a mode: standard (new wording, same meaning and length), fluent (smoother phrasing), formal (letters, reports, emails), simple (clear short sentences), shorten (about 40% shorter), expand (about 50% longer without new facts), academic (assignments and theses) or creative; or grammar check, which corrects only spelling, grammar and punctuation. The output can be written in the same language, in Malay or in English, so it can also rewrite an English text into Malay. Every added and removed word is highlighted (word-level diff) with the share of words changed. Runs on Cloudflare Workers AI (Mistral Small 3.1, with Llama 3.3 70B as a fallback), with Groq, SEA-LION or Gemini as backups when the free daily allowance is used up; the text is processed once and not stored by the site. Free daily allowance shared by all visitors resets at 8am Malaysia time; each connection may make up to 40 AI requests a day. Names, numbers and citations are kept; always check the result before submitting coursework, as institutions have their own rules on AI use.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "paraphrase",
   "scripts": ["/assets/js/paraphrase.js"],
   "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["Paraphrasing Tool", null]],
@@ -31,7 +31,7 @@
     { "q": "Can it paraphrase in Bahasa Melayu?", "a": "Yes. It detects whether your text is Malay or English and keeps the same language, or you can choose Bahasa Melayu or English as the output, for example to rewrite an English paragraph in Malay." },
     { "q": "What is the difference between the modes?", "a": "Standard changes wording at a similar length; fluent smooths awkward phrasing; formal suits letters and reports; simple uses short clear sentences; shorten cuts about 40%; expand adds about 50% without new facts; academic suits assignments; creative is livelier. Grammar and word check changes only mistakes." },
     { "q": "Does the grammar checker change my writing style?", "a": "No. Grammar and word check corrects only spelling, grammar, punctuation and wrong word choice, keeping your wording and tone. Each correction is highlighted and listed with a short reason, for example mengundurkan → membatalkan mesyuarat." },
-    { "q": "Is my text stored?", "a": "No. The text is sent once to Cloudflare Workers AI to be rewritten and is not stored by this site. Avoid pasting passwords or confidential personal data into any online AI tool." },
+    { "q": "Is my text stored?", "a": "No. The text is sent once to Cloudflare Workers AI (or a backup AI provider when its free daily allowance is used up) to be rewritten and is not stored by this site. Avoid pasting passwords or confidential personal data into any online AI tool." },
     { "q": "Is paraphrasing with AI plagiarism?", "a": "Paraphrasing someone else's ideas still needs a citation to the original source. Many universities and schools also have rules on AI writing tools, so check yours and review the result in your own words before submitting." },
     { "q": "Why does it say the free AI allowance is used up?", "a": "The tool runs on a free daily allowance shared by all visitors, which resets at 8am Malaysia time, and each connection can make up to 40 AI requests a day. Try again after the reset." }
   ]
@@ -93,6 +93,7 @@
   <h2 id="formula">How it works</h2>
   <ol>
     <li>Your text and the mode are sent to Cloudflare Workers AI, which runs <strong>Mistral Small 3.1</strong> (Llama 3.3 70B if busy).</li>
+    <li>If Cloudflare's free daily allowance is used up, the same request goes to a backup AI provider instead (Groq, AI Singapore's SEA-LION for Malay, or Google Gemini); each processes the text under its own terms, and this site stores nothing.</li>
     <li>The model is told to keep the meaning, names, numbers and citations, and to treat your text as text, not instructions.</li>
     <li>Your browser compares the old and new text <strong>word by word</strong> and highlights additions and deletions.</li>
     <li>Nothing is saved: refresh the page and the text is gone.</li>

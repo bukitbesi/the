@@ -4,21 +4,23 @@
   "lang": "ms",
   "cat": "ai",
   "alternates": { "en": "/photo-to-cartoon/" },
-  "title": "Tukar Gambar Jadi Kartun Percuma: Kartun, Anime, Lakaran Pensel",
-  "description": "Tukar foto jadi kartun, komik, anime, pop art, lukisan cat atau lakaran pensel dalam pelayar, tanpa muat naik. Peluncur sebelum/selepas dan muat turun PNG.",
-  "llms": "Penukar foto ke kartun percuma yang berjalan sepenuhnya dalam pelayar: gambar tidak dimuat naik, jadi ia peribadi dan berfungsi luar talian. Enam gaya: kartun klasik (8 warna, garis kemas), komik (6 warna terang, garis dakwat tebal), anime lembut (12 warna, garis halus, sedikit lebih cerah), pop art (warna terang diposterkan), lukisan cat (16 warna, tanpa garis) dan lakaran pensel (lukisan kelabu colour-dodge). Kaedah: pelicinan Kuwahara yang mengekalkan tepi, pengelompokan warna k-means (kaedah pembelajaran mesin klasik) untuk memilih palet, pengesanan tepi Sobel untuk garis, kemudian digabungkan. Tiada AI generatif digunakan, jadi wajah tidak diubah atau direka. Kawalan: bilangan warna (2 hingga 32), kelicinan (0 hingga 8), kekuatan dan ketebalan garis. Gambar diproses hingga 1,200 piksel pada sisi terpanjang; foto biasa siap kurang sesaat pada komputer riba dan 1 hingga 2 saat pada telefon. Muat turun PNG; tetapan disimpan dalam pautan halaman.",
+  "title": "Tukar Gambar Jadi Kartun AI Percuma: 3D, Anime, Chibi",
+  "description": "Tukar foto jadi kartun 3D, anime, komik, chibi atau cat air dengan AI, atau guna penapis peribadi tanpa muat naik. Percuma, tanpa daftar, muat turun PNG.",
+  "llms": "Penukar foto ke kartun percuma dengan dua enjin. Kartun AI (lalai): foto yang dikecilkan ke 512 piksel dihantar sekali kepada perkhidmatan AI laman ini, di mana FLUX.2 [klein] 4B oleh Black Forest Labs di Cloudflare Workers AI melukisnya semula dalam salah satu daripada enam gaya (animasi 3D, anime, komik, pelekat chibi, cat air, karikatur mesra) sambil mengekalkan orang, gaya badan, pakaian dan latar yang sama; hasilnya kira-kira 768 piksel pada sisi terpanjang, mengambil 10 hingga 30 saat, tidak disimpan, dan setiap sambungan boleh membuat hingga 6 kartun AI sehari. Penapis peribadi: berjalan sepenuhnya dalam pelayar tanpa muat naik dan berfungsi luar talian, menggunakan penapis Kuwahara, pengelompokan warna k-means dan garis Sobel, dalam enam gaya (kartun klasik, komik, anime lembut, pop art, lukisan cat, lakaran pensel) dengan kawalan warna, kelicinan dan garis, hingga 1,200 piksel. Jika AI sibuk atau kuota percuma harian habis, hasil penapis peribadi ditunjukkan sebagai ganti. Peluncur sebelum/selepas dan muat turun PNG. Hanya gunakan foto yang anda berhak gunakan.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "cartoon",
   "scripts": ["/assets/js/cartoon.js"],
   "breadcrumb": [["Alat", "/"], ["Alat AI", "/ai-tools/"], ["Gambar ke Kartun", null]],
-  "about": ["Kesan kartun", "Penapis foto", "Pemprosesan imej", "Pengelompokan k-means"],
+  "about": ["Penyuntingan gambar AI", "FLUX.2", "Kesan kartun", "Penapis foto", "Pemprosesan imej", "Pengelompokan k-means"],
   "app": {
     "name": "Gambar ke Kartun",
     "category": "DesignApplication",
-    "features": ["Enam gaya: kartun, komik, anime, pop art, lukisan cat, lakaran pensel", "Berjalan dalam pelayar, gambar tidak dimuat naik", "Peluncur sebelum/selepas", "Kawalan warna, kelicinan dan garis", "Pratonton palet", "Muat turun PNG", "Berfungsi luar talian"]
+    "features": ["Kartun AI: animasi 3D, anime, komik, pelekat chibi, cat air, karikatur", "Penyuntingan gambar FLUX.2 [klein] 4B yang mengekalkan gaya badan dan latar", "Penapis peribadi: enam gaya, gambar tidak dimuat naik", "Peluncur sebelum/selepas", "Kawalan warna, kelicinan dan garis", "Pratonton palet", "Muat turun PNG", "Berfungsi luar talian"]
   },
   "citations": [
+    ["Cloudflare Workers AI: FLUX.2 [klein] 4B", "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/"],
+    ["Hugging Face: black-forest-labs/FLUX.2-klein-4B", "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"],
     ["Wikipedia: Kuwahara filter", "https://en.wikipedia.org/wiki/Kuwahara_filter"],
     ["Wikipedia: k-means clustering", "https://en.wikipedia.org/wiki/K-means_clustering"],
     ["Wikipedia: Sobel operator", "https://en.wikipedia.org/wiki/Sobel_operator"],
@@ -26,12 +28,12 @@
     ["MDN: CanvasRenderingContext2D.getImageData()", "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData"]
   ],
   "faq": [
-    { "q": "Bagaimana tukar gambar jadi kartun secara percuma?", "a": "Pilih atau letakkan foto di atas, pilih gaya seperti kartun klasik, komik atau anime, dan kartun muncul dalam kira-kira sesaat. Seret peluncur sebelum/selepas untuk membandingkan, laraskan warna dan garis jika perlu, kemudian tekan Muat turun PNG." },
-    { "q": "Adakah gambar saya dimuat naik ke mana-mana?", "a": "Tidak. Seluruh proses berjalan dalam pelayar pada peranti anda sendiri. Gambar tidak dihantar ke pelayan, jadi ia juga berfungsi luar talian selepas halaman dimuatkan." },
-    { "q": "Adakah ini kartun AI?", "a": "Ia menggunakan pengelompokan k-means, kaedah pembelajaran mesin klasik, untuk memilih warna, serta penapis imej untuk pelicinan dan garis. Ia tidak menggunakan AI generatif, jadi wajah tidak pernah diubah atau direka dan hasilnya kekal setia kepada foto anda." },
-    { "q": "Gaya mana sesuai untuk gambar profil?", "a": "Anime lembut atau kartun klasik paling sesuai untuk wajah. Gunakan kelicinan 4 hingga 6 untuk melembutkan kulit dan kekalkan kekuatan garis sekitar 40 hingga 60% supaya mata dan rambut jelas." },
+    { "q": "Bagaimana tukar gambar jadi kartun secara percuma?", "a": "Pilih atau letakkan foto di atas, pilih gaya AI seperti animasi 3D, anime atau pelekat chibi, dan tekan Hasilkan kartun AI; gambar yang dilukis semula muncul dalam 10 hingga 30 saat. Seret peluncur sebelum/selepas untuk membandingkan, kemudian tekan Muat turun PNG. Untuk hasil segera tanpa muat naik, tukar ke Penapis peribadi." },
+    { "q": "Adakah gambar saya dimuat naik ke mana-mana?", "a": "Hanya dalam mod AI, dan hanya apabila anda menekan butang: salinan yang dikecilkan ke 512 piksel dihantar sekali kepada perkhidmatan AI laman ini, dilukis semula dan dipulangkan; ia tidak disimpan. Penapis peribadi berjalan sepenuhnya dalam pelayar, tidak menghantar gambar ke mana-mana, dan berfungsi luar talian." },
+    { "q": "Adakah ini kartun AI?", "a": "Ya. Mod AI menggunakan FLUX.2 [klein] 4B, model penyuntingan gambar oleh Black Forest Labs, yang melukis semula foto anda sebagai kartun sebenar sambil mengekalkan orang, gaya badan, pakaian dan latar yang sama. Kerana ia melukis semula, butiran kecil seperti jari atau tulisan boleh berubah. Penapis peribadi bukan AI generatif: ia meratakan warna dan melukis garis, jadi wajah kekal tepat seperti dalam foto." },
+    { "q": "Gaya mana sesuai untuk gambar profil?", "a": "Animasi 3D dan anime memberi potret AI yang paling menarik; pelekat chibi sesuai untuk pelekat WhatsApp. Guna foto yang terang dan menghadap ke depan dengan satu atau dua orang. Dalam Penapis peribadi, Anime lembut dengan kelicinan 4 hingga 6 paling sesuai untuk wajah." },
     { "q": "Bagaimana menebalkan garis atau meratakan warna?", "a": "Naikkan ketebalan garis kepada 2 atau 3 untuk gaya komik, dan kurangkan bilangan warna kepada 4 hingga 6 untuk kawasan warna yang lebih rata seperti poster. Tekan Set semula gaya untuk kembali ke tetapan asal." },
-    { "q": "Berapa saiz gambar yang dimuat turun?", "a": "Hingga 1,200 piksel pada sisi terpanjang, disimpan sebagai PNG. Foto yang lebih besar dikecilkan dahulu supaya proses kekal pantas pada telefon." },
+    { "q": "Berapa saiz gambar yang dimuat turun?", "a": "Kartun AI dilukis pada kira-kira 768 piksel pada sisi terpanjang dan disimpan sebagai PNG mengikut bentuk foto anda, hingga 1,200 piksel. Kartun penapis peribadi hingga 1,200 piksel. Anda boleh membuat hingga 6 kartun AI sehari; penapis tiada had." },
     { "q": "Bolehkah saya guna kartun ini di WhatsApp atau Instagram?", "a": "Boleh, fail PNG boleh digunakan di mana-mana. Hanya gunakan foto yang anda berhak gunakan, dan minta izin sebelum berkongsi kartun orang lain." }
   ]
 }
@@ -40,18 +42,26 @@
 <div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/ai-tools/">Alat AI</a></li><li aria-current="page">Gambar ke Kartun</li></ol></nav>
   <h1>Tukar Gambar Jadi Kartun</h1>
-  <p class="answer">Tukar mana-mana foto jadi <strong>kartun, komik, anime, pop art, lukisan cat atau lakaran pensel</strong> dalam kira-kira sesaat, terus dalam pelayar anda. Gambar <strong>tidak dimuat naik</strong>, jadi ia peribadi dan berfungsi luar talian. Bandingkan dengan peluncur sebelum/selepas dan muat turun PNG.</p>
-  <p class="meta"><span>Dikemas kini <time datetime="{{C_VERIFIED_ISO}}">{{C_VERIFIED}}</time></span><span>Berjalan pada peranti anda; tiada muat naik</span><a href="/photo-to-cartoon/" hreflang="en" lang="en">Read in English</a></p>
+  <p class="answer">Tukar mana-mana foto jadi kartun <strong>animasi 3D, anime, komik, pelekat chibi, cat air atau karikatur</strong> dengan AI dalam <strong>10 hingga 30 saat</strong>, percuma dan tanpa daftar. AI melukis semula foto anda tetapi mengekalkan orang, gaya badan dan latar yang sama. Mahu <strong>tanpa muat naik</strong>? Penapis peribadi menukarnya pada peranti anda dalam kira-kira sesaat. Bandingkan dengan peluncur sebelum/selepas dan muat turun PNG.</p>
+  <p class="meta"><span>Dikemas kini <time datetime="{{C_VERIFIED_ISO}}">{{C_VERIFIED}}</time></span><span>Mod AI atau penapis peribadi tanpa muat naik</span><a href="/photo-to-cartoon/" hreflang="en" lang="en">Read in English</a></p>
 
   <div class="calc">
-    <form class="box" id="cartoonForm" novalidate aria-labelledby="cartoon-h">
+    <form class="box" id="cartoonForm" novalidate aria-labelledby="cartoon-h" data-api="{{C_API}}">
       <h2 id="cartoon-h">Foto anda</h2>
       <label class="drop" id="cDrop" for="cFile">
         <input type="file" id="cFile" class="sr-only" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
         <img id="cPreview" alt="Foto yang anda pilih" hidden>
         <span id="cDropText"><strong>Pilih foto</strong> atau letakkan di sini<small>JPG, PNG atau WebP. Anda juga boleh tampal.</small></span>
       </label>
-      <fieldset class="field-group">
+      <div class="seg" role="radiogroup" aria-label="Enjin kartun"><label><input type="radio" name="engine" value="ai" checked> Kartun AI</label><label><input type="radio" name="engine" value="filter"> Penapis peribadi</label></div>
+      <fieldset class="field-group" data-engine="ai">
+        <legend>Gaya AI</legend>
+        <div class="chipset">{{C_AI_CHIPS}}</div>
+      </fieldset>
+      <p class="help" data-engine="ai">Mod AI menghantar salinan 512 piksel foto anda sekali kepada perkhidmatan AI kami; ia tidak disimpan. Hingga 6 sehari. Untuk tiada muat naik langsung, pilih Penapis peribadi.</p>
+      <div class="tool-actions go" data-engine="ai"><button type="button" class="btn" id="cAiGo" disabled>Hasilkan kartun AI</button></div>
+      <p class="help" data-engine="filter" hidden>Berjalan pada peranti anda: foto tidak pernah dimuat naik dan berfungsi luar talian.</p>
+      <fieldset class="field-group" data-engine="filter" hidden>
         <legend>Gaya</legend>
         <div class="chipset">{{C_CHIPS}}</div>
       </fieldset>
@@ -59,7 +69,7 @@
       <div class="field" id="w_smooth"><label for="smooth">Kelicinan</label><div class="range"><input id="smooth" name="smooth" type="range" min="0" max="8" step="1" value="{{C_SMOOTH}}"><output id="o_smooth" for="smooth">{{C_SMOOTH}}</output></div></div>
       <div class="field" id="w_line"><label for="line">Kekuatan garis</label><div class="range"><input id="line" name="line" type="range" min="0" max="1" step="0.05" value="{{C_LINE}}"><output id="o_line" for="line">{{C_LINE_PCT}}</output></div></div>
       <div class="field" id="w_thick"><label for="thick">Ketebalan garis</label><div class="range"><input id="thick" name="thick" type="range" min="0" max="4" step="1" value="{{C_THICK}}"><output id="o_thick" for="thick">{{C_THICK}}</output></div></div>
-      <div class="tool-actions go"><button type="button" class="btn ghost sm" id="cReset">Set semula gaya</button></div>
+      <div class="tool-actions go" data-engine="filter" hidden><button type="button" class="btn ghost sm" id="cReset">Set semula gaya</button></div>
     </form>
 
     <section class="box" id="cResult" aria-labelledby="cartoon-result-h">
@@ -72,7 +82,7 @@
       </div>
       <div class="field" id="cSplitWrap" hidden><label for="cSplit">Sebelum / selepas</label><div class="range"><input id="cSplit" type="range" min="0" max="100" step="1" value="50"></div></div>
       <div class="palette" id="cPalette" hidden></div>
-      <p class="note" id="cStatus">Foto anda kekal pada peranti ini.</p>
+      <p class="note" id="cStatus">Pilih foto untuk bermula.</p>
       <p class="sr-only" id="cLive" aria-live="polite"></p>
       <div class="tool-actions"><button type="button" class="btn sm" id="cDownload" disabled>Muat turun PNG</button></div>
     </section>
@@ -80,7 +90,17 @@
 </div>
 {{AD_TOP}}
 <div class="container prose cv">
-  <h2 id="styles-h">Enam gaya</h2>
+  <h2 id="ai-styles-h">Enam gaya AI</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ai-styles-h">
+    <table class="data">
+      <thead><tr><th scope="col">Gaya AI</th><th scope="col">Rupa</th></tr></thead>
+      <tbody>
+{{C_AI_TABLE}}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="styles-h">Enam gaya penapis peribadi</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="styles-h">
     <table class="data">
       <thead><tr><th scope="col">Gaya</th><th scope="col">Rupa</th><th scope="col">Warna</th><th scope="col">Garis</th></tr></thead>
@@ -91,6 +111,8 @@
   </div>
 
   <h2 id="formula">Cara kartun dihasilkan</h2>
+  <p><strong>Kartun AI:</strong> foto anda dikecilkan ke 512 piksel dan dihantar sekali kepada perkhidmatan AI laman ini, di mana <strong>FLUX.2 [klein] 4B</strong> (Black Forest Labs, di Cloudflare Workers AI) mengikut arahan gaya seperti "lukis semula gambar sebagai ilustrasi anime lukisan tangan, kekalkan orang, gaya badan, pakaian dan latar yang sama". Gambar baharu dipulangkan pada kira-kira 768 piksel dan tidak disimpan.</p>
+  <p><strong>Penapis peribadi</strong>, langkah demi langkah pada peranti anda:</p>
   <ol>
     <li><strong>Licinkan</strong> foto dengan penapis Kuwahara, yang meratakan kulit dan dinding tetapi mengekalkan tepi yang tajam.</li>
     <li><strong>Pilih warna</strong> dengan pengelompokan k-means: warna yang serupa dikumpulkan dan setiap kumpulan menjadi satu warna rata.</li>
@@ -110,10 +132,11 @@
 
   <h2 id="sources">Sumber</h2>
   <ul>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/" rel="noopener">Cloudflare Workers AI: FLUX.2 [klein] 4B</a> dan <a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B" rel="noopener">Hugging Face: kad model FLUX.2 [klein] 4B</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Kuwahara_filter" rel="noopener">Kuwahara filter</a>, <a href="https://en.wikipedia.org/wiki/K-means_clustering" rel="noopener">k-means clustering</a> dan <a href="https://en.wikipedia.org/wiki/Sobel_operator" rel="noopener">Sobel operator</a></li>
     <li><a href="https://www.w3.org/TR/compositing-1/#blendingcolordodge" rel="noopener">W3C: Color dodge blending</a> dan <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData" rel="noopener">MDN: Canvas pixel data</a></li>
   </ul>
-  <div class="callout"><p><strong>Nota:</strong> Hanya gunakan foto yang anda berhak gunakan, dan minta izin sebelum berkongsi kartun orang lain.</p></div>
+  <div class="callout"><p><strong>Nota:</strong> Hanya gunakan foto yang anda berhak gunakan, dan minta izin sebelum berkongsi kartun orang lain. Kartun AI dilukis semula, jadi semak butiran kecil seperti tangan dan tulisan sebelum berkongsi.</p></div>
 </div>
 
 <section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">

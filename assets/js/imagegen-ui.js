@@ -1,6 +1,6 @@
 /* AI image generator UI (BM + EN). Builds the prompt with TBBAi.imagePrompt(), optionally rewrites a short Malay or
    English idea into a detailed English prompt (POST /text, task "enhance"), then asks the site's AI worker for a
-   FLUX.1 [schnell] picture (POST /image). Pictures stay in this tab only: a small history strip, never stored. */
+   FLUX.2 [klein] 4B picture (POST /image: 768 px fast, 1024 px detailed). Pictures stay in this tab only: a small history strip, never stored. */
 (function () {
   'use strict';
   var A = window.TBBAi, K = window.TBBAiKit;
@@ -43,7 +43,7 @@
     var prompt = A.imagePrompt(idea, style()), t0 = Date.now();
     K.busy($('gGo'), true, T.working); $('gAgain').disabled = true;
     $('gStatus').textContent = T.working; $('gResult').setAttribute('aria-busy', 'true');
-    A.request(api, '/image', { prompt: prompt, steps: quality() === 'detail' ? 8 : 4 }, 60000).then(function (j) {
+    A.request(api, '/image', { prompt: prompt, quality: quality() === 'detail' ? 'detail' : 'fast' }, 60000).then(function (j) {
       var item = { b64: j.image, mime: A.mimeOf(j.image), prompt: prompt };
       show(item); addHistory(item);
       var s = ((Date.now() - t0) / 1000).toFixed(1);

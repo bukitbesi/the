@@ -5,31 +5,32 @@
   "cat": "ai",
   "alternates": { "en": "/ai-image-generator/" },
   "title": "Penjana Gambar AI Percuma: Teks ke Gambar dalam Bahasa Melayu",
-  "description": "Taip idea dalam BM atau Inggeris dan dapatkan gambar AI dalam beberapa saat dengan FLUX.1 schnell: 10 gaya termasuk foto, anime, cat air dan batik. Percuma.",
-  "llms": "Penjana gambar AI percuma (teks ke gambar) menggunakan FLUX.1 [schnell] oleh Black Forest Labs di Cloudflare Workers AI. Taip idea dalam Bahasa Melayu atau Inggeris; butang 'Tambah baik prompt' pilihan menggunakan model bahasa untuk menterjemah dan mengembangkannya kepada prompt Inggeris terperinci, yang paling difahami FLUX. Sepuluh gaya sekali tekan menambah frasa gaya yang diuji: foto, sinematik, anime, kartun 3D, cat air, cat minyak, batik Malaysia, seni piksel, lukisan garis dan poster rata. Kualiti: pantas (4 langkah) atau terperinci (8 langkah, maksimum model). Hasil ialah gambar segi empat sama dalam pelayar, dengan muat turun dan jalur 6 gambar terakhir dalam tab semasa; gambar dan prompt tidak disimpan. Setiap sambungan boleh mencipta hingga 8 gambar sehari (3 seminit) daripada kuota harian percuma yang dikongsi semua pengunjung dan ditetapkan semula jam 8 pagi waktu Malaysia. Permintaan kandungan seksual, bogel atau ganas ditolak. FLUX.1 [schnell] dikeluarkan di bawah lesen Apache 2.0.",
+  "description": "Taip idea dalam BM atau Inggeris dan dapatkan gambar AI dalam beberapa saat dengan FLUX.2 klein: 10 gaya termasuk foto, anime, cat air dan batik. Percuma.",
+  "llms": "Penjana gambar AI percuma (teks ke gambar) menggunakan FLUX.2 [klein] 4B oleh Black Forest Labs di Cloudflare Workers AI, dengan FLUX.1 [schnell] sebagai sandaran jika ia tidak tersedia. Taip idea dalam Bahasa Melayu atau Inggeris; butang 'Tambah baik prompt' pilihan menggunakan model bahasa untuk menterjemah dan mengembangkannya kepada prompt Inggeris terperinci, yang paling difahami FLUX. Sepuluh gaya sekali tekan menambah frasa gaya yang diuji: foto, sinematik, anime, kartun 3D, cat air, cat minyak, batik Malaysia, seni piksel, lukisan garis dan poster rata. Kualiti: pantas (768 × 768 piksel) atau terperinci (1024 × 1024 piksel), kedua-duanya dalam 4 langkah tetap model. Hasil ialah gambar segi empat sama dalam pelayar, dengan muat turun dan jalur 6 gambar terakhir dalam tab semasa; gambar dan prompt tidak disimpan. Setiap sambungan boleh mencipta hingga 8 gambar sehari (3 seminit) daripada kuota harian percuma yang dikongsi semua pengunjung dan ditetapkan semula jam 8 pagi waktu Malaysia. Permintaan kandungan seksual, bogel atau ganas ditolak. FLUX.2 [klein] 4B dan FLUX.1 [schnell] kedua-duanya dikeluarkan di bawah lesen Apache 2.0.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "imagegen",
   "scripts": ["/assets/js/imagegen.js"],
   "breadcrumb": [["Alat", "/"], ["Alat AI", "/ai-tools/"], ["Penjana Gambar AI", null]],
-  "about": ["Penjanaan teks ke gambar", "FLUX.1", "Seni AI", "Kejuruteraan prompt"],
+  "about": ["Penjanaan teks ke gambar", "FLUX.2", "Seni AI", "Kejuruteraan prompt"],
   "app": {
     "name": "Penjana Gambar AI",
     "category": "DesignApplication",
-    "features": ["Teks ke gambar FLUX.1 [schnell]", "Prompt dalam Bahasa Melayu atau Inggeris", "Tambah baik prompt dengan AI", "10 gaya termasuk batik", "Kualiti pantas atau terperinci", "Muat turun dan sejarah sesi", "Tanpa daftar, tiada simpanan"]
+    "features": ["Teks ke gambar FLUX.2 [klein] 4B", "Prompt dalam Bahasa Melayu atau Inggeris", "Tambah baik prompt dengan AI", "10 gaya termasuk batik", "Kualiti pantas atau terperinci", "Muat turun dan sejarah sesi", "Tanpa daftar, tiada simpanan"]
   },
   "citations": [
+    ["Cloudflare Workers AI: FLUX.2 [klein] 4B", "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/"],
+    ["Hugging Face: black-forest-labs/FLUX.2-klein-4B (Apache 2.0)", "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"],
     ["Cloudflare Workers AI: FLUX.1 [schnell]", "https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/"],
-    ["Hugging Face: black-forest-labs/FLUX.1-schnell (Apache 2.0)", "https://huggingface.co/black-forest-labs/FLUX.1-schnell"],
     ["Cloudflare Workers AI: Harga dan kuota percuma", "https://developers.cloudflare.com/workers-ai/platform/pricing/"],
     ["Black Forest Labs", "https://bfl.ai/"]
   ],
   "faq": [
     { "q": "Bagaimana membuat gambar AI secara percuma?", "a": "Taip apa yang anda mahu lihat di atas, contohnya kucing oren makan durian di jeti Pulau Pinang, pilih gaya seperti cat air, dan tekan Cipta gambar. Gambar muncul dalam kira-kira 5 hingga 15 saat, sedia dimuat turun. Tiada pendaftaran diperlukan." },
     { "q": "Bolehkah saya tulis prompt dalam Bahasa Melayu?", "a": "Boleh. Tekan Tambah baik prompt dan AI akan menterjemah idea BM anda kepada prompt Inggeris yang terperinci, yang paling difahami model gambar. Anda boleh menyuntingnya sebelum mencipta gambar." },
-    { "q": "Model AI apa yang menghasilkan gambar?", "a": "FLUX.1 [schnell] oleh Black Forest Labs, model teks ke gambar pantas dengan 12 bilion parameter, yang dijalankan di Cloudflare Workers AI. Kualiti terperinci menggunakan 8 langkah, maksimum model; pantas menggunakan 4." },
+    { "q": "Model AI apa yang menghasilkan gambar?", "a": "FLUX.2 [klein] 4B oleh Black Forest Labs, model gambar pantas dengan 4 bilion parameter daripada keluarga FLUX.2, yang dijalankan di Cloudflare Workers AI dalam 4 langkah tetap. Kualiti pantas melukis 768 × 768 piksel dan terperinci 1024 × 1024. Jika ia tidak tersedia, FLUX.1 [schnell] menghasilkan gambar sebagai ganti." },
     { "q": "Berapa banyak gambar boleh saya buat?", "a": "Hingga 8 gambar sehari setiap sambungan dan 3 seminit, daripada kuota harian percuma yang dikongsi semua pengunjung dan ditetapkan semula jam 8 pagi waktu Malaysia. Jika habis, cuba lagi selepas jam 8 pagi." },
-    { "q": "Bolehkah gambar digunakan untuk tujuan komersial?", "a": "FLUX.1 [schnell] dikeluarkan di bawah lesen Apache 2.0 yang membenarkan penggunaan komersial. Anda bertanggungjawab atas apa yang dicipta: elakkan wajah orang sebenar, tanda dagangan dan apa-apa yang mengelirukan." },
+    { "q": "Bolehkah gambar digunakan untuk tujuan komersial?", "a": "FLUX.2 [klein] 4B dan sandaran FLUX.1 [schnell] kedua-duanya dikeluarkan di bawah lesen Apache 2.0 yang membenarkan penggunaan komersial. Anda bertanggungjawab atas apa yang dicipta: elakkan wajah orang sebenar, tanda dagangan dan apa-apa yang mengelirukan." },
     { "q": "Adakah prompt dan gambar saya disimpan?", "a": "Tidak. Prompt dihantar sekali untuk mencipta gambar dan gambar dikembalikan ke pelayar anda. Hanya 6 gambar terakhir kekal dalam tab ini sehingga anda menutupnya." },
     { "q": "Kenapa permintaan saya ditolak?", "a": "Prompt yang meminta kandungan bogel, seksual atau ganas disekat supaya alat ini kekal mesra keluarga. Huraikan babak lain dan cuba lagi." }
   ]
@@ -39,7 +40,7 @@
 <div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/ai-tools/">Alat AI</a></li><li aria-current="page">Penjana Gambar AI</li></ol></nav>
   <h1>Penjana Gambar AI</h1>
-  <p class="answer">Taip idea dalam <strong>Bahasa Melayu atau Inggeris</strong> dan dapatkan gambar AI dalam kira-kira <strong>5 hingga 15 saat</strong> dengan <strong>FLUX.1 [schnell]</strong>. Pilih satu daripada 10 gaya, daripada foto dan anime hingga cat air dan <strong>batik Malaysia</strong>, biar AI menambah baik prompt anda, dan muat turun hasilnya. Percuma, tanpa daftar, tiada simpanan.</p>
+  <p class="answer">Taip idea dalam <strong>Bahasa Melayu atau Inggeris</strong> dan dapatkan gambar AI dalam kira-kira <strong>5 hingga 15 saat</strong> dengan <strong>FLUX.2 [klein]</strong>. Pilih satu daripada 10 gaya, daripada foto dan anime hingga cat air dan <strong>batik Malaysia</strong>, biar AI menambah baik prompt anda, dan muat turun hasilnya. Percuma, tanpa daftar, tiada simpanan.</p>
   <p class="meta"><span>Dikemas kini <time datetime="{{A_VERIFIED_ISO}}">{{A_VERIFIED}}</time></span><span>Hingga 8 gambar sehari</span><a href="/ai-image-generator/" hreflang="en" lang="en">Read in English</a></p>
 
   <div class="calc">
@@ -90,7 +91,7 @@
   <ol>
     <li><strong>Pilihan:</strong> Tambah baik prompt meminta model bahasa menterjemah dan mengembangkan idea anda kepada prompt Inggeris 40 hingga 70 patah perkataan.</li>
     <li>Perkataan gaya yang dipilih ditambah di hujung prompt anda.</li>
-    <li>Cloudflare Workers AI menjalankan <strong>FLUX.1 [schnell]</strong> selama 4 langkah (pantas) atau 8 langkah (terperinci) dan mengembalikan gambar.</li>
+    <li>Cloudflare Workers AI menjalankan <strong>FLUX.2 [klein] 4B</strong> pada 768 × 768 piksel (pantas) atau 1024 × 1024 (terperinci) dan mengembalikan gambar; FLUX.1 [schnell] mengambil alih jika ia tidak tersedia.</li>
     <li>Pelayar anda memaparkannya dan menyimpan 6 terakhir dalam tab ini; tiada apa disimpan di pelayan.</li>
   </ol>
 </div>
@@ -106,8 +107,8 @@
 
   <h2 id="sources">Sumber</h2>
   <ul>
-    <li><a href="https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/" rel="noopener">Cloudflare Workers AI: FLUX.1 [schnell]</a> dan <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" rel="noopener">kuota percuma</a></li>
-    <li><a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell" rel="noopener">Hugging Face: Kad model FLUX.1 [schnell] dan lesen Apache 2.0</a></li>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/" rel="noopener">Cloudflare Workers AI: FLUX.2 [klein] 4B</a>, <a href="https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/" rel="noopener">FLUX.1 [schnell]</a> dan <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" rel="noopener">kuota percuma</a></li>
+    <li><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B" rel="noopener">Hugging Face: Kad model FLUX.2 [klein] 4B dan lesen Apache 2.0</a></li>
     <li><a href="https://bfl.ai/" rel="noopener">Black Forest Labs</a></li>
   </ul>
   <div class="callout"><p><strong>Nota:</strong> Gambar AI boleh mengandungi kesilapan dan tidak boleh dipaparkan sebagai foto sebenar. Jangan cipta gambar orang sebenar tanpa izin, atau apa-apa yang melanggar tanda dagangan atau mengelirukan.</p></div>

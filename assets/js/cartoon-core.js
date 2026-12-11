@@ -6,7 +6,7 @@
    Styles are presets of those four controls. Deterministic: the same picture and settings give the same result. */
 (function (root) {
   'use strict';
-  var FACTS = { verified: '2026-10-16', maxSide: 1200 };
+  var FACTS = { verified: '2026-12-11', maxSide: 1200 };
   var STYLES = {
     classic: { smooth: 4, colors: 8, line: 0.5, thick: 1, mode: 'kmeans' },
     comic: { smooth: 3, colors: 6, line: 0.35, thick: 2, mode: 'kmeans', boost: 1.25 },
