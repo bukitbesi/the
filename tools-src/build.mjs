@@ -1600,8 +1600,16 @@ function promptCards(state, lang) {
           <p class="pc-neg" id="pn-${r.kind}"${r.negative ? '' : ' hidden'}><strong>${U.neg}</strong> <span id="pnt-${r.kind}">${esc(r.negative)}</span></p>
           <div class="pc-actions"><button type="button" class="btn sm" data-copy="${r.kind}">${U.copy}</button><button type="button" class="btn ghost sm" data-copy="${r.kind}-neg" id="pcn-${r.kind}"${r.negative ? '' : ' hidden'}>${U.copyNeg}</button><button type="button" class="btn ghost sm" data-save="${r.kind}">${U.save}</button></div>
         </article>`;
+  const ai = lang === 'ms'
+    ? { title: '✨ Prompt ditulis AI', go: '✨ Tulis semula dengan AI', note: 'Pilihan: menghantar teks prompt pertama (bukan gambar) kepada AI kami untuk menulis versi yang lebih lancar dan terperinci. Tidak disimpan.' }
+    : { title: '✨ AI-written prompt', go: '✨ Rewrite with AI', note: 'Optional: sends the first prompt above (never a photo) to our AI to write a smoother, more detailed version. Not stored.' };
+  const aiBox = `<div class="pc-ai" id="pAi" data-api="${esc(site.visionApi || '')}">
+        <article class="pcard" id="pAiCard" hidden><h3>${ai.title}</h3><p class="pc-text" id="pAiText"></p><div class="pc-actions"><button type="button" class="btn sm" id="pAiCopy">${U.copy}</button></div></article>
+        <div class="pc-actions"><button type="button" class="btn sm" id="pAiGo">${ai.go}</button></div>
+        <p class="note" id="pAiStatus" aria-live="polite">${ai.note}</p>
+      </div>`;
   return {
-    P_CARDS: all.map(card).join('\n'), P_PLATFORM: esc(promptCore.PLATFORMS[s.mode][s.platform].name),
+    P_AI: aiBox, P_CARDS: all.map(card).join('\n'), P_PLATFORM: esc(promptCore.PLATFORMS[s.mode][s.platform].name),
     P_NOTES: all[0].notes.map(n => `<li>${esc(n)}</li>`).join(''), P_NOTES_HIDDEN: all[0].notes.length ? '' : ' hidden'
   };
 }
@@ -2815,11 +2823,22 @@ const CARTOON_NAMES = {
   paint: ['Painting', 'Lukisan cat', 'Brush-like smoothing, no outlines', 'Licin seperti berus, tanpa garis'],
   sketch: ['Pencil sketch', 'Lakaran pensel', 'Grey pencil drawing', 'Lukisan pensel kelabu']
 };
+// AI cartoon styles: keys match CARTOON_STYLES in tools-src/vision-worker/worker.js.
+const CARTOON_AI = {
+  toon3d: ['3D animation', 'Animasi 3D', 'Rounded 3D movie character, big expressive eyes, soft lighting', 'Watak filem 3D bulat, mata besar ekspresif, cahaya lembut'],
+  anime: ['Anime', 'Anime', 'Hand-drawn anime with clean line art and cel shading', 'Anime lukisan tangan, garis kemas dan lorekan cel'],
+  comic: ['Comic book', 'Komik', 'Bold ink outlines, flat vivid colours, halftone dots', 'Garis dakwat tebal, warna rata terang, titik halftone'],
+  chibi: ['Chibi sticker', 'Pelekat chibi', 'Cute big-head character with a white sticker outline', 'Watak comel kepala besar dengan garis pelekat putih'],
+  watercolour: ['Watercolour', 'Cat air', 'Soft painted washes on textured paper', 'Sapuan cat air lembut di atas kertas bertekstur'],
+  caricature: ['Caricature', 'Karikatur', 'Friendly, flattering exaggeration of the face', 'Lukisan wajah dilebih-lebihkan secara mesra']
+};
 function cartoonMap(lang) {
   const L = lang === 'ms' ? 1 : 0, C = cartoonCore, S = C.STYLES.classic;
   const chips = Object.keys(C.STYLES).map(k => `<label><input type="radio" name="style" value="${k}"${k === 'classic' ? ' checked' : ''}> ${CARTOON_NAMES[k][L]}</label>`).join('');
   const table = Object.entries(C.STYLES).map(([k, s]) => `<tr><th scope="row">${CARTOON_NAMES[k][L]}</th><td>${CARTOON_NAMES[k][2 + L]}</td><td>${s.mode === 'sketch' ? '–' : s.mode === 'posterize' ? (L ? 'Poster' : 'Posterize') : s.colors}</td><td>${s.line ? (L ? 'Ya' : 'Yes') : (L ? 'Tiada' : 'None')}</td></tr>`).join('\n');
-  return { C_CHIPS: chips, C_COLORS: S.colors, C_SMOOTH: S.smooth, C_LINE: S.line, C_LINE_PCT: Math.round(S.line * 100) + '%', C_THICK: S.thick, C_TABLE: table, C_MAX: C.FACTS.maxSide,
+  const aiChips = Object.keys(CARTOON_AI).map(k => `<label><input type="radio" name="aistyle" value="${k}"${k === 'toon3d' ? ' checked' : ''}> ${CARTOON_AI[k][L]}</label>`).join('');
+  const aiTable = Object.values(CARTOON_AI).map(v => `<tr><th scope="row">${v[L]}</th><td>${v[2 + L]}</td></tr>`).join('\n');
+  return { C_API: esc(site.visionApi || ''), C_AI_CHIPS: aiChips, C_AI_TABLE: aiTable, C_CHIPS: chips, C_COLORS: S.colors, C_SMOOTH: S.smooth, C_LINE: S.line, C_LINE_PCT: Math.round(S.line * 100) + '%', C_THICK: S.thick, C_TABLE: table, C_MAX: C.FACTS.maxSide,
     C_VERIFIED: longDate(C.FACTS.verified, lang), C_VERIFIED_ISO: C.FACTS.verified };
 }
 const AI_LABELS = {
@@ -3228,8 +3247,8 @@ const bundles = {
   'zakat.js': ['assets/js/zakat-core.js', 'assets/js/zakat-ui.js'],
   'zakat-emas.js': ['assets/js/zakat-core.js', 'assets/js/gold-ui.js'],
   'harga-emas.js': ['assets/js/gold-core.js', 'assets/js/goldprice-ui.js'],
-  'prompt-generator.js': ['assets/js/prompt-core.js', 'assets/js/prompt-cards.js', 'assets/js/prompt-ui.js'],
-  'image-to-prompt.js': ['assets/js/prompt-core.js', 'assets/js/prompt-cards.js', 'assets/js/img2prompt-ui.js'],
+  'prompt-generator.js': ['assets/js/prompt-core.js', 'assets/js/prompt-cards.js', 'assets/js/prompt-ui.js', 'assets/js/ai-core.js', 'assets/js/prompt-ai.js'],
+  'image-to-prompt.js': ['assets/js/prompt-core.js', 'assets/js/prompt-cards.js', 'assets/js/img2prompt-ui.js', 'assets/js/ai-core.js', 'assets/js/prompt-ai.js'],
   'fuel.js': ['assets/js/fuel-core.js', 'assets/js/fuel-ui.js'],
   'ncd.js': ['assets/js/carloan-core.js', 'assets/js/ncd-core.js', 'assets/js/ncd-ui.js'],
   'iddah.js': ['assets/js/hijri-core.js', 'assets/js/iddah-core.js', 'assets/js/iddah-ui.js'],
@@ -3277,7 +3296,7 @@ const bundles = {
   'saman.js': ['assets/js/saman-core.js', 'assets/js/saman-ui.js'],
   'taksiran.js': ['assets/js/taksiran-core.js', 'assets/js/taksiran-ui.js'],
   'ev.js': ['assets/js/tnb-core.js', 'assets/js/ev-core.js', 'assets/js/ev-ui.js'],
-  'cartoon.js': ['assets/js/cartoon-core.js', 'assets/js/cartoon-ui.js'],
+  'cartoon.js': ['assets/js/ai-core.js', 'assets/js/cartoon-core.js', 'assets/js/cartoon-ui.js'],
   'paraphrase.js': ['assets/js/ai-core.js', 'assets/js/ai-kit.js', 'assets/js/paraphrase-ui.js'],
   'summary.js': ['assets/js/ai-core.js', 'assets/js/ai-kit.js', 'assets/js/summary-ui.js'],
   'caption.js': ['assets/js/ai-core.js', 'assets/js/ai-kit.js', 'assets/js/caption-ui.js'],

@@ -6,9 +6,9 @@
   "alternates": { "en": "/caption-generator/" },
   "title": "Penjana Kapsyen AI: Caption IG, TikTok dan Hashtag Bahasa Melayu",
   "description": "Huraikan hantaran anda dan dapatkan 5 kapsyen untuk Instagram, TikTok, Facebook, X atau LinkedIn dalam BM, Inggeris atau Manglish, dengan hashtag ikut had 2026.",
-  "llms": "Penjana kapsyen dan hashtag AI percuma untuk rakyat Malaysia. Huraikan hantaran dalam beberapa perkataan dan pilih platform (Instagram, TikTok, Facebook, X, LinkedIn, Threads), nada (santai, kelakar, inspirasi, jualan, syukur, romantik, profesional), bahasa (Bahasa Melayu, Inggeris, Manglish atau rojak), majlis (Hari Raya Aidilfitri, Aidiladha, Ramadan, Merdeka, Tahun Baru Cina, Deepavali, Tahun Baru, hari jadi, perkahwinan, konvokesyen, percutian, makanan) dan emoji. Ia menulis 5 kapsyen berbeza, setiap satu dengan butang salin dan kiraan aksara berbanding had platform, serta hashtag dihadkan kepada maksimum platform. Had digunakan (disemak 16 Oktober 2026): kapsyen Instagram 2,200 aksara dan maksimum 5 hashtag sehantaran (perubahan Instagram daripada 30, diumumkan 18 Disember 2025), kira-kira 125 aksara dipaparkan sebelum 'more'; kapsyen video TikTok 2,200 aksara (had API rasmi; banyak akaun mendapat 4,000 dalam aplikasi) dan maksimum 5 hashtag (mulai Julai 2025); X 280 aksara (25,000 untuk Premium); LinkedIn 3,000; Threads 500; Facebook 63,206. Dijalankan pada Cloudflare Workers AI; tiada apa disimpan.",
+  "llms": "Penjana kapsyen dan hashtag AI percuma untuk rakyat Malaysia. Huraikan hantaran dalam beberapa perkataan dan pilih platform (Instagram, TikTok, Facebook, X, LinkedIn, Threads), nada (santai, kelakar, inspirasi, jualan, syukur, romantik, profesional), bahasa (Bahasa Melayu, Inggeris, Manglish atau rojak), majlis (Hari Raya Aidilfitri, Aidiladha, Ramadan, Merdeka, Tahun Baru Cina, Deepavali, Tahun Baru, hari jadi, perkahwinan, konvokesyen, percutian, makanan) dan emoji. Ia menulis 5 kapsyen berbeza, setiap satu dengan butang salin dan kiraan aksara berbanding had platform, serta hashtag dihadkan kepada maksimum platform. Had digunakan (disemak 16 Oktober 2026): kapsyen Instagram 2,200 aksara dan maksimum 5 hashtag sehantaran (perubahan Instagram daripada 30, diumumkan 18 Disember 2025), kira-kira 125 aksara dipaparkan sebelum 'more'; kapsyen video TikTok 2,200 aksara (had API rasmi; banyak akaun mendapat 4,000 dalam aplikasi) dan maksimum 5 hashtag (mulai Julai 2025); X 280 aksara (25,000 untuk Premium); LinkedIn 3,000; Threads 500; Facebook 63,206. Dijalankan pada Cloudflare Workers AI, dengan Groq, SEA-LION atau Gemini sebagai sandaran apabila kuota percuma harian habis; tiada apa disimpan.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "caption",
   "scripts": ["/assets/js/caption.js"],
   "breadcrumb": [["Alat", "/"], ["Alat AI", "/ai-tools/"], ["Penjana Kapsyen", null]],
@@ -34,7 +34,7 @@
     { "q": "Bolehkah ia menulis kapsyen dalam Bahasa Melayu atau Manglish?", "a": "Boleh. Pilih Bahasa Melayu, Inggeris, Manglish atau rojak (campuran BM dan Inggeris). AI menulis seperti cara rakyat Malaysia menulis di media sosial, dengan emoji jika anda mahu." },
     { "q": "Adakah ia ada kapsyen Raya dan Merdeka?", "a": "Ada. Pilih Hari Raya Aidilfitri, Aidiladha, Ramadan, Merdeka atau Hari Malaysia, Tahun Baru Cina, Deepavali, Tahun Baru, hari jadi, perkahwinan, konvokesyen, percutian atau makanan untuk kapsyen yang sesuai dengan suasana." },
     { "q": "Bolehkah saya gunakannya untuk hantaran perniagaan?", "a": "Boleh. Pilih nada jualan: kapsyen akan diakhiri dengan seruan tindakan seperti order sekarang atau PM kami. Masukkan tawaran, harga dan lokasi dalam huraian untuk kapsyen yang lebih tepat." },
-    { "q": "Adakah idea hantaran saya disimpan?", "a": "Tidak. Huraian anda dihantar sekali kepada Cloudflare Workers AI untuk menulis kapsyen dan tidak disimpan oleh laman ini." }
+    { "q": "Adakah idea hantaran saya disimpan?", "a": "Tidak. Huraian anda dihantar sekali kepada Cloudflare Workers AI (atau penyedia AI sandaran apabila kuota percuma hariannya habis) untuk menulis kapsyen dan tidak disimpan oleh laman ini." }
   ]
 }
 -->
@@ -95,6 +95,7 @@
   <h2 id="formula">Cara ia berfungsi</h2>
   <ol>
     <li>Idea, platform, nada, bahasa dan majlis dihantar kepada Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>, Llama 3.3 70B jika sibuk).</li>
+    <li>Jika kuota percuma harian Cloudflare habis, permintaan yang sama dihantar kepada penyedia AI sandaran (Groq, SEA-LION oleh AI Singapore untuk bahasa Melayu, atau Google Gemini); setiap satu memproses teks mengikut terma masing-masing, dan laman ini tidak menyimpan apa-apa.</li>
     <li>AI menulis 5 kapsyen bernombor dan satu baris hashtag; pelayar anda memisahkannya kepada kad.</li>
     <li>Hashtag dibersihkan, dibuang yang berulang dan <strong>dihadkan ikut platform</strong>.</li>
     <li>Setiap kapsyen dikira berbanding had aksara platform dan ditanda jika terlalu panjang.</li>

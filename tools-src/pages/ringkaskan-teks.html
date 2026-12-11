@@ -6,9 +6,9 @@
   "alternates": { "en": "/ai-summarizer/" },
   "title": "Ringkaskan Teks dengan AI: Ringkasan Karangan dan Artikel Percuma",
   "description": "Tampal artikel, karangan, laporan atau nota dan dapatkan ringkasan pendek, sederhana atau terperinci dalam bentuk poin atau perenggan, BM atau Inggeris.",
-  "llms": "Alat ringkasan teks AI percuma untuk Bahasa Melayu dan Inggeris. Tampal hingga 12,000 aksara (kira-kira 2,000 patah perkataan) artikel, karangan, laporan, minit mesyuarat atau bab buku, kemudian pilih panjang (pendek: 2 hingga 3 ayat; sederhana: 5 hingga 7; terperinci: 10 hingga 12) dan format (poin, satu perenggan, atau poin utama dengan baris kesimpulan). Ringkasan boleh dalam bahasa yang sama, Bahasa Melayu atau Inggeris, jadi ia juga boleh meringkaskan artikel Inggeris dalam Bahasa Melayu. Ia menunjukkan bilangan perkataan sebelum dan selepas, berapa peratus lebih pendek dan masa membaca yang dijimatkan (pada 230 patah perkataan seminit). Model diarahkan menggunakan maklumat dalam teks sahaja dan mengekalkan nama, nombor dan tarikh. Dijalankan pada Cloudflare Workers AI (Mistral Small 3.1, sandaran Llama 3.3 70B); teks diproses sekali dan tidak disimpan. Kuota harian percuma dikongsi semua pengunjung, ditetapkan semula jam 8 pagi waktu Malaysia; setiap sambungan boleh membuat hingga 40 permintaan AI sehari.",
+  "llms": "Alat ringkasan teks AI percuma untuk Bahasa Melayu dan Inggeris. Tampal hingga 12,000 aksara (kira-kira 2,000 patah perkataan) artikel, karangan, laporan, minit mesyuarat atau bab buku, kemudian pilih panjang (pendek: 2 hingga 3 ayat; sederhana: 5 hingga 7; terperinci: 10 hingga 12) dan format (poin, satu perenggan, atau poin utama dengan baris kesimpulan). Ringkasan boleh dalam bahasa yang sama, Bahasa Melayu atau Inggeris, jadi ia juga boleh meringkaskan artikel Inggeris dalam Bahasa Melayu. Ia menunjukkan bilangan perkataan sebelum dan selepas, berapa peratus lebih pendek dan masa membaca yang dijimatkan (pada 230 patah perkataan seminit). Model diarahkan menggunakan maklumat dalam teks sahaja dan mengekalkan nama, nombor dan tarikh. Dijalankan pada Cloudflare Workers AI (Mistral Small 3.1, sandaran Llama 3.3 70B), dengan Groq, SEA-LION atau Gemini sebagai sandaran apabila kuota percuma harian habis; teks diproses sekali dan tidak disimpan. Kuota harian percuma dikongsi semua pengunjung, ditetapkan semula jam 8 pagi waktu Malaysia; setiap sambungan boleh membuat hingga 40 permintaan AI sehari.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "summary",
   "scripts": ["/assets/js/summary.js"],
   "breadcrumb": [["Alat", "/"], ["Alat AI", "/ai-tools/"], ["Ringkaskan Teks", null]],
@@ -30,7 +30,7 @@
     { "q": "Berapa panjang teks yang boleh diringkaskan?", "a": "Hingga 12,000 aksara, kira-kira 2,000 patah perkataan atau 4 hingga 5 muka surat. Untuk dokumen lebih panjang, ringkaskan setiap bahagian kemudian ringkaskan gabungan ringkasan tersebut." },
     { "q": "Format mana terbaik untuk ulang kaji?", "a": "Poin utama dengan kesimpulan paling sesuai: setiap isi penting menjadi satu poin dan baris terakhir memberi kesimpulan keseluruhan. Pilih perenggan jika ringkasan perlu dimasukkan ke dalam karangan atau laporan." },
     { "q": "Adakah ringkasan akan menambah perkara yang tiada dalam teks?", "a": "AI diarahkan menggunakan maklumat dalam teks sahaja dan mengekalkan nama, nombor dan tarikh, tetapi AI masih boleh tersilap. Semak angka penting dengan teks asal sebelum menggunakannya." },
-    { "q": "Adakah teks saya disimpan?", "a": "Tidak. Teks dihantar sekali kepada Cloudflare Workers AI dan tidak disimpan oleh laman ini. Elakkan menampal dokumen sulit atau data peribadi ke dalam mana-mana alat AI dalam talian." },
+    { "q": "Adakah teks saya disimpan?", "a": "Tidak. Teks dihantar sekali kepada Cloudflare Workers AI (atau penyedia AI sandaran apabila kuota percuma hariannya habis) dan tidak disimpan oleh laman ini. Elakkan menampal dokumen sulit atau data peribadi ke dalam mana-mana alat AI dalam talian." },
     { "q": "Bagaimana masa membaca dijimatkan dikira?", "a": "Pada kelajuan purata membaca senyap 230 patah perkataan seminit. Artikel 1,500 patah perkataan mengambil kira-kira 6.5 minit untuk dibaca; ringkasan 150 patah perkataan kurang daripada seminit, menjimatkan kira-kira 6 minit." }
   ]
 }
@@ -85,6 +85,7 @@
   <h2 id="formula">Cara ia berfungsi</h2>
   <ol>
     <li>Teks, panjang dan format dihantar kepada Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>, Llama 3.3 70B jika sibuk).</li>
+    <li>Jika kuota percuma harian Cloudflare habis, permintaan yang sama dihantar kepada penyedia AI sandaran (Groq, SEA-LION oleh AI Singapore untuk bahasa Melayu, atau Google Gemini); setiap satu memproses teks mengikut terma masing-masing, dan laman ini tidak menyimpan apa-apa.</li>
     <li>Model diarahkan menggunakan isi dalam teks sahaja serta mengekalkan nama, nombor dan tarikh.</li>
     <li>Pelayar anda mengira perkataan sebelum dan selepas: <strong>masa membaca = perkataan ÷ 230 seminit</strong>.</li>
     <li>Tiada apa disimpan: muat semula halaman dan teks hilang.</li>

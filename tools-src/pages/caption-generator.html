@@ -6,9 +6,9 @@
   "alternates": { "ms": "/penjana-kapsyen/" },
   "title": "AI Caption Generator for Instagram and TikTok, with Hashtags",
   "description": "Describe your post and get 5 captions for Instagram, TikTok, Facebook, X or LinkedIn in English, Malay or Manglish, with hashtags within the 2026 limits.",
-  "llms": "Free AI caption and hashtag generator for Malaysians. Describe the post in a few words and choose the platform (Instagram, TikTok, Facebook, X, LinkedIn, Threads), tone (casual, funny, inspiring, selling, grateful, romantic, professional), language (English, Bahasa Melayu, Manglish or rojak), occasion (Hari Raya Aidilfitri, Aidiladha, Ramadan, Merdeka, Chinese New Year, Deepavali, New Year, birthday, wedding, graduation, travel, food) and emoji on or off. It writes 5 different captions, each with its own copy button and a character count against the platform limit, plus hashtags capped at the platform maximum. Limits used (verified 16 October 2026): Instagram captions 2,200 characters and at most 5 hashtags per post (Instagram's change from 30, announced 18 December 2025), about 125 characters shown before 'more'; TikTok video captions 2,200 characters (official API limit; many accounts get 4,000 in the app) and at most 5 hashtags (from July 2025); X 280 characters (25,000 for Premium); LinkedIn 3,000; Threads 500; Facebook 63,206. Runs on Cloudflare Workers AI; nothing is stored.",
+  "llms": "Free AI caption and hashtag generator for Malaysians. Describe the post in a few words and choose the platform (Instagram, TikTok, Facebook, X, LinkedIn, Threads), tone (casual, funny, inspiring, selling, grateful, romantic, professional), language (English, Bahasa Melayu, Manglish or rojak), occasion (Hari Raya Aidilfitri, Aidiladha, Ramadan, Merdeka, Chinese New Year, Deepavali, New Year, birthday, wedding, graduation, travel, food) and emoji on or off. It writes 5 different captions, each with its own copy button and a character count against the platform limit, plus hashtags capped at the platform maximum. Limits used (verified 16 October 2026): Instagram captions 2,200 characters and at most 5 hashtags per post (Instagram's change from 30, announced 18 December 2025), about 125 characters shown before 'more'; TikTok video captions 2,200 characters (official API limit; many accounts get 4,000 in the app) and at most 5 hashtags (from July 2025); X 280 characters (25,000 for Premium); LinkedIn 3,000; Threads 500; Facebook 63,206. Runs on Cloudflare Workers AI, with Groq, SEA-LION or Gemini as backups when the free daily allowance is used up; nothing is stored.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "caption",
   "scripts": ["/assets/js/caption.js"],
   "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["Caption Generator", null]],
@@ -34,7 +34,7 @@
     { "q": "Can it write captions in Malay or Manglish?", "a": "Yes. Choose Bahasa Melayu, English, Manglish or rojak (a mix of Malay and English). The AI writes the way Malaysians post online, with emoji if you want them." },
     { "q": "Does it know Malaysian occasions like Raya and Merdeka?", "a": "Yes. Pick Hari Raya Aidilfitri, Aidiladha, Ramadan, Merdeka or Malaysia Day, Chinese New Year, Deepavali, New Year, birthdays, weddings, graduations, travel or food for captions that fit the moment." },
     { "q": "Can I use it for business posts?", "a": "Yes. Choose the selling tone: captions end with a clear call to action such as order now or DM us. Add your offer, price and location in the description for more specific captions." },
-    { "q": "Is my post idea stored?", "a": "No. Your description is sent once to Cloudflare Workers AI to write the captions and is not stored by this site." }
+    { "q": "Is my post idea stored?", "a": "No. Your description is sent once to Cloudflare Workers AI (or a backup AI provider when its free daily allowance is used up) to write the captions and is not stored by this site." }
   ]
 }
 -->
@@ -95,6 +95,7 @@
   <h2 id="formula">How it works</h2>
   <ol>
     <li>Your idea, platform, tone, language and occasion are sent to Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>, Llama 3.3 70B if busy).</li>
+    <li>If Cloudflare's free daily allowance is used up, the same request goes to a backup AI provider instead (Groq, AI Singapore's SEA-LION for Malay, or Google Gemini); each processes the text under its own terms, and this site stores nothing.</li>
     <li>The AI writes 5 numbered captions and a hashtag line; your browser splits them into cards.</li>
     <li>Hashtags are cleaned, de-duplicated and <strong>capped at the platform limit</strong>.</li>
     <li>Each caption is counted against the platform's character limit and flagged if too long.</li>

@@ -64,3 +64,16 @@ test('Malay text gets Malay instructions with DBP collocation rules and a JSON g
   assert.equal(r.text, 'Kami meminta maaf.'); assert.deepEqual(r.changes, [{ from: 'mengucapkan', to: 'meminta', why: 'kolokasi' }]);
   assert.deepEqual(A.parseGrammar('Plain corrected text.'), { text: 'Plain corrected text.', changes: [] });
 });
+
+test('prompt writer: platform format rules, negative prompt and creative task', () => {
+  const mj = A.promptWriter({ draft: 'a tiger cub in a rainforest, golden hour --ar 16:9', negative: 'blur', mode: 'image', platform: 'midjourney', name: 'Midjourney' });
+  assert.equal(mj.task, 'prompt'); assert.equal(mj.lang, 'en');
+  assert.match(mj.system, /prompt for Midjourney/); assert.match(mj.system, /--ar, --no, --stylize\) exactly as they are/);
+  assert.match(mj.user, /\nLeave out: blur$/);
+  assert.ok(mj.user.length <= A.FACTS.limits.prompt);
+  const sd = A.promptWriter({ draft: 'kucing makan durian', negative: 'blur', mode: 'image', platform: 'sd' });
+  assert.match(sd.system, /Negative prompt:/); assert.match(sd.system, /translate any Malay/);
+  assert.match(A.promptWriter({ draft: 'x', mode: 'video', platform: 'veo', name: 'Google Veo' }).system, /AI video generators.*Audio:/);
+  assert.match(A.promptWriter({ draft: 'x', mode: 'video', platform: 'any' }).system, /camera movement, lighting and style\./);
+  assert.doesNotMatch(A.promptWriter({ draft: 'cat --no blur', negative: 'blur', mode: 'image', platform: 'midjourney' }).user, /Leave out/);
+});

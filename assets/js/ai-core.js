@@ -1,10 +1,11 @@
-/* Shared core for the AI writing tools (paraphraser, grammar checker, summarizer, caption generator) and the AI image
-   generator. Builds the task instructions sent to the site's Cloudflare Workers AI worker, cleans the model's reply,
+/* Shared core for the AI writing tools (paraphraser, grammar checker, summarizer, caption generator), the AI prompt
+   writer, the AI image generator and AI photo to cartoon. Builds the task instructions sent to the site's AI worker
+   (Cloudflare Workers AI first, free backup providers after), cleans the model's reply,
    detects Malay or English, diffs two texts word by word and maps worker errors to friendly messages. The worker
    (tools-src/vision-worker/worker.js) adds its own guard rail and limits; nothing is stored. */
 (function (root) {
   'use strict';
-  var FACTS = { verified: '2026-10-16', limits: { paraphrase: 2400, grammar: 2400, summarize: 12000, caption: 1200, enhance: 1200, image: 2000 }, wpm: 230 };
+  var FACTS = { verified: '2026-12-11', limits: { paraphrase: 2400, grammar: 2400, summarize: 12000, caption: 1200, enhance: 1200, prompt: 3000, image: 2000 }, wpm: 230 };
   var LANG = { ms: 'Malay (Bahasa Melayu, standard Dewan Bahasa dan Pustaka spelling)', en: 'English (British spelling, as used in Malaysia)', manglish: 'casual Malaysian English mixed with common Malay words (Manglish), friendly and natural', rojak: 'a natural mix of Malay and English (bahasa rojak), the way Malaysians chat online' };
 
   // Malay function words that rarely appear in English text.
@@ -128,6 +129,28 @@
       system: 'You write prompts for the FLUX image model. Turn the idea into one English prompt of 40 to 70 words describing the subject, setting, style, lighting, composition and colours. Translate Malay to English. Keep any Malaysian setting, food or culture accurate. No people who are real or famous, nothing sexual or violent. Return only the prompt.' };
   }
 
+  // AI prompt writer: how each app reads a prompt, so the rewrite keeps that app's format.
+  var WRITER = {
+    midjourney: 'Midjourney reads short descriptive phrases separated by commas, most important first. Keep any parameters from the draft (such as --ar, --no, --stylize) exactly as they are, at the very end.',
+    sd: 'Stable Diffusion reads comma-separated keywords and short phrases, most important first, and only about the first 75 tokens, so stay under 60 words. If the draft has things to leave out, end with a new line starting "Negative prompt:" followed by them.',
+    dalle: 'ChatGPT and DALL-E read 2 to 4 natural sentences. State the framing and the aspect ratio in words. Describe what you want instead of what to avoid.',
+    flux: 'Flux reads one natural, concrete paragraph of 40 to 80 words. No parameters, no negative wording.',
+    any: 'Write one natural, concrete paragraph of 40 to 80 words. No parameters, no negative wording.',
+    veo: 'Google Veo reads one paragraph covering shot, subject, action, setting, camera movement, lighting and style, then a final line starting "Audio:" with the sounds and any spoken line in quotes.',
+    sora: 'Sora reads one paragraph covering shot, subject, action, setting, camera movement, lighting and style, then a final line starting "Audio:" with the sounds and any spoken line in quotes.',
+    kling: 'Kling reads one paragraph covering subject, action, setting, camera movement, lighting and style. If the draft has things to leave out, end with a new line starting "Negative prompt:" followed by them.',
+    runway: 'Runway reads the camera movement first, then the scene, subject and action, in positive wording only (negative wording can add what you wanted to avoid).',
+    anyvideo: 'Write one paragraph covering shot, subject, action, setting, camera movement, lighting and style.'
+  };
+  function promptWriter(o) {
+    var video = o.mode === 'video', key = video && o.platform === 'any' ? 'anyvideo' : o.platform;
+    var draft = String(o.draft || '').trim() + (o.negative && !/negative prompt|--no /i.test(o.draft || '') ? '\nLeave out: ' + String(o.negative).trim() : '');
+    return { task: 'prompt', temperature: 0.7, lang: 'en', user: draft,
+      system: 'You are an expert prompt writer for AI ' + (video ? 'video' : 'image') + ' generators. Rewrite the draft into one polished, vivid prompt for ' + (o.name || 'the app') + '. ' +
+        (WRITER[key] || WRITER.any) + ' Keep every element of the draft (subject, action, setting, style, lighting, framing, mood, colours) and add two or three concrete visual details that fit it. ' +
+        'Write in English and translate any Malay words, keeping Malaysian food, places and clothing accurate. Return only the prompt, with no title, notes or quotes.' };
+  }
+
   // Style suffixes appended to the image prompt (FLUX understands English best).
   var IMAGE_STYLES = {
     none: '', photo: 'realistic photograph, natural light, sharp focus, 35mm lens, high detail', cinematic: 'cinematic film still, dramatic lighting, shallow depth of field, rich colour grading',
@@ -218,7 +241,7 @@
   }
 
   var api = { FACTS: FACTS, LANG: LANG, PARA_MODES: PARA_MODES, SUM_LENGTH: SUM_LENGTH, SUM_FORMAT: SUM_FORMAT, TONES: TONES, OCCASIONS: OCCASIONS, PLATFORMS: PLATFORMS, LIMITS: LIMITS,
-    IMAGE_STYLES: IMAGE_STYLES, imagePrompt: imagePrompt, mimeOf: mimeOf, detectLang: detectLang, count: count, paraphrase: paraphrase, summarize: summarize, caption: caption, enhance: enhance, clean: clean, parseCaptions: parseCaptions, parseGrammar: parseGrammar, MS_RULES: MS_RULES,
+    IMAGE_STYLES: IMAGE_STYLES, imagePrompt: imagePrompt, WRITER: WRITER, promptWriter: promptWriter, mimeOf: mimeOf, detectLang: detectLang, count: count, paraphrase: paraphrase, summarize: summarize, caption: caption, enhance: enhance, clean: clean, parseCaptions: parseCaptions, parseGrammar: parseGrammar, MS_RULES: MS_RULES,
     diff: diff, similarity: similarity, errorText: errorText, request: request };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.TBBAi = api;

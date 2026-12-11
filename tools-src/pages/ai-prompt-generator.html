@@ -9,7 +9,7 @@
   "description": "Free AI image and video prompt generator: pick style, lighting and camera, get 3 ready-to-paste prompts for Midjourney, Stable Diffusion, Flux or Veo.",
   "llms": "Builds AI image and video prompts from a subject plus style, lighting, framing, lens, mood, colour, camera movement and speed choices, and writes them in each platform's own format with three variations (as chosen, cinematic, artistic): Midjourney with --ar, --no and --stylize parameters; Stable Diffusion as comma keywords with a separate negative prompt and a CLIP token count (it reads about 75 tokens); ChatGPT/DALL·E and Flux as plain sentences without negative prompts; Google Veo and Sora with camera, dialogue and audio lines; Runway with the camera move first and no negative wording; Kling with its own negative prompt box. Includes a seeded 'Surprise me', shareable links, saved prompts kept in the browser, and a hand-off from the Image to Prompt tool.",
   "datePublished": "2026-10-13",
-  "dateModified": "2026-10-13",
+  "dateModified": "2026-12-11",
   "render": "prompt",
   "scripts": ["/assets/js/prompt-generator.js"],
   "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["AI Prompt Generator", null]],
@@ -17,7 +17,7 @@
   "app": {
     "name": "AI Prompt Generator (Image & Video)",
     "category": "DesignApplication",
-    "features": ["Image and video modes", "Formats for Midjourney, Stable Diffusion, ChatGPT/DALL·E, Flux, Veo, Sora, Kling and Runway", "Three variations per prompt", "Style, lighting, camera, mood and colour chips", "Negative prompt handling per platform", "Stable Diffusion token counter", "Surprise me idea generator", "Saved prompts and shareable links"]
+    "features": ["Optional Rewrite with AI in each app's format", "Image and video modes", "Formats for Midjourney, Stable Diffusion, ChatGPT/DALL·E, Flux, Veo, Sora, Kling and Runway", "Three variations per prompt", "Style, lighting, camera, mood and colour chips", "Negative prompt handling per platform", "Stable Diffusion token counter", "Surprise me idea generator", "Saved prompts and shareable links"]
   },
   "citations": [
     ["Midjourney: Parameter list", "https://docs.midjourney.com/docs/parameter-list"],
@@ -35,7 +35,7 @@
     { "q": "How long should a Stable Diffusion prompt be?", "a": "Stable Diffusion's CLIP text encoder reads 77 tokens, about 75 of them usable, and quietly drops the rest. That is roughly 50 to 60 words. The card shows an approximate token count for Stable Diffusion and warns past 75, so put the most important words first." },
     { "q": "How do I write a prompt for AI video like Veo, Sora, Kling or Runway?", "a": "Describe one shot: the subject and one action, the setting, the camera movement (slow dolly in, orbit, drone flyover), then style, lighting and mood. For Veo and Sora add sound, and put spoken lines in quotes. For Runway start with the camera move, as in 'Slow dolly in: a chef tossing noodles in a flaming wok', and keep the wording positive." },
     { "q": "Should I write prompts in English or Bahasa Melayu?", "a": "English. Most image and video models learned mainly from English captions, so they follow English prompts most closely. The style chips on this page are already in English; you can type the subject in Malay, but translating it to English usually gives a more accurate picture." },
-    { "q": "Is the AI Prompt Generator free, and are my prompts saved?", "a": "It is free with no sign-up and runs entirely in your browser; nothing you type is sent to this site. Prompts you save with the Save button stay in your browser's own storage on this device, and each prompt can be shared as a link that rebuilds it." }
+    { "q": "Is the AI Prompt Generator free, and are my prompts saved?", "a": "It is free with no sign-up and the prompts are built in your browser, so nothing you type is sent unless you press Rewrite with AI, which sends the first prompt once to the site's AI service to polish it and does not store it. Prompts you save with the Save button stay in your browser's own storage on this device, and each prompt can be shared as a link that rebuilds it." }
   ]
 }
 -->
@@ -44,7 +44,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/ai-tools/">AI Tools</a></li><li aria-current="page">AI prompt generator</li></ol></nav>
   <h1>AI Prompt Generator for Images and Video</h1>
   <p class="answer">Describe your idea once and get <strong>3 ready-to-paste prompts</strong> (as chosen, cinematic and artistic), written in the format each app reads best: <strong>Midjourney, Stable Diffusion, ChatGPT/DALL·E and Flux</strong> for images, <strong>Veo, Sora, Kling and Runway</strong> for video. Click the chips below or press <strong>Surprise me</strong>.</p>
-  <p class="meta"><span>Formats checked <time datetime="{{P_VERIFIED_ISO}}">{{P_VERIFIED}}</time></span><span>Runs in your browser; nothing is sent</span><a href="/penjana-prompt-ai/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+  <p class="meta"><span>Formats checked <time datetime="{{P_VERIFIED_ISO}}">{{P_VERIFIED}}</time></span><span>Built in your browser; AI rewrite is optional</span><a href="/penjana-prompt-ai/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
 
   <div class="calc">
     <form class="box" id="promptForm" novalidate aria-labelledby="prompt-h">
@@ -75,6 +75,7 @@
       <div class="pcards">
 {{P_CARDS}}
       </div>
+      {{P_AI}}
       <ul class="pc-notes" id="pNotes"{{P_NOTES_HIDDEN}}>{{P_NOTES}}</ul>
       <div class="tool-actions"><a class="btn ghost sm" href="/ai-image-generator/">Try it in the AI Image Generator</a><button type="button" class="btn ghost sm" id="pPrint">Print or save as PDF</button></div>
       <p class="note">Have a picture instead? <a href="/image-to-prompt/">Turn an image into a prompt</a>.</p>

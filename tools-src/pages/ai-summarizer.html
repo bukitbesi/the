@@ -6,9 +6,9 @@
   "alternates": { "ms": "/ringkaskan-teks/" },
   "title": "Free AI Summarizer: Summarize Articles, Essays and Notes Instantly",
   "description": "Paste an article, essay, report or notes and get a short, medium or detailed summary as bullet points, a paragraph or key points, in English or Bahasa Melayu.",
-  "llms": "Free AI text summarizer for English and Bahasa Melayu. Paste up to 12,000 characters (about 2,000 words) of an article, essay, report, meeting notes or chapter and choose a length (short: 2 to 3 sentences; medium: 5 to 7; detailed: 10 to 12) and a format (bullet points, one paragraph, or key points with a final takeaway line). The summary can be in the same language, in Malay or in English, so it also summarizes an English article in Malay. It shows the word count before and after, how much shorter the summary is and the reading time saved (at 230 words a minute). The model is told to use only information in the text and keep key names, numbers and dates. Runs on Cloudflare Workers AI (Mistral Small 3.1, Llama 3.3 70B fallback); the text is processed once and not stored. Free daily allowance shared by all visitors resets at 8am Malaysia time; each connection may make up to 40 AI requests a day.",
+  "llms": "Free AI text summarizer for English and Bahasa Melayu. Paste up to 12,000 characters (about 2,000 words) of an article, essay, report, meeting notes or chapter and choose a length (short: 2 to 3 sentences; medium: 5 to 7; detailed: 10 to 12) and a format (bullet points, one paragraph, or key points with a final takeaway line). The summary can be in the same language, in Malay or in English, so it also summarizes an English article in Malay. It shows the word count before and after, how much shorter the summary is and the reading time saved (at 230 words a minute). The model is told to use only information in the text and keep key names, numbers and dates. Runs on Cloudflare Workers AI (Mistral Small 3.1, Llama 3.3 70B fallback), with Groq, SEA-LION or Gemini as backups when the free daily allowance is used up; the text is processed once and not stored. Free daily allowance shared by all visitors resets at 8am Malaysia time; each connection may make up to 40 AI requests a day.",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-11",
   "render": "summary",
   "scripts": ["/assets/js/summary.js"],
   "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["AI Summarizer", null]],
@@ -30,7 +30,7 @@
     { "q": "How long can the text be?", "a": "Up to 12,000 characters, roughly 2,000 words or 4 to 5 pages. For a longer document, summarize it section by section and then summarize the combined summaries." },
     { "q": "Which format is best for studying?", "a": "Key points with a takeaway works best for revision: each main idea becomes a bullet and the last line gives the overall conclusion. Choose a paragraph when you need to paste the summary into an essay or report." },
     { "q": "Will the summary add things that are not in the text?", "a": "The AI is told to use only information in your text and to keep names, numbers and dates exactly, but AI can still make mistakes. Check important figures against the original before relying on them." },
-    { "q": "Is my text stored?", "a": "No. The text is sent once to Cloudflare Workers AI and is not stored by this site. Avoid pasting confidential documents or personal data into any online AI tool." },
+    { "q": "Is my text stored?", "a": "No. The text is sent once to Cloudflare Workers AI (or a backup AI provider when its free daily allowance is used up) and is not stored by this site. Avoid pasting confidential documents or personal data into any online AI tool." },
     { "q": "How is the reading time saved worked out?", "a": "At an average silent reading speed of 230 words a minute. A 1,500-word article takes about 6.5 minutes to read; a 150-word summary takes under a minute, saving about 6 minutes." }
   ]
 }
@@ -85,6 +85,7 @@
   <h2 id="formula">How it works</h2>
   <ol>
     <li>Your text, length and format are sent to Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>, Llama 3.3 70B if busy).</li>
+    <li>If Cloudflare's free daily allowance is used up, the same request goes to a backup AI provider instead (Groq, AI Singapore's SEA-LION for Malay, or Google Gemini); each processes the text under its own terms, and this site stores nothing.</li>
     <li>The model is told to use only what is in the text and keep names, numbers and dates.</li>
     <li>Your browser counts the words before and after: <strong>reading time = words ÷ 230 a minute</strong>.</li>
     <li>Nothing is saved: refresh the page and the text is gone.</li>
