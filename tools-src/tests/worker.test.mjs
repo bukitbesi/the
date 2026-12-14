@@ -115,7 +115,7 @@ test('/cartoon sends the photo to FLUX.2 klein with the style instruction and th
   const r = await post('/cartoon', { image: 'data:image/jpeg;base64,QUJD', style: 'toon3d', w: 512, h: 384 }, '9.9.9.1');
   assert.equal(r.status, 200); assert.equal(r.j.image, 'S0xFSU4=');
   const f = sent[0];
-  assert.match(f.prompt, /3D animated movie/); assert.match(f.prompt, /same people, pose/);
+  assert.match(f.prompt, /3D animated movie/); assert.match(f.prompt, /exact skin tone, ethnicity/);
   assert.equal(f.width, '768'); assert.equal(f.height, '576');
   assert.equal(f.input_image_0.type, 'image/jpeg'); assert.equal(await f.input_image_0.text(), 'ABC');
   assert.equal((await post('/cartoon', { image: 'data:image/jpeg;base64,QUJD', style: 'evil' }, '9.9.9.2')).status, 400);
