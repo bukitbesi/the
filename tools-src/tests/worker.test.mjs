@@ -120,6 +120,9 @@ test('/cartoon sends the photo to FLUX.2 klein with the style instruction and th
   assert.equal(f.input_image_0.type, 'image/jpeg'); assert.equal(await f.input_image_0.text(), 'ABC');
   assert.equal((await post('/cartoon', { image: 'data:image/jpeg;base64,QUJD', style: 'evil' }, '9.9.9.2')).status, 400);
   assert.equal((await post('/cartoon', { image: 'https://x.test/a.jpg', style: 'anime' }, '9.9.9.3')).j.error, 'bad_image');
+  sent.length = 0;
+  assert.equal((await post('/cartoon', { image: 'data:image/jpeg;base64,QUJD', style: 'anime' }, '9.9.9.4')).status, 200);
+  assert.match(sent[0].prompt, /own eye colour/); assert.doesNotMatch(sent[0].prompt, /bright eyes/);
 });
 
 test('POST / describes pictures for Image to Prompt, with Gemini as the vision backup', async () => {
