@@ -628,6 +628,11 @@
       "description": "Free TNB bill calculator: your home electricity bill by the RP4 tariff (27.03 sen/kWh), EEI rebate, "
     },
     {
+      "name": "PLUS Toll Calculator Malaysia",
+      "url": "/toll-calculator-malaysia/",
+      "description": "PLUS highway toll rates for 60 checked routes in all 5 classes: KL to Penang RM35.51, KL to JB RM38."
+    },
+    {
       "name": "Traffic Summons Calculator Malaysia",
       "url": "/traffic-summons-calculator-malaysia/",
       "description": "Work out your JPJ, PDRM or AwAS summons compound from the notice date: 50% off within 15 days, RM200"

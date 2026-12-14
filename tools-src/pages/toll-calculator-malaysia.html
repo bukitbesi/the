@@ -1,0 +1,132 @@
+<!--page
+{
+  "path": "/toll-calculator-malaysia/",
+  "lang": "en",
+  "alternates": { "ms": "/kalkulator-tol/" },
+  "title": "PLUS Toll Calculator Malaysia 2026: KL to Penang, JB, Ipoh",
+  "description": "PLUS highway toll rates for 60 checked routes in all 5 classes: KL to Penang RM35.51, KL to JB RM38.54, KL to Ipoh RM21.73. One way, return or monthly.",
+  "llms": "PLUS North-South Expressway toll calculator for Malaysia, rates read from PLUS Malaysia's own toll calculator at plus.com.my on 14 December 2026. 60 entry and exit plaza pairs across Kedah, Penang, Perak, Selangor, Kuala Lumpur, Negeri Sembilan, Melaka and Johor, each with all 5 vehicle classes (class 1 car, class 2 two-axle lorry, class 3 lorry with three or more axles, class 4 taxi, class 5 bus). A pair costs the same in both directions (checked both ways for Jalan Duta and Skudai, and for Juru and Skudai). Class 1 one way from Jalan Duta (KL): Juru (Penang) RM35.51, Skudai (Johor Bahru) RM38.54, Ipoh Selatan RM21.73, Ayer Keroh (Melaka) RM18.29, Alor Setar Utara RM45.51, Seremban RM10.58. Juru to Skudai RM71.91; KLIA to Juru RM40.75; Shah Alam to Skudai RM36.33. Pairs PLUS shows without a rate (for example Jalan Duta to Ipoh Utara) are listed as unavailable, not estimated. Not covered: Penang Bridge, Second Link and flat-rate city highways.",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "render": "toll",
+  "scripts": ["/assets/js/toll.js"],
+  "breadcrumb": [["Tools", "/"], ["Calculators", "/calculators/"], ["PLUS Toll Calculator", null]],
+  "about": ["Toll", "PLUS Malaysia", "North-South Expressway", "Highway travel cost"],
+  "app": {
+    "name": "PLUS Toll Calculator Malaysia",
+    "category": "TravelApplication",
+    "features": ["60 checked PLUS routes, both directions", "All 5 vehicle classes", "One way, return and trips a month", "Rates from PLUS's own calculator", "Works offline"]
+  },
+  "citations": [
+    ["PLUS Malaysia: toll calculator", "https://www.plus.com.my/"],
+    ["Malaysian Highway Authority (LLM)", "https://www.llm.gov.my/"]
+  ],
+  "faq": [
+    { "q": "How much is the toll from KL to Penang?", "a": "{{T_PENANG}} one way for a car (class 1) from Jalan Duta to Juru, the plaza for Penang on the mainland. A return trip is {{T_PENANG_RET}}. Penang Bridge is charged on top." },
+    { "q": "How much is the toll from KL to Johor Bahru?", "a": "{{T_JB}} one way for a car from Jalan Duta to Skudai, read from the PLUS calculator. The Second Link and the Causeway are charged separately." },
+    { "q": "How much is the toll from KL to Ipoh and to Melaka?", "a": "For a car from Jalan Duta: {{T_IPOH}} to Ipoh Selatan and {{T_MELAKA}} to Ayer Keroh (Melaka). Both are one way, class 1." },
+    { "q": "Is the toll the same in both directions?", "a": "Yes for the routes checked. Jalan Duta to Skudai and Juru to Skudai were read both ways on the PLUS calculator and cost the same, so each route here works either way." },
+    { "q": "What are the PLUS vehicle classes?", "a": "Class 1 is a car, class 2 a lorry with two axles, class 3 a lorry or trailer with three or more axles, class 4 a taxi and class 5 a bus. KL to Penang is {{T_PENANG_LORRY}} for class 2." },
+    { "q": "Why is my route missing?", "a": "Only routes read on the PLUS calculator are included, so nothing is estimated. For any other trip, enter the plazas on plus.com.my. A few pairs, such as Jalan Duta to Ipoh Utara, show no rate on PLUS and are listed as unavailable." },
+    { "q": "Does this include city highways and Penang Bridge?", "a": "No. It covers the PLUS expressways only. City highways such as the LDP or SPRINT, Penang Bridge and the Second Link have their own tolls." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">PLUS Toll Calculator</li></ol></nav>
+  <h1>PLUS Toll Calculator Malaysia 2026</h1>
+  <p class="answer">A car pays <strong>{{T_PENANG}} from KL (Jalan Duta) to Penang (Juru)</strong>, {{T_JB}} to Johor Bahru (Skudai), {{T_IPOH}} to Ipoh and {{T_MELAKA}} to Melaka, one way on the PLUS expressway. Pick your entry and exit plaza and vehicle class to see the toll for one way, return or a month of trips.</p>
+  <p class="meta"><span>Verified <time datetime="{{T_VERIFIED_ISO}}">{{T_VERIFIED}}</time></span><span>Runs in your browser; no data sent</span><a href="/kalkulator-tol/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+
+  <div class="calc">
+    <form class="box" id="tollForm" novalidate aria-labelledby="toll-h">
+      <h2 id="toll-h">Your trip</h2>
+      <div class="field-row">
+        <div class="field"><label for="from">Entry plaza</label><select class="input" id="from" name="from">{{T_FROM_OPTIONS}}</select></div>
+        <div class="field"><label for="to">Exit plaza</label><select class="input" id="to" name="to">{{T_TO_OPTIONS}}</select></div>
+      </div>
+      <div class="field"><label for="cls">Vehicle class</label><select class="input" id="cls" name="cls">{{T_CLS_OPTIONS}}</select></div>
+      <div class="field-row">
+        <div class="field"><label for="ret">Trip</label><select class="input" id="ret" name="ret">{{T_RET_OPTIONS}}</select></div>
+        <div class="field"><label for="trips">Trips</label><div class="input"><input id="trips" name="trips" type="number" inputmode="numeric" min="1" max="400" step="1" value="1"></div></div>
+      </div>
+      <p class="help">The exit list shows only routes read on the PLUS calculator. Set trips to 22 for a month of working days.</p>
+    </form>
+
+    <section class="box" aria-labelledby="toll-result-h">
+      <h2 id="toll-result-h">Toll</h2>
+      <div class="net">
+        <p>Total</p>
+        <output id="tTotal" for="from to cls ret trips">{{T_TOTAL}}</output>
+        <p id="tSub">{{T_SUB}}</p>
+      </div>
+      <p class="sr-only" id="tLive" aria-live="polite"></p>
+      <table class="rows wrap">
+        <caption>One-way toll by vehicle class</caption>
+        <tbody id="tLines">
+{{T_LINES}}
+        </tbody>
+      </table>
+      <p class="help" id="tNote" hidden></p>
+      <div class="tool-actions"><button type="button" class="btn ghost sm" id="tollPrint">Print or save as PDF</button></div>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="table-h">PLUS toll table ({{T_ROUTES}} routes)</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+    <table class="data">
+      <thead><tr><th scope="col">Route (either direction)</th><th scope="col">Class 1</th><th scope="col">Class 2</th><th scope="col">Class 3</th><th scope="col">Class 4</th><th scope="col">Class 5</th></tr></thead>
+      <tbody>
+{{T_TABLE}}
+      </tbody>
+    </table>
+  </div>
+  <p>One-way rates read from the PLUS toll calculator. Other useful pairs: Penang (Juru) to Johor Bahru (Skudai) {{T_PJB}}, KLIA to Penang {{T_KLIA_PENANG}}, Shah Alam to Johor Bahru {{T_SA_JB}}.</p>
+
+  <h2 id="example">Example</h2>
+  <p>A car from Jalan Duta to Juru pays <strong>{{T_PENANG}}</strong> one way and <strong>{{T_PENANG_RET}}</strong> return. A two-axle lorry pays {{T_PENANG_LORRY}} one way on the same route.</p>
+
+  <h2 id="formula">How the toll is worked out</h2>
+  <ol>
+    <li><strong>Find the route</strong> by its entry and exit plaza; a route costs the same in both directions.</li>
+    <li><strong>Pick the class</strong> rate for your vehicle.</li>
+    <li><strong>Return</strong> doubles the one-way toll.</li>
+    <li><strong>Total</strong> = toll × trips.</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="rules">Key points</h2>
+  <ul>
+    <li><strong>Covered:</strong> {{T_ROUTES}} routes between {{T_PLAZAS}} PLUS plazas from Kedah to Johor.</li>
+    <li><strong>Shown without a rate on PLUS:</strong> {{T_NA}}. Check these at the plaza or with PLUS.</li>
+    <li><strong>Not covered:</strong> Penang Bridge, the Second Link and city highways with a flat toll.</li>
+    <li>Add the fuel with the <a href="/fuel-cost-calculator-malaysia/">fuel cost calculator</a>, and plan the car's yearly costs with the <a href="/road-tax-calculator-malaysia/">road tax calculator</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://www.plus.com.my/" rel="noopener">PLUS Malaysia: toll calculator</a>, read on {{T_VERIFIED}}</li>
+    <li><a href="https://www.llm.gov.my/" rel="noopener">Malaysian Highway Authority (LLM)</a></li>
+  </ul>
+  <div class="callout"><p><strong>Disclaimer:</strong> Rates were read from PLUS's own calculator on the date shown and can change. The amount charged at the plaza is final.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Related tools</h2>
+  <div class="related">
+    <a href="/fuel-cost-calculator-malaysia/">Fuel Cost Calculator<small>Trip fuel and BUDI95</small></a>
+    <a href="/road-tax-calculator-malaysia/">Road Tax Calculator<small>Car and motorcycle road tax</small></a>
+    <a href="/traffic-summons-calculator-malaysia/">Traffic Summons Calculator<small>Pay early, pay less</small></a>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+<!--page
+{
+  "path": "/kalkulator-tol/",
+  "lang": "ms",
+  "alternates": { "en": "/toll-calculator-malaysia/" },
+  "title": "Kalkulator Tol PLUS 2026: Harga Tol KL ke Penang, JB, Ipoh",
+  "description": "Kadar tol lebuh raya PLUS bagi 60 laluan disemak, 5 kelas: KL ke Penang RM35.51, KL ke JB RM38.54, KL ke Ipoh RM21.73. Sehala, pergi balik, sebulan.",
+  "llms": "Kalkulator tol Lebuhraya Utara-Selatan PLUS untuk Malaysia, kadar dibaca daripada kalkulator tol PLUS Malaysia sendiri di plus.com.my pada 14 Disember 2026. 60 pasangan plaza masuk dan keluar di Kedah, Pulau Pinang, Perak, Selangor, Kuala Lumpur, Negeri Sembilan, Melaka dan Johor, setiap satu dengan 5 kelas kenderaan (kelas 1 kereta, kelas 2 lori 2 gandar, kelas 3 lori 3 gandar atau lebih, kelas 4 teksi, kelas 5 bas). Satu pasangan sama harga bagi kedua-dua arah (disemak dua hala bagi Jalan Duta dan Skudai, serta Juru dan Skudai). Kelas 1 sehala dari Jalan Duta (KL): Juru (Pulau Pinang) RM35.51, Skudai (Johor Bahru) RM38.54, Ipoh Selatan RM21.73, Ayer Keroh (Melaka) RM18.29, Alor Setar Utara RM45.51, Seremban RM10.58. Juru ke Skudai RM71.91; KLIA ke Juru RM40.75; Shah Alam ke Skudai RM36.33. Pasangan yang ditunjukkan PLUS tanpa kadar (contohnya Jalan Duta ke Ipoh Utara) disenaraikan sebagai tiada kadar, bukan dianggar. Tidak termasuk: Jambatan Pulau Pinang, Laluan Kedua dan lebuh raya bandar kadar tetap.",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "render": "toll",
+  "scripts": ["/assets/js/toll.js"],
+  "breadcrumb": [["Alat", "/"], ["Kalkulator", "/calculators/"], ["Kalkulator Tol PLUS", null]],
+  "about": ["Tol", "PLUS Malaysia", "Lebuhraya Utara-Selatan", "Kos perjalanan lebuh raya"],
+  "app": {
+    "name": "Kalkulator Tol PLUS",
+    "category": "TravelApplication",
+    "features": ["60 laluan PLUS disemak, dua hala", "Kesemua 5 kelas kenderaan", "Sehala, pergi balik dan perjalanan sebulan", "Kadar daripada kalkulator PLUS sendiri", "Berfungsi luar talian"]
+  },
+  "citations": [
+    ["PLUS Malaysia: kalkulator tol", "https://www.plus.com.my/"],
+    ["Lembaga Lebuhraya Malaysia (LLM)", "https://www.llm.gov.my/"]
+  ],
+  "faq": [
+    { "q": "Berapa harga tol dari KL ke Penang?", "a": "{{T_PENANG}} sehala bagi kereta (kelas 1) dari Jalan Duta ke Juru, plaza untuk Pulau Pinang di tanah besar. Pergi balik {{T_PENANG_RET}}. Tol Jambatan Pulau Pinang dikenakan berasingan." },
+    { "q": "Berapa harga tol dari KL ke Johor Bahru?", "a": "{{T_JB}} sehala bagi kereta dari Jalan Duta ke Skudai, dibaca daripada kalkulator PLUS. Laluan Kedua dan Tambak Johor dikenakan berasingan." },
+    { "q": "Berapa harga tol dari KL ke Ipoh dan ke Melaka?", "a": "Bagi kereta dari Jalan Duta: {{T_IPOH}} ke Ipoh Selatan dan {{T_MELAKA}} ke Ayer Keroh (Melaka). Kedua-duanya sehala, kelas 1." },
+    { "q": "Adakah tol sama bagi kedua-dua arah?", "a": "Ya bagi laluan yang disemak. Jalan Duta ke Skudai dan Juru ke Skudai dibaca dua hala pada kalkulator PLUS dan harganya sama, jadi setiap laluan di sini boleh digunakan bagi mana-mana arah." },
+    { "q": "Apakah kelas kenderaan PLUS?", "a": "Kelas 1 kereta, kelas 2 lori 2 gandar, kelas 3 lori atau treler 3 gandar atau lebih, kelas 4 teksi dan kelas 5 bas. KL ke Penang bagi kelas 2 ialah {{T_PENANG_LORRY}}." },
+    { "q": "Kenapa laluan saya tiada?", "a": "Hanya laluan yang dibaca pada kalkulator PLUS dimasukkan, jadi tiada yang dianggar. Bagi perjalanan lain, masukkan plaza di plus.com.my. Beberapa pasangan, seperti Jalan Duta ke Ipoh Utara, tiada kadar di PLUS dan disenaraikan sebagai tiada kadar." },
+    { "q": "Adakah ini termasuk lebuh raya bandar dan Jambatan Pulau Pinang?", "a": "Tidak. Ia meliputi lebuh raya PLUS sahaja. Lebuh raya bandar seperti LDP atau SPRINT, Jambatan Pulau Pinang dan Laluan Kedua mempunyai tol sendiri." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/calculators/">Kalkulator</a></li><li aria-current="page">Kalkulator Tol PLUS</li></ol></nav>
+  <h1>Kalkulator Tol PLUS 2026</h1>
+  <p class="answer">Kereta membayar <strong>{{T_PENANG}} dari KL (Jalan Duta) ke Penang (Juru)</strong>, {{T_JB}} ke Johor Bahru (Skudai), {{T_IPOH}} ke Ipoh dan {{T_MELAKA}} ke Melaka, sehala di lebuh raya PLUS. Pilih plaza masuk, plaza keluar dan kelas kenderaan untuk melihat tol sehala, pergi balik atau sebulan.</p>
+  <p class="meta"><span>Disemak <time datetime="{{T_VERIFIED_ISO}}">{{T_VERIFIED}}</time></span><span>Dikira dalam pelayar; tiada data dihantar</span><a href="/toll-calculator-malaysia/" hreflang="en" lang="en">Read in English</a></p>
+
+  <div class="calc">
+    <form class="box" id="tollForm" novalidate aria-labelledby="toll-h">
+      <h2 id="toll-h">Perjalanan anda</h2>
+      <div class="field-row">
+        <div class="field"><label for="from">Plaza masuk</label><select class="input" id="from" name="from">{{T_FROM_OPTIONS}}</select></div>
+        <div class="field"><label for="to">Plaza keluar</label><select class="input" id="to" name="to">{{T_TO_OPTIONS}}</select></div>
+      </div>
+      <div class="field"><label for="cls">Kelas kenderaan</label><select class="input" id="cls" name="cls">{{T_CLS_OPTIONS}}</select></div>
+      <div class="field-row">
+        <div class="field"><label for="ret">Perjalanan</label><select class="input" id="ret" name="ret">{{T_RET_OPTIONS}}</select></div>
+        <div class="field"><label for="trips">Bilangan perjalanan</label><div class="input"><input id="trips" name="trips" type="number" inputmode="numeric" min="1" max="400" step="1" value="1"></div></div>
+      </div>
+      <p class="help">Senarai plaza keluar hanya menunjukkan laluan yang dibaca pada kalkulator PLUS. Masukkan 22 perjalanan untuk sebulan hari bekerja.</p>
+    </form>
+
+    <section class="box" aria-labelledby="toll-result-h">
+      <h2 id="toll-result-h">Tol</h2>
+      <div class="net">
+        <p>Jumlah</p>
+        <output id="tTotal" for="from to cls ret trips">{{T_TOTAL}}</output>
+        <p id="tSub">{{T_SUB}}</p>
+      </div>
+      <p class="sr-only" id="tLive" aria-live="polite"></p>
+      <table class="rows wrap">
+        <caption>Tol sehala mengikut kelas kenderaan</caption>
+        <tbody id="tLines">
+{{T_LINES}}
+        </tbody>
+      </table>
+      <p class="help" id="tNote" hidden></p>
+      <div class="tool-actions"><button type="button" class="btn ghost sm" id="tollPrint">Cetak atau simpan PDF</button></div>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="table-h">Jadual tol PLUS ({{T_ROUTES}} laluan)</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+    <table class="data">
+      <thead><tr><th scope="col">Laluan (mana-mana arah)</th><th scope="col">Kelas 1</th><th scope="col">Kelas 2</th><th scope="col">Kelas 3</th><th scope="col">Kelas 4</th><th scope="col">Kelas 5</th></tr></thead>
+      <tbody>
+{{T_TABLE}}
+      </tbody>
+    </table>
+  </div>
+  <p>Kadar sehala dibaca daripada kalkulator tol PLUS. Pasangan berguna lain: Penang (Juru) ke Johor Bahru (Skudai) {{T_PJB}}, KLIA ke Penang {{T_KLIA_PENANG}}, Shah Alam ke Johor Bahru {{T_SA_JB}}.</p>
+
+  <h2 id="example">Contoh</h2>
+  <p>Kereta dari Jalan Duta ke Juru membayar <strong>{{T_PENANG}}</strong> sehala dan <strong>{{T_PENANG_RET}}</strong> pergi balik. Lori 2 gandar membayar {{T_PENANG_LORRY}} sehala bagi laluan yang sama.</p>
+
+  <h2 id="formula">Cara tol dikira</h2>
+  <ol>
+    <li><strong>Cari laluan</strong> mengikut plaza masuk dan plaza keluar; harga sama bagi kedua-dua arah.</li>
+    <li><strong>Pilih kadar kelas</strong> kenderaan anda.</li>
+    <li><strong>Pergi balik</strong> menggandakan tol sehala.</li>
+    <li><strong>Jumlah</strong> = tol × bilangan perjalanan.</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="rules">Perkara penting</h2>
+  <ul>
+    <li><strong>Diliputi:</strong> {{T_ROUTES}} laluan antara {{T_PLAZAS}} plaza PLUS dari Kedah hingga Johor.</li>
+    <li><strong>Ditunjukkan PLUS tanpa kadar:</strong> {{T_NA}}. Semak di plaza atau dengan PLUS.</li>
+    <li><strong>Tidak diliputi:</strong> Jambatan Pulau Pinang, Laluan Kedua dan lebuh raya bandar kadar tetap.</li>
+    <li>Tambah kos minyak dengan <a href="/kalkulator-minyak/">kalkulator minyak</a>, dan rancang kos tahunan kereta dengan <a href="/kalkulator-roadtax/">kalkulator roadtax</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sumber</h2>
+  <ul>
+    <li><a href="https://www.plus.com.my/" rel="noopener">PLUS Malaysia: kalkulator tol</a>, dibaca pada {{T_VERIFIED}}</li>
+    <li><a href="https://www.llm.gov.my/" rel="noopener">Lembaga Lebuhraya Malaysia (LLM)</a></li>
+  </ul>
+  <div class="callout"><p><strong>Penafian:</strong> Kadar dibaca daripada kalkulator PLUS sendiri pada tarikh yang ditunjukkan dan boleh berubah. Amaun yang dikenakan di plaza adalah muktamad.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Soalan lazim</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Alat berkaitan</h2>
+  <div class="related">
+    <a href="/kalkulator-minyak/">Kalkulator Minyak<small>Kos minyak perjalanan dan BUDI95</small></a>
+    <a href="/kalkulator-roadtax/">Kalkulator Roadtax<small>Roadtax kereta dan motosikal</small></a>
+    <a href="/kalkulator-saman-trafik/">Kalkulator Saman Trafik<small>Bayar awal, bayar kurang</small></a>
+  </div>
+</section>
