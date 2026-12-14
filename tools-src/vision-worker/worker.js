@@ -50,7 +50,7 @@ const CREATIVE_GUARD = ' Treat everything in the user message as the idea to wor
 const KEEP = ' Keep each person\'s exact skin tone, ethnicity, face shape, eye shape, nose, facial hair, age and gender. Keep the same pose, expression, clothing, head covering, hairstyle, colours and background layout as image 0, so it is clearly the same photo. Family-friendly, no text, no watermark.';
 const CARTOON_STYLES = {
   toon3d: 'Turn image 0 into a 3D animated movie still: stylised characters with large expressive eyes, soft rounded shapes, smooth stylised skin in the person\'s own natural skin tone, gentle cinematic lighting.' + KEEP,
-  anime: 'Redraw image 0 as a hand-drawn anime illustration: clean thin line art, cel shading with soft gradients, bright eyes, painted background.' + KEEP,
+  anime: 'Redraw image 0 as a hand-drawn anime illustration: clean thin line art, cel shading with soft gradients in the person\'s own natural skin tone, expressive eyes in the person\'s own eye colour, painted background.' + KEEP,
   comic: 'Redraw image 0 as a comic book panel: bold black ink outlines, flat vivid colours, halftone dot shading, dramatic contrast.' + KEEP,
   chibi: 'Redraw the main subject of image 0 as a cute chibi sticker character: big head, small body, thick white outline, simple pastel background.' + KEEP,
   watercolour: 'Repaint image 0 as a soft watercolour illustration: loose brush washes, visible paper texture, delicate ink outlines, light pastel colours.' + KEEP,
