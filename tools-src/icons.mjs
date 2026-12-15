@@ -50,6 +50,7 @@ export const icons = {
   'kalkulator-solar': circle(12, 6, 3) + p('M3 20l3-8h12l3 8Z') + p('M9 12l-1 8M15 12l1 8M4.5 16h15'),
   'kos-lesen-memandu': rect(3, 6, 18, 12) + circle(8, 12, 2) + p('M13 10h5M13 14h4'),
   'kalkulator-saman-trafik': p('M6 3h9l4 4v14H6Z') + p('M15 3v4h4') + circle(12, 14, 3) + p('M12 12.5V14l1 1'),
+  'kalkulator-tol': p('M4 21 9 3') + p('M20 21 15 3') + p('M12 5v2M12 10v2M12 15v2') + p('M2 9h9'),
   'kalkulator-cukai-taksiran': p('M3 11l9-7 9 7') + p('M5 10v10h14V10') + p('M10 20v-5h4v5') + p('M15 7V4h2v4.5'),
   'kalkulator-kos-ev': rect(3, 7, 13, 10) + p('M16 10h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2') + p('M10 9l-2.5 3.5h3L8 16'),
   'kalkulator-bil-elektrik-tnb': p('M13 2 4 14h7l-1 8 9-12h-7l1-8Z'),

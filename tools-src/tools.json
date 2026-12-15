@@ -1815,6 +1815,23 @@
     "live": true
   },
   {
+    "name": "Kalkulator Tol PLUS",
+    "desc": "PLUS highway toll for 60 checked routes in all 5 vehicle classes: KL to Penang, JB, Ipoh and Melaka, one way, return or a month of trips.",
+    "url": "https://tool.thebukitbesi.com/kalkulator-tol/",
+    "cat": "calc",
+    "lang": "ms",
+    "pair": "toll-calculator-malaysia",
+    "tags": [
+      "toll",
+      "plus",
+      "car",
+      "travel"
+    ],
+    "icon": "kalkulator-tol",
+    "badge": "new",
+    "live": true
+  },
+  {
     "name": "Kalkulator Cukai Taksiran",
     "desc": "Assessment tax from rent or annual value at DBKL, MBPJ and MBPP rates, the two half-yearly payments and Selangor's 25% increase cap, or any council's rate.",
     "url": "https://tool.thebukitbesi.com/kalkulator-cukai-taksiran/",

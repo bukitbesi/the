@@ -201,6 +201,7 @@ after a design change), then build. `validate.mjs` fails if a tool page has no p
 | [/kalkulator-kalori/](https://tool.thebukitbesi.com/kalkulator-kalori/) + [/calorie-calculator-malaysia/](https://tool.thebukitbesi.com/calorie-calculator-malaysia/) | BM + English | kalkulator kalori, BMR, TDEE; calorie calculator malaysia |
 | [/kalkulator-saiz-kasut/](https://tool.thebukitbesi.com/kalkulator-saiz-kasut/) + [/shoe-size-converter/](https://tool.thebukitbesi.com/shoe-size-converter/) | BM + English | saiz kasut UK EU US, panjang kaki cm; shoe size converter |
 | [/kalkulator-saman-trafik/](https://tool.thebukitbesi.com/kalkulator-saman-trafik/) + [/traffic-summons-calculator-malaysia/](https://tool.thebukitbesi.com/traffic-summons-calculator-malaysia/) | BM + English | kalkulator saman, kadar kompaun 2026, bayar saman awal; traffic summons calculator |
+| [/kalkulator-tol/](https://tool.thebukitbesi.com/kalkulator-tol/) + [/toll-calculator-malaysia/](https://tool.thebukitbesi.com/toll-calculator-malaysia/) | BM + English | kalkulator tol, harga tol KL ke Penang, tol PLUS 2026; PLUS toll calculator Malaysia |
 | [/kalkulator-cukai-taksiran/](https://tool.thebukitbesi.com/kalkulator-cukai-taksiran/) + [/assessment-tax-calculator-malaysia/](https://tool.thebukitbesi.com/assessment-tax-calculator-malaysia/) | BM + English | cukai taksiran, cukai pintu DBKL MBPJ MBPP; assessment tax calculator |
 | [/kalkulator-kos-ev/](https://tool.thebukitbesi.com/kalkulator-kos-ev/) + [/ev-vs-petrol-cost-calculator-malaysia/](https://tool.thebukitbesi.com/ev-vs-petrol-cost-calculator-malaysia/) | BM + English | kos cas EV, EV vs petrol; ev charging cost malaysia |
 | [/parafrasa-ayat/](https://tool.thebukitbesi.com/parafrasa-ayat/) + [/paraphrasing-tool/](https://tool.thebukitbesi.com/paraphrasing-tool/) | BM + English | parafrasa ayat, semak tatabahasa; paraphrasing tool, grammar checker |
@@ -360,6 +361,8 @@ and FAQPage JSON-LD, cite their official sources and work offline.
 **Upkeep (shoe size):** `kasut-core.js` holds the standard UK/EU/US formulas and the brand table at UK 8 (Nike, ASICS, Vans, adidas, New Balance). Recheck brand charts yearly.
 
 **Upkeep (summons):** `saman-core.js` holds the 2026 tiered compound scheme (50% to day 15, two thirds to day 30, full to day 60) and the RM300 maximum. On 1 January 2029 the maximum becomes RM500 (Road Transport (Amendment) Act 2026); update `FACTS.max` then, and add the official per-offence table if JPJ or PDRM publishes one.
+
+**Upkeep (toll):** `toll-core.js` holds 60 PLUS plaza pairs read one at a time from the toll calculator at plus.com.my (`FACTS.verified`). When PLUS announces a rate change, re-read each pair there, update `ROUTES` and `FACTS.verified`, and run the toll test, whose segment-sum check catches a mistyped rate. Add a route only after reading it on plus.com.my; pairs PLUS shows without a rate stay in `NA`.
 
 **Upkeep (assessment tax):** `taksiran-core.js` holds the DBKL, MBPJ and MBPP rates and Selangor's 25% cap. Add a council only when its rate is confirmed by the council and a second source (MBSA, MBSJ, MBKj and Putrajaya are pending); recheck after each revaluation (DBKL expected after 2026).
 
