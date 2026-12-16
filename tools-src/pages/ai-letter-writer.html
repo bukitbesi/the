@@ -1,0 +1,135 @@
+<!--page
+{
+  "path": "/ai-letter-writer/",
+  "lang": "en",
+  "cat": "ai",
+  "alternates": { "ms": "/penjana-surat-rasmi/" },
+  "title": "AI Letter Writer: Resignation, Leave and Complaint Letters",
+  "description": "Free AI letter writer for Malaysia: resignation (notice or 24 hours), leave, school absence, complaint, appeal and request letters in English or Malay.",
+  "llms": "Free AI letter writer for Malaysians at tool.thebukitbesi.com. Choose a letter type (resignation with notice, resignation in 24 hours, leave application, child absent from school, complaint, application or request, appeal, thank-you), English or Bahasa Melayu, and formal (surat rasmi) or semi-formal style, then type the facts: names, dates, reasons. The AI writes a complete letter in the Malaysian layout (sender's address, date, recipient, Dear Sir/Madam or Tuan/Puan, RE: or PERKARA: subject line, Yours faithfully or Yang benar) and puts placeholders in [square brackets] for anything not given instead of inventing it. Copy, save as .txt or print. Notice periods quoted from the Employment Act 1955 section 12(2) when the contract is silent: 4 weeks under 2 years of service, 6 weeks for 2 to under 5 years, 8 weeks for 5 years or more; under section 13(1) either side may end the contract without notice by paying wages for the notice period instead, which is what a '24-hour resignation' relies on unless the contract (often during probation) allows 24 hours. Runs on Cloudflare Workers AI with Groq, SEA-LION (for Malay) or Gemini as backups; nothing typed is stored.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "render": "letter",
+  "scripts": ["/assets/js/writer.js"],
+  "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["AI Letter Writer", null]],
+  "about": ["Resignation letter", "Formal letter", "Leave application", "Employment Act 1955"],
+  "app": {
+    "name": "AI Letter Writer",
+    "category": "BusinessApplication",
+    "features": ["8 letter types including resignation in 24 hours", "English and Bahasa Melayu", "Malaysian formal letter layout", "Placeholders instead of invented facts", "Copy, save as .txt or print", "Employment Act notice periods", "No sign-up, nothing stored"]
+  },
+  "citations": [
+    ["Employment Act 1955 (Act 265), updated text, JTKSM", "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20(Akta%20265).pdf"],
+    ["Panda HRMS: Notice period under section 12", "https://pandahrms.com/?p=8553"],
+    ["Conventus Law: Employment (Amendment of First Schedule) Order 2022", "https://conventuslaw.com/report/malaysia-employment-amendment-of-first-schedule-order-2022/"],
+    ["Cloudflare Workers AI: models", "https://developers.cloudflare.com/workers-ai/models/"],
+    ["AI Singapore: SEA-LION", "https://sea-lion.ai/"]
+  ],
+  "faq": [
+    { "q": "How much notice do I need to give when I resign in Malaysia?", "a": "What your contract says. If the contract says nothing, the Employment Act 1955 section 12(2) minimum is 4 weeks with under 2 years of service, 6 weeks with 2 to under 5 years and 8 weeks with 5 years or more. The same length applies to employer and employee." },
+    { "q": "Can I resign with 24 hours' notice?", "a": "Only if your contract allows 24 hours (common during probation), or if you pay your employer wages for the notice period instead, which section 13(1) of the Employment Act allows either side to do. Choose 'Resignation in 24 hours' and say which applies in the details." },
+    { "q": "What is the format of a formal letter in Malaysia?", "a": "Sender's address at the top, the date, the recipient's title and address, 'Dear Sir/Madam,', a subject line starting 'RE:' in capitals, short paragraphs, 'Yours faithfully,' and space for the signature with the full name. Use 'Yours sincerely,' when you address the person by name." },
+    { "q": "Does the AI make up dates or names?", "a": "No. It is told to use only the facts you type and to write a placeholder such as [Date] or [Your address] for anything missing. Fill those in before you send the letter." },
+    { "q": "Can it write the letter in Malay?", "a": "Yes. Choose Bahasa Melayu for a surat rasmi in standard Malay with Tuan/Puan, PERKARA:, numbered paragraphs, 'Sekian, terima kasih.' and 'Yang benar,'. The Malay version of this page is the Penjana Surat Rasmi AI." },
+    { "q": "Which letters can it write?", "a": "8 types: resignation with notice, resignation in 24 hours, leave application, a parent's letter for a child absent from school, complaint, application or request, appeal and thank-you letters, each formal or semi-formal." },
+    { "q": "Is my letter stored?", "a": "No. Your details are sent once to Cloudflare Workers AI (or a backup AI provider when its free daily allowance is used up) to write the letter, and this site stores nothing. Do not type your IC number or bank details." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/ai-tools/">AI Tools</a></li><li aria-current="page">AI Letter Writer</li></ol></nav>
+  <h1>AI Letter Writer</h1>
+  <p class="answer">Type the facts and get a <strong>complete, ready-to-send letter</strong> in English or Bahasa Melayu: resignation (with notice or in 24 hours), leave, school absence, complaint, request, appeal or thank-you, in the <strong>Malaysian formal letter layout</strong>. If your contract is silent, the Employment Act notice to resign is <strong>4, 6 or 8 weeks</strong> depending on your years of service.</p>
+  <p class="meta"><span>Rules checked <time datetime="{{W_VERIFIED_ISO}}">{{W_VERIFIED}}</time></span><span>Details are processed, never stored</span><a href="/penjana-surat-rasmi/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+
+  <div class="calc">
+    <form class="box" id="wForm" novalidate aria-labelledby="w-h" data-tool="letter" data-api="{{W_API}}" data-opts="type,lang,style" data-file="letter">
+      <h2 id="w-h">Your letter</h2>
+      <div class="field-row">
+        <div class="field"><label for="type">Letter type</label><select class="input" id="type" name="type">{{W_TYPES}}</select></div>
+        <div class="field"><label for="lang">Language</label><select class="input" id="lang" name="lang">{{W_WLANGS}}</select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="style">Style</label><select class="input" id="style" name="style">{{W_STYLES}}</select></div>
+        <div class="field"><label for="name">Your name</label><input class="input" id="name" name="name" maxlength="120" autocomplete="name" placeholder="Aisyah binti Ahmad"></div>
+      </div>
+      <label for="to">To (name, title, organisation)</label>
+      <input class="input" id="to" name="to" maxlength="200" placeholder="HR Manager, Contoh Sdn Bhd">
+      <label for="details">Details: dates, reasons, what you want</label>
+      <textarea class="prose-in short" id="details" name="details" data-main maxlength="{{W_MAX}}" rows="5" placeholder="For example: I have worked here 3 years as an Account Executive. Contract says 1 month notice. Last day 31 December 2026."></textarea>
+      <div class="count-row"><span>Ctrl + Enter to run</span><span id="wCount">0 / {{W_LIMIT}}</span></div>
+      <div class="ideas" aria-label="Examples">{{W_CHIPS}}</div>
+      <div class="tool-actions go"><button type="submit" class="btn" id="wGo">Write my letter</button></div>
+      <p class="note" id="wStatus" aria-live="polite"></p>
+    </form>
+
+    <section class="box" id="wResult" aria-labelledby="w-result-h">
+      <h2 id="w-result-h">Letter <small id="wExample">(example: resignation with one month's notice)</small></h2>
+      <div class="w-cards" id="wList">
+{{W_EXAMPLE}}
+      </div>
+      <div class="pc-actions w-tools"><button type="button" class="btn sm" id="wCopyAll">Copy all</button><button type="button" class="btn ghost sm" id="wSave">Save as .txt</button><button type="button" class="btn ghost sm" id="wPrint">Print</button></div>
+      <p class="sr-only" id="wLive" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="notice-h">Notice to resign under the Employment Act 1955</h2>
+  <p>Your contract's notice period applies. If the contract does not set one, section 12(2) sets these minimums, the same for employer and employee:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="notice-h">
+    <table class="data">
+      <thead><tr><th scope="col">Length of service</th><th scope="col">Minimum notice</th></tr></thead>
+      <tbody>
+{{W_NOTICE}}
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Resigning in 24 hours:</strong> this works only if your contract allows 24 hours' notice (common during probation) or you pay your employer wages for the notice period instead, as section 13(1) allows either side to do. Check your contract first, and see what pay in lieu of notice costs with the <a href="/termination-benefits-calculator-malaysia/">termination and notice calculator</a>.</p>
+
+  <h2 id="formula">How it works</h2>
+  <ol>
+    <li>Pick the letter type, language and style, and type the facts: names, dates, reasons and what you want.</li>
+    <li>Your details go to Cloudflare Workers AI (<strong>Mistral Small 3.1</strong> for English; Malay goes to AI Singapore's <strong>SEA-LION</strong>, made for Southeast Asian languages).</li>
+    <li>If Cloudflare's free daily allowance is used up, a backup AI provider (Groq or Google Gemini) writes it instead; each processes text under its own terms and this site stores nothing.</li>
+    <li>The AI follows the Malaysian layout for the style you chose and writes <strong>[placeholders]</strong> for missing facts instead of inventing them.</li>
+    <li>Check the letter, fill in the brackets, then copy, save or print it.</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="tips">Tips for a letter that gets results</h2>
+  <ul>
+    <li><strong>One purpose per letter:</strong> say what you want in the subject line (RE: NOTICE OF RESIGNATION, RE: APPLICATION FOR LEAVE).</li>
+    <li><strong>Exact facts:</strong> dates, order or reference numbers and amounts make complaints and appeals far easier to act on.</li>
+    <li><strong>Polite and brief:</strong> a resignation letter needs no reason; thank the employer and offer a handover.</li>
+    <li><strong>Keep a copy</strong> and ask for written acknowledgement, especially for resignations and complaints.</li>
+    <li>Need to polish your own draft instead? Use the <a href="/paraphrasing-tool/">paraphrasing and grammar tool</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20(Akta%20265).pdf" rel="noopener">Employment Act 1955 (Act 265), JTKSM</a>: sections 12 and 13</li>
+    <li><a href="https://pandahrms.com/?p=8553" rel="noopener">Panda HRMS: notice period under section 12</a></li>
+    <li><a href="https://conventuslaw.com/report/malaysia-employment-amendment-of-first-schedule-order-2022/" rel="noopener">Employment (Amendment of First Schedule) Order 2022</a>: the Act's wider coverage</li>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/" rel="noopener">Cloudflare Workers AI models</a> and <a href="https://sea-lion.ai/" rel="noopener">AI Singapore SEA-LION</a></li>
+  </ul>
+  <div class="callout"><p><strong>Note:</strong> This tool writes letters; it is not legal advice. Your contract and company policy come first, and some rules differ for public servants. For a dispute, contact the Labour Department (JTKSM) or a lawyer. Always check an AI-written letter before you send it.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Related tools</h2>
+  <div class="related">
+    <a href="/ai-email-reply-generator/">Email and WhatsApp Reply Generator<small>3 polite replies</small></a>
+    <a href="/ai-cover-letter-generator/">Cover Letter and Resume Summary<small>For job applications</small></a>
+    <a href="/termination-benefits-calculator-malaysia/">Termination and Notice Calculator<small>Pay in lieu of notice</small></a>
+  </div>
+</section>

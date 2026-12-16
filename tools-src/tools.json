@@ -790,6 +790,57 @@
     "live": true
   },
   {
+    "name": "AI Letter Writer",
+    "desc": "Resignation (with notice or 24 hours), leave, school absence, complaint, appeal and request letters in Malay surat rasmi or English format.",
+    "url": "https://tool.thebukitbesi.com/ai-letter-writer/",
+    "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-surat-rasmi",
+    "tags": [
+      "ai",
+      "writing",
+      "letter",
+      "surat-rasmi"
+    ],
+    "icon": "ai-letter-writer",
+    "badge": "new",
+    "live": true
+  },
+  {
+    "name": "AI Email and WhatsApp Reply Generator",
+    "desc": "Paste a message, pick a goal and tone, and get 3 ready replies for email or WhatsApp in English or Malay: accept, decline, apologise or negotiate.",
+    "url": "https://tool.thebukitbesi.com/ai-email-reply-generator/",
+    "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-balasan-emel",
+    "tags": [
+      "ai",
+      "writing",
+      "email",
+      "whatsapp"
+    ],
+    "icon": "ai-email-reply-generator",
+    "badge": "new",
+    "live": true
+  },
+  {
+    "name": "AI Cover Letter and Resume Generator",
+    "desc": "Profile summary, achievement bullets and a cover letter for Malaysian job applications in English or Malay, using only the facts you give.",
+    "url": "https://tool.thebukitbesi.com/ai-cover-letter-generator/",
+    "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-resume-ai",
+    "tags": [
+      "ai",
+      "writing",
+      "resume",
+      "jobs"
+    ],
+    "icon": "ai-cover-letter-generator",
+    "badge": "new",
+    "live": true
+  },
+  {
     "name": "Privacy Policy Generator",
     "desc": "PDPA 2010 privacy policy in English and Bahasa Melayu with the Google AdSense and Analytics statements. Copy or download as Word.",
     "url": "https://tool.thebukitbesi.com/privacy-policy-generator/",

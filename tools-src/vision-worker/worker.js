@@ -3,7 +3,8 @@
 // secrets (GROQ_API_KEY, SEALION_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY). With no secrets it behaves as before.
 // Routes:
 //   POST /         Image to Prompt: describes a picture as JSON.
-//   POST /text     Paraphraser, grammar check, summarizer, captions, "Improve prompt" and the AI prompt writer.
+//   POST /text     Paraphraser, grammar check, summarizer, captions, "Improve prompt", the AI prompt writer, and the
+//                  letter, reply and resume writers.
 //   POST /image    AI image generator: { prompt, quality } → { image } (FLUX.2 [klein] 4B, FLUX.1 [schnell] fallback).
 //   POST /cartoon  AI photo to cartoon: { image, style, w, h } → { image } (FLUX.2 [klein] 4B image editing).
 // Nothing is stored or logged by this worker. Deploy steps: documentation/vision-worker.md
@@ -32,8 +33,8 @@ const BACKUP_ORDER = { en: ['groq', 'gemini', 'sealion', 'openrouter'], ms: ['se
 const MAX_BODY = 1_500_000;
 // Per-IP limits (soft, per Cloudflare location): requests a minute and a day for each route.
 const LIMITS = { describe: [6, 60], text: [8, 40], image: [3, 8], cartoon: [3, 6] };
-const TASKS = { paraphrase: 2400, grammar: 2400, summarize: 12000, caption: 1200, enhance: 1200, prompt: 3000 };
-const MAX_TOKENS = { paraphrase: 900, grammar: 1600, summarize: 700, caption: 700, enhance: 300, prompt: 500 };
+const TASKS = { paraphrase: 2400, grammar: 2400, summarize: 12000, caption: 1200, enhance: 1200, prompt: 3000, letter: 2000, reply: 3000, resume: 3000 };
+const MAX_TOKENS = { paraphrase: 900, grammar: 1600, summarize: 700, caption: 700, enhance: 300, prompt: 500, letter: 900, reply: 900, resume: 1400 };
 const CREATIVE = { enhance: 1, prompt: 1 };
 // Picture requests that are refused before reaching the model (English and Malay).
 const BLOCKED = /\b(nude|nudes|naked|nsfw|porn\w*|sex|sexual|sexy|erotic\w*|hentai|lingerie|topless|undress\w*|bogel|telanjang|lucah|seks|berahi|gore|beheading|decapitat\w*|dismember\w*|bloody corpse|child abuse|loli)\b/i;

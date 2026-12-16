@@ -68,9 +68,24 @@
       "description": "Your exact age in years, months and days, Hijri age and next birthday, plus Malaysia's official ages"
     },
     {
+      "name": "AI Cover Letter and Resume Summary Generator",
+      "url": "/ai-cover-letter-generator/",
+      "description": "Free AI cover letter and resume writer for Malaysian jobs: get a profile summary, achievement bullet"
+    },
+    {
+      "name": "AI Email and WhatsApp Reply Generator",
+      "url": "/ai-email-reply-generator/",
+      "description": "Paste a message, pick a goal and tone, and get 3 ready-to-send email or WhatsApp replies in English "
+    },
+    {
       "name": "AI Image Generator",
       "url": "/ai-image-generator/",
       "description": "Type an idea in English or Malay and get an AI picture in seconds with FLUX.2 klein: 10 styles inclu"
+    },
+    {
+      "name": "AI Letter Writer",
+      "url": "/ai-letter-writer/",
+      "description": "Free AI letter writer for Malaysia: resignation (notice or 24 hours), leave, school absence, complai"
     },
     {
       "name": "AI Prompt Generator (Image & Video)",
