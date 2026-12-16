@@ -1,6 +1,6 @@
 /* Shared core for the AI writing assistants: AI Letter Writer (surat rasmi), AI Email and WhatsApp Reply Generator
-   and AI Resume and Cover Letter Writer. Builds the instructions sent to the site's AI worker (POST /text, tasks
-   letter, reply and resume), splits the reply into cards, and holds the Malaysian facts the pages quote: Employment
+   AI Resume and Cover Letter Writer and AI Wishes Generator (ucapan). Builds the instructions sent to the site's AI worker
+   (POST /text, tasks letter, reply and resume; wishes use the reply budget), splits the reply into cards, and holds the Malaysian facts the pages quote: Employment
    Act 1955 s.12(2) notice of 4 weeks (under 2 years' service), 6 weeks (2 to under 5) or 8 weeks (5 years or more)
    unless the contract says otherwise, and s.13(1) pay in lieu of notice. Depends on TBBAi (ai-core.js) for the Malay
    style rules and text clean-up. Nothing typed is stored. Verified 16 December 2026. */
@@ -9,7 +9,7 @@
   else root.TBBWriter = factory(root.TBBAi);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (A) {
   'use strict';
-  var FACTS = { verified: '2026-12-16', notice: [4, 6, 8], limits: { letter: 2000, reply: 3000, resume: 3000 }, details: { letter: 1500, reply: 2400, resume: 2200 } };
+  var FACTS = { verified: '2026-12-16', notice: [4, 6, 8], limits: { letter: 2000, reply: 3000, resume: 3000 }, details: { letter: 1500, reply: 2400, resume: 2200, wish: 400 } };
 
   var cut = function (s, n) { s = String(s == null ? '' : s).replace(/\r/g, '').trim(); return s.length > n ? s.slice(0, n) : s; };
   var line = function (label, v) { return v ? label + ': ' + v + '\n' : ''; };
@@ -29,7 +29,7 @@
     appeal: { en: 'an appeal letter that refers to the original decision, explains the grounds for the appeal and asks for reconsideration', ms: 'surat rayuan yang merujuk keputusan asal, menjelaskan alasan rayuan dan memohon pertimbangan semula' },
     thanks: { en: 'a thank-you or appreciation letter', ms: 'surat penghargaan atau ucapan terima kasih' }
   };
-  var FORMAL_MS = 'Gunakan format surat rasmi Malaysia: alamat pengirim di atas, garisan, alamat penerima, tarikh, "Tuan/Puan," (atau nama penerima), tajuk dalam huruf besar bermula "PER:" atau "PERKARA:", perenggan bernombor bermula daripada 2, penutup "Sekian, terima kasih.", "Yang benar,", ruang tandatangan dan nama penuh. Jangan gunakan tanda * atau format Markdown.';
+  var FORMAL_MS = 'Gunakan format surat rasmi Malaysia: alamat pengirim di atas, garisan, alamat penerima, tarikh, "Tuan/Puan," (atau nama penerima), tajuk dalam huruf besar bermula "PERKARA:", perenggan pertama "Dengan hormatnya saya merujuk perkara di atas." tanpa nombor, kemudian perenggan isi bernombor bermula daripada "2.", penutup "Sekian, terima kasih.", "Yang benar,", ruang tandatangan dan nama penuh. Jangan gunakan tanda * atau format Markdown.';
   var SEMI_MS = 'Gunakan format surat tidak rasmi yang sopan: tarikh, sapaan mesra, isi dalam perenggan biasa, penutup seperti "Sekian, terima kasih." dan nama pengirim. Jangan gunakan tanda * atau format Markdown.';
   var FORMAL_EN = 'Use the Malaysian formal letter layout: sender\'s address at the top, the date, the recipient\'s name, title and address, "Dear Sir/Madam," (or "Dear" and the name if given), a subject line starting "RE:" in capitals, short paragraphs, "Yours faithfully," (or "Yours sincerely," when the recipient is named), space for a signature and the full name. No asterisks or Markdown.';
   var SEMI_EN = 'Use a polite semi-formal layout: the date, "Dear" and the name, short paragraphs, "Best regards," and the sender\'s name. No asterisks or Markdown.';
@@ -92,7 +92,7 @@
     var want = part === 'all' ? ['summary', 'bullets', 'cover'] : [part];
     var spec = {
       summary: ms ? '"' + H.summary + '": 3 hingga 4 ayat tanpa kata ganti nama "saya", sesuai di bahagian atas resume.' : '"' + H.summary + '": 3 to 4 sentences without "I", for the top of the resume.',
-      bullets: ms ? '"' + H.bullets + '": 5 hingga 7 poin bermula dengan "- " dan kata kerja aktif, dengan angka hanya jika diberi.' : '"' + H.bullets + '": 5 to 7 points starting with "- " and a strong action verb, with numbers only where the user gave them.',
+      bullets: ms ? '"' + H.bullets + '": 3 hingga 7 poin bermula dengan "- " dan kata kerja aktif, satu poin bagi setiap fakta yang diberi; jangan tambah tugas, sifat atau hasil yang tidak disebut, dan guna angka hanya jika diberi.' : '"' + H.bullets + '": 3 to 7 points starting with "- " and a strong action verb, one point per fact the user gave; never add duties, qualities or results the user did not mention, and use numbers only where the user gave them.',
       cover: ms ? '"' + H.cover + '": surat iringan 180 hingga 250 patah perkataan kepada pengurus pengambilan, dengan [Tarikh], sapaan, 3 perenggan dan penutup "Yang benar," serta nama.' : '"' + H.cover + '": a 180 to 250 word cover letter to the hiring manager with [Date], a greeting, 3 paragraphs and "Yours sincerely," with the name.'
     };
     var system = (ms ? 'Anda penulis resume yang mahir untuk pasaran kerja Malaysia. Pengguna ialah ' + LEVELS[level][1] + '. Tulis dalam bahasa Melayu baku. Tulis bahagian berikut, setiap satu bermula dengan tajuknya dalam huruf besar pada baris sendiri: '
@@ -103,12 +103,68 @@
     return { task: 'resume', temperature: 0.5, lang: k, user: user, system: system };
   }
 
+  // ---- Wishes (ucapan) for festivals and life events: several options or pantun. Sent with the reply budget.
+  // Third field: 1 = Muslim occasion, 0 = another faith's festival (no Islamic prayer), 2 = any.
+  var OCCASIONS = {
+    raya: ['Hari Raya Aidilfitri', 'Hari Raya Aidilfitri (sertakan "Maaf Zahir dan Batin" jika sesuai)', 1],
+    ramadan: ['the start of Ramadan', 'menyambut bulan Ramadan', 1],
+    haji: ['Hari Raya Aidiladha', 'Hari Raya Aidiladha', 1],
+    cny: ['Chinese New Year', 'Tahun Baru Cina', 0],
+    deepavali: ['Deepavali', 'Deepavali', 0],
+    christmas: ['Christmas', 'Hari Krismas', 0],
+    newyear: ['the New Year', 'Tahun Baharu', 2],
+    birthday: ['a birthday', 'hari jadi', 2],
+    wedding: ['a wedding', 'majlis perkahwinan', 2],
+    newbaby: ['the birth of a baby', 'kelahiran bayi', 2],
+    graduation: ['a graduation', 'konvokesyen atau tamat pengajian', 2],
+    getwell: ['getting well soon', 'semoga cepat sembuh', 2],
+    condolence: ['condolences on a death', 'takziah atas kematian', 2],
+    retirement: ['a retirement', 'persaraan', 2],
+    farewell: ['farewell to a colleague leaving for a new job', 'perpisahan rakan sekerja yang bertukar kerja', 2]
+  };
+  var RECIPIENTS = {
+    family: ['family members', 'ahli keluarga'], friend: ['a friend', 'kawan'], partner: ['a husband or wife', 'suami atau isteri'],
+    boss: ['a boss', 'bos atau ketua'], colleague: ['colleagues', 'rakan sekerja'], customer: ['customers of a small business', 'pelanggan perniagaan kecil'],
+    group: ['everyone in a WhatsApp group or social media followers', 'semua dalam kumpulan WhatsApp atau pengikut media sosial']
+  };
+  var WISH_TONES = {
+    warm: ['warm and sincere', 'mesra dan ikhlas'], formal: ['formal and respectful', 'rasmi dan penuh hormat'],
+    funny: ['light and funny, kind and never mocking', 'santai dan kelakar, baik hati dan tidak memperli'],
+    islamic: ['warm, with a short Islamic prayer (doa) suited to the occasion', 'mesra, dengan doa ringkas yang sesuai mengikut Islam'],
+    pantun: ['a Malay-style pantun', 'pantun']
+  };
+  var LENGTHS = {
+    short: [5, '1 to 2 sentences, for a WhatsApp status or quick message', '1 hingga 2 ayat, sesuai untuk status atau mesej WhatsApp ringkas'],
+    medium: [5, '3 to 4 sentences, for a card or a personal message', '3 hingga 4 ayat, sesuai untuk kad atau mesej peribadi'],
+    long: [3, 'one paragraph of 60 to 100 words, for a speech, post or card', 'satu perenggan 60 hingga 100 patah perkataan, sesuai untuk ucapan, hantaran media sosial atau kad']
+  };
+
+  function wish(o) {
+    var occ = pick(OCCASIONS, o.occasion, 'raya'), to = pick(RECIPIENTS, o.to, 'friend'), tone = pick(WISH_TONES, o.tone, 'warm'), len = pick(LENGTHS, o.size, 'short');
+    var ms = o.lang !== 'en', i = ms ? 1 : 0;
+    // Keep it respectful: no jokes about a death, no Islamic prayer for another faith's festival.
+    if (occ === 'condolence' && tone === 'funny') tone = 'warm';
+    if (tone === 'islamic' && OCCASIONS[occ][2] === 0) tone = 'warm';
+    var n = tone === 'pantun' ? 3 : LENGTHS[len][0];
+    var form = tone === 'pantun'
+      ? (ms ? 'Setiap pilihan ialah pantun empat kerat berima a-b-a-b: dua baris pembayang tentang alam atau kehidupan di Malaysia, dan dua baris maksud yang membawa ucapan. Hujung baris 1 dan 3 mesti berbunyi sama, begitu juga baris 2 dan 4 (contoh: -an/-ung/-an/-ung). Setiap pantun mesti berlainan dan jangan ulang baris yang sama.' : 'Each option is a four-line pantun in English with an a-b-a-b rhyme: two lines of imagery from Malaysian nature or daily life, then two lines carrying the wish. Lines 1 and 3 must rhyme, and lines 2 and 4 must rhyme. Every pantun must be different; never repeat a line.')
+      : (ms ? 'Panjang setiap pilihan: ' + LENGTHS[len][2] + '.' : 'Length of each option: ' + LENGTHS[len][1] + '.');
+    var user = line(ms ? 'Majlis' : 'Occasion', OCCASIONS[occ][i]) + line(ms ? 'Kepada' : 'To', RECIPIENTS[to][i]) + line(ms ? 'Nama penerima' : 'Recipient name', cut(o.name, 80)) +
+      line(ms ? 'Daripada' : 'From', cut(o.from, 80)) + line(ms ? 'Butiran tambahan' : 'Extra details', cut(o.details, FACTS.details.wish));
+    var system = ms
+      ? 'Anda penulis ucapan yang mahir untuk pembaca di Malaysia. Tulis ' + n + ' pilihan ucapan yang berbeza dalam bahasa Melayu untuk ' + OCCASIONS[occ][1] + ', ditujukan kepada ' + RECIPIENTS[to][1] + '. Nada: ' + WISH_TONES[tone][1] + '. ' + form +
+        ' Guna nama dan butiran pengguna sahaja; jangan reka nama, umur atau peristiwa. Hormati semua agama dan kaum. Jangan sebut tahun, shio atau haiwan zodiak. Emoji hanya jika nada santai, paling banyak 2. Nomborkan "1." hingga "' + n + '.", tanpa tajuk atau ulasan, dan tanpa tanda * atau Markdown.'
+      : 'You are an expert greeting writer for readers in Malaysia. Write ' + n + ' different wishes in English (British spelling) for ' + OCCASIONS[occ][0] + ', addressed to ' + RECIPIENTS[to][0] + '. Tone: ' + WISH_TONES[tone][0] + '. ' + form +
+        ' Use only the names and details the user gave; never invent names, ages or events. Be respectful of every faith and culture. Never mention the year number or zodiac animal. Emoji only if the tone is light, at most 2. Number them "1." to "' + n + '.", with no titles or commentary, and no asterisks or Markdown.';
+    return { task: 'reply', temperature: 0.8, lang: ms ? 'ms' : 'en', user: user, system: system };
+  }
+
   // ---- Reply parsing: every tool returns a list of cards { title, text } for the page.
   function stripMd(t) { return String(t || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s*/gm, '').replace(/^\s*\*\s+/gm, '- '); }
   function parse(tool, text) {
     var t = stripMd(A.clean(text)).trim();
     if (!t) return [];
-    if (tool === 'reply') {
+    if (tool === 'reply' || tool === 'wish') {
       var out = [], cur = null;
       t.split('\n').forEach(function (raw) {
         var m = raw.match(/^\s*(?:option\s*|pilihan\s*)?(\d)\s*[.):\-]\s*(.*)$/i);
@@ -131,9 +187,9 @@
     return [{ title: '', text: t }];
   }
 
-  var builders = { letter: letter, reply: reply, resume: resume };
+  var builders = { letter: letter, reply: reply, resume: resume, wish: wish };
   function build(tool, o) { return (builders[tool] || letter)(o || {}); }
 
-  return { FACTS: FACTS, LETTERS: LETTERS, GOALS: GOALS, REPLY_TONES: REPLY_TONES, LEVELS: LEVELS, PARTS: PARTS, HEAD: HEAD,
-    noticeWeeks: noticeWeeks, letter: letter, reply: reply, resume: resume, build: build, parse: parse };
+  return { FACTS: FACTS, LETTERS: LETTERS, GOALS: GOALS, REPLY_TONES: REPLY_TONES, LEVELS: LEVELS, PARTS: PARTS, HEAD: HEAD, OCCASIONS: OCCASIONS, RECIPIENTS: RECIPIENTS, WISH_TONES: WISH_TONES, LENGTHS: LENGTHS,
+    noticeWeeks: noticeWeeks, letter: letter, reply: reply, resume: resume, wish: wish, build: build, parse: parse };
 });

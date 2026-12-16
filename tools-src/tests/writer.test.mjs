@@ -57,3 +57,20 @@ test('the worker accepts the three new tasks within its limits', () => {
   const src = require('node:fs').readFileSync(new URL('../vision-worker/worker.js', import.meta.url), 'utf8');
   for (const k of ['letter', 'reply', 'resume']) assert.match(src, new RegExp(`TASKS = \\{[^}]*${k}: ${W.FACTS.limits[k]}`));
 });
+
+test('wishes: options, safeguards and parsing', () => {
+  const b = W.build('wish', { occasion: 'raya', to: 'family', tone: 'warm', size: 'short', lang: 'ms', name: 'Mak' });
+  assert.equal(b.task, 'reply');
+  assert.equal(b.lang, 'ms');
+  assert.match(b.system, /5 pilihan/);
+  assert.match(b.user, /Nama penerima: Mak/);
+  assert.match(W.build('wish', { occasion: 'raya', tone: 'pantun' }).system, /3 pilihan.*pantun/s);
+  assert.match(W.build('wish', { occasion: 'birthday', size: 'long', lang: 'en' }).system, /Write 3 different/);
+  // No jokes about a death; no Islamic prayer for another faith's festival.
+  assert.doesNotMatch(W.build('wish', { occasion: 'condolence', tone: 'funny', lang: 'en' }).system, /funny/);
+  assert.doesNotMatch(W.build('wish', { occasion: 'cny', tone: 'islamic', lang: 'en' }).system, /Islamic prayer/);
+  assert.match(W.build('wish', { occasion: 'raya', tone: 'islamic', lang: 'en' }).system, /Islamic prayer/);
+  assert.match(W.build('wish', { occasion: 'cny', lang: 'en' }).system, /zodiac/);
+  assert.ok(W.build('wish', { details: 'x'.repeat(900) }).user.length < 600);
+  assert.deepEqual(W.parse('wish', '1. Satu\n2. Dua\nbaris\n3. Tiga').map(c => c.text), ['Satu', 'Dua\nbaris', 'Tiga']);
+});

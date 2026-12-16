@@ -841,6 +841,23 @@
     "live": true
   },
   {
+    "name": "AI Wishes Generator",
+    "desc": "Hari Raya, Chinese New Year, Deepavali, birthday, wedding and condolence wishes in English or Malay: 5 ready messages or a pantun.",
+    "url": "https://tool.thebukitbesi.com/ai-wishes-generator/",
+    "cat": "ai",
+    "lang": "en",
+    "pair": "penjana-ucapan",
+    "tags": [
+      "ai",
+      "writing",
+      "wishes",
+      "festive"
+    ],
+    "icon": "ai-wishes-generator",
+    "badge": "new",
+    "live": true
+  },
+  {
     "name": "Privacy Policy Generator",
     "desc": "PDPA 2010 privacy policy in English and Bahasa Melayu with the Google AdSense and Analytics statements. Copy or download as Word.",
     "url": "https://tool.thebukitbesi.com/privacy-policy-generator/",
