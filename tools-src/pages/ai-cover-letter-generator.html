@@ -1,0 +1,132 @@
+<!--page
+{
+  "path": "/ai-cover-letter-generator/",
+  "lang": "en",
+  "cat": "ai",
+  "alternates": { "ms": "/penjana-resume-ai/" },
+  "title": "AI Cover Letter and Resume Summary Generator (Malaysia)",
+  "description": "Free AI cover letter and resume writer for Malaysian jobs: get a profile summary, achievement bullets and a cover letter in English or Malay from your notes.",
+  "llms": "Free AI cover letter and resume writer for the Malaysian job market at tool.thebukitbesi.com. Enter the job you are applying for, the company (optional), your name (optional) and rough notes on your experience, education and skills (up to 2,200 characters), then choose your level (experienced, fresh graduate, career change), what to write (profile summary, experience bullet points, cover letter, or all three) and the language (English or Bahasa Melayu). The AI returns a 3 to 4 sentence profile summary without 'I', 5 to 7 bullet points that start with action verbs and use numbers only where you gave them, and a 180 to 250 word cover letter with [Date] and greeting placeholders. It is told never to invent employers, degrees, dates or figures, and to leave out IC number, age, religion, race and marital status. Each section has its own copy button and the set can be saved as .txt or printed. Malay is written by SEA-LION, with Cloudflare Workers AI, Groq or Gemini as fallbacks; nothing is stored.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "render": "resume",
+  "scripts": ["/assets/js/writer.js"],
+  "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["AI Cover Letter and Resume Generator", null]],
+  "about": ["Cover letter", "Resume", "Job application", "Malaysian job market"],
+  "app": {
+    "name": "AI Cover Letter and Resume Summary Generator",
+    "category": "BusinessApplication",
+    "features": ["Profile summary for the top of a resume", "5 to 7 achievement bullet points", "180 to 250 word cover letter", "Fresh graduate, experienced and career-change modes", "English and Bahasa Melayu", "Never invents employers, dates or figures", "Leaves out IC, age, religion and marital status", "Nothing stored"]
+  },
+  "citations": [
+    ["Cloudflare Workers AI: models", "https://developers.cloudflare.com/workers-ai/models/"],
+    ["AI Singapore: SEA-LION", "https://sea-lion.ai/"],
+    ["PDP Act 2010 (Act 709): Personal Data Protection Department", "https://www.pdp.gov.my/"]
+  ],
+  "faq": [
+    { "q": "How do I write a cover letter with no experience?", "a": "Lead with your qualification, then use your internship, final-year project, part-time work and club roles as evidence of skills the job asks for. Choose 'Fresh graduate' and list those in your notes; the AI writes a 180 to 250 word letter around them." },
+    { "q": "What should a resume profile summary say?", "a": "Three or four sentences that state who you are professionally, your strongest skills or results, and the role you want, written without 'I'. Put it at the top of your resume, under your name and contact details." },
+    { "q": "Should a Malaysian resume include IC number, age or religion?", "a": "No. Employers do not need your IC number, age, religion, race or marital status to shortlist you, and leaving them out protects your personal data. The AI is told never to add them." },
+    { "q": "Will the AI make up achievements?", "a": "It is told to use only what you write and to add numbers only where you gave them. Always check the result: if a line claims something you did not do, delete it, because you will be asked about it at interview." },
+    { "q": "Can I write my resume in Bahasa Melayu?", "a": "Yes. Choose Bahasa Melayu for government jobs (SPA), GLCs and companies that advertise in Malay. The Malay version is written in standard Malay with the headings RINGKASAN PROFIL, PENCAPAIAN DAN TUGAS and SURAT IRINGAN." },
+    { "q": "How long should a cover letter be?", "a": "About 180 to 250 words in three short paragraphs: why you are applying, the evidence that you fit, and a polite request for an interview. Recruiters skim, so one screen is enough." },
+    { "q": "Is my information stored?", "a": "No. Your notes are sent once to the AI provider (SEA-LION, Cloudflare Workers AI or a fallback when the free quota runs out) to write the text, and this site keeps nothing. You do not need to enter your phone number or address." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/ai-tools/">AI Tools</a></li><li aria-current="page">AI Cover Letter and Resume Generator</li></ol></nav>
+  <h1>AI Cover Letter and Resume Summary Generator</h1>
+  <p class="answer">Paste rough notes on your experience and get a <strong>resume profile summary</strong>, <strong>5 to 7 achievement bullet points</strong> and a <strong>180 to 250 word cover letter</strong> for the job you want, in English or Bahasa Melayu. It uses only the facts you give and never adds IC number, age, religion or marital status.</p>
+  <p class="meta"><span>Updated <time datetime="{{W_VERIFIED_ISO}}">{{W_VERIFIED}}</time></span><span>Notes processed, not stored</span><a href="/penjana-resume-ai/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+
+  <div class="calc">
+    <form class="box" id="wForm" novalidate aria-labelledby="w-h" data-tool="resume" data-api="{{W_API}}" data-opts="level,part,lang" data-file="resume">
+      <h2 id="w-h">Your details</h2>
+      <div class="field-row">
+        <div class="field"><label for="job">Job applied for</label><input class="input" id="job" name="job" maxlength="150" placeholder="e.g. Junior Accountant"></div>
+        <div class="field"><label for="company">Company (optional)</label><input class="input" id="company" name="company" maxlength="120" placeholder="e.g. Contoh Sdn. Bhd."></div>
+      </div>
+      <label for="name">Your name (optional)</label>
+      <input class="input" id="name" name="name" maxlength="100" autocomplete="name">
+      <label for="details">Experience, education and skills</label>
+      <textarea class="prose-in short" id="details" name="details" data-main maxlength="{{W_MAX}}" rows="6" placeholder="Rough notes are fine: jobs, years, results with numbers, degree, internship, skills, languages"></textarea>
+      <div class="count-row"><span>Ctrl + Enter to start</span><span id="wCount">0 / {{W_LIMIT}}</span></div>
+      <div class="ideas" aria-label="Examples">{{W_CHIPS}}</div>
+      <div class="field-row">
+        <div class="field"><label for="level">Your level</label><select class="input" id="level" name="level">{{W_LEVELS}}</select></div>
+        <div class="field"><label for="part">Write</label><select class="input" id="part" name="part">{{W_PARTS}}</select></div>
+      </div>
+      <label for="lang">Language</label>
+      <select class="input" id="lang" name="lang">{{W_WLANGS}}</select>
+      <div class="tool-actions go"><button type="submit" class="btn" id="wGo">Write it</button></div>
+      <p class="note" id="wStatus" aria-live="polite"></p>
+    </form>
+
+    <section class="box" id="wResult" aria-labelledby="w-result-h">
+      <h2 id="w-result-h">Result <small id="wExample">(example: fresh accounting graduate)</small></h2>
+      <div class="w-cards" id="wList">
+{{W_EXAMPLE}}
+      </div>
+      <div class="pc-actions w-tools"><button type="button" class="btn sm" id="wCopyAll">Copy all</button><button type="button" class="btn ghost sm" id="wSave">Save .txt</button><button type="button" class="btn ghost sm" id="wPrint">Print</button></div>
+      <p class="sr-only" id="wLive" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="parts-h">What each part is for</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="parts-h">
+    <table class="data">
+      <thead><tr><th scope="col">Part</th><th scope="col">Length</th><th scope="col">Where it goes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Profile summary</th><td>3 to 4 sentences, no "I"</td><td>Top of the resume, under your name</td></tr>
+        <tr><th scope="row">Experience bullet points</th><td>5 to 7 points</td><td>Under each job, internship or project</td></tr>
+        <tr><th scope="row">Cover letter</th><td>180 to 250 words</td><td>Email body or the cover letter field on JobStreet, LinkedIn or Hiredly</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="formula">How it works</h2>
+  <ol>
+    <li>Enter the job, your notes and your level, then choose what to write and the language.</li>
+    <li>The AI is told to use only your facts, to add numbers only where you gave them, and to leave out IC number, age, religion, race and marital status.</li>
+    <li>Malay is written by <strong>SEA-LION</strong> from AI Singapore; English by Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>). If the free daily quota runs out, Groq or Google Gemini answers instead; each processes the text under its own terms and this site stores nothing.</li>
+    <li>Your browser splits the answer into sections, each with a copy button. Fill in anything in [brackets].</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="tips">Tips for a stronger application</h2>
+  <ul>
+    <li><strong>Give numbers:</strong> "grew sales from RM1.2 million to RM1.8 million" beats "increased sales". The AI only uses figures you supply.</li>
+    <li><strong>Match the advert:</strong> copy 3 or 4 key skills from the job advert into your notes so the summary uses the same words the recruiter scans for.</li>
+    <li><strong>One page:</strong> fresh graduates should keep the resume to one page; 2 pages is fine after 5 years.</li>
+    <li>Leaving your current job first? The <a href="/ai-letter-writer/">AI letter writer</a> drafts the resignation letter, and the <a href="/termination-benefits-calculator-malaysia/">termination benefits calculator</a> checks your notice period.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/" rel="noopener">Cloudflare Workers AI models</a></li>
+    <li><a href="https://sea-lion.ai/" rel="noopener">AI Singapore SEA-LION</a></li>
+    <li><a href="https://www.pdp.gov.my/" rel="noopener">Personal Data Protection Department (PDP Act 2010)</a></li>
+  </ul>
+  <div class="callout"><p><strong>Note:</strong> Read every line before you send it. Recruiters ask about anything on your resume, so delete any claim that is not true, and never put your IC number or bank details on a resume.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Related tools</h2>
+  <div class="related">
+    <a href="/ai-letter-writer/">AI Letter Writer<small>Resignation, leave, complaint</small></a>
+    <a href="/ai-email-reply-generator/">AI Email and WhatsApp Reply<small>3 ready replies</small></a>
+    <a href="/salary-calculator-malaysia/">Salary Calculator Malaysia<small>Net pay after EPF and tax</small></a>
+  </div>
+</section>

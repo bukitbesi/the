@@ -1,0 +1,136 @@
+<!--page
+{
+  "path": "/ai-email-reply-generator/",
+  "lang": "en",
+  "cat": "ai",
+  "alternates": { "ms": "/penjana-balasan-emel/" },
+  "title": "AI Email and WhatsApp Reply Generator (English and Malay)",
+  "description": "Paste a message, pick a goal and tone, and get 3 ready-to-send email or WhatsApp replies in English or Malay: accept, decline, apologise, follow up.",
+  "llms": "Free AI email and WhatsApp reply generator at tool.thebukitbesi.com. Paste the message you received (up to 2,400 characters), optionally note what you want to say, then choose the channel (email or WhatsApp), the goal (just reply, accept or agree, decline politely, ask for details, apologise, follow up, say thank you, negotiate) and the tone (polite, formal, friendly, firm). The reply language follows the message (English or Bahasa Melayu) or can be set. The AI writes 3 different ready-to-send replies, each with its own copy button: WhatsApp replies are 1 to 4 short sentences with no subject line; email replies have a greeting, short paragraphs and a sign-off with [Your name]. Missing details become placeholders such as [date] instead of invented facts. Useful for customer service on WhatsApp Business, replies to bosses, clients and lecturers. Runs on Cloudflare Workers AI with Groq, SEA-LION (Malay) or Gemini as backups; nothing typed is stored.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "render": "reply",
+  "scripts": ["/assets/js/writer.js"],
+  "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["Email and WhatsApp Reply Generator", null]],
+  "about": ["Email reply", "WhatsApp reply", "Business communication", "Customer service"],
+  "app": {
+    "name": "AI Email and WhatsApp Reply Generator",
+    "category": "BusinessApplication",
+    "features": ["3 reply options per message", "Email or WhatsApp format", "8 goals: accept, decline, apologise, negotiate and more", "Polite, formal, friendly or firm tone", "English and Bahasa Melayu", "Placeholders instead of invented facts", "Nothing stored"]
+  },
+  "citations": [
+    ["Cloudflare Workers AI: models", "https://developers.cloudflare.com/workers-ai/models/"],
+    ["AI Singapore: SEA-LION", "https://sea-lion.ai/"],
+    ["WhatsApp Business: quick replies", "https://faq.whatsapp.com/1786084635144329"]
+  ],
+  "faq": [
+    { "q": "How do I reply to an email politely?", "a": "Thank the sender, answer each question in the order asked, keep paragraphs short and end with a clear next step and a sign-off such as 'Best regards,'. Choose the polite or formal tone here and the AI writes 3 versions to pick from." },
+    { "q": "How do I decline a request without sounding rude?", "a": "Thank them, give a brief reason, say no clearly, and offer an alternative if you have one. Choose 'Decline politely' and add the alternative in 'What I want to say', for example 'I can finish it on Sunday instead'." },
+    { "q": "Can it write WhatsApp replies for my business?", "a": "Yes. Choose WhatsApp: replies are 1 to 4 short sentences with no subject line, good for order, delivery and price questions. Save the best ones as quick replies in WhatsApp Business." },
+    { "q": "Does it reply in Malay?", "a": "Yes. By default the reply uses the same language as the message, so a Malay message gets a reply in standard Malay. You can also choose Bahasa Melayu or English yourself." },
+    { "q": "Why are there words in [brackets]?", "a": "The AI only uses facts in the message and your notes. When a reply needs something you did not give, such as a date, price or tracking number, it writes a placeholder like [date] for you to fill in." },
+    { "q": "How long can the message be?", "a": "Up to 2,400 characters for the message and 400 for your notes, enough for most emails. For a long email thread, paste only the latest message." },
+    { "q": "Is the message I paste stored?", "a": "No. It is sent once to Cloudflare Workers AI (or a backup AI provider when its free daily allowance is used up) to write the replies, and this site stores nothing. Remove phone numbers, IC and account numbers before pasting." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/ai-tools/">AI Tools</a></li><li aria-current="page">Email and WhatsApp Reply Generator</li></ol></nav>
+  <h1>AI Email and WhatsApp Reply Generator</h1>
+  <p class="answer">Paste the message you received, choose what you want to say, and get <strong>3 ready-to-send replies</strong> for email or WhatsApp, in <strong>English or Bahasa Melayu</strong>. Pick from <strong>8 goals</strong>, such as accept, decline politely, apologise, follow up or negotiate, in a polite, formal, friendly or firm tone.</p>
+  <p class="meta"><span>Updated <time datetime="{{W_VERIFIED_ISO}}">{{W_VERIFIED}}</time></span><span>Messages are processed, never stored</span><a href="/penjana-balasan-emel/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+
+  <div class="calc">
+    <form class="box" id="wForm" novalidate aria-labelledby="w-h" data-tool="reply" data-api="{{W_API}}" data-opts="channel,goal,tone,lang" data-file="replies">
+      <h2 id="w-h">The message</h2>
+      <label for="text">Message you received</label>
+      <textarea class="prose-in short" id="text" name="text" data-main maxlength="{{W_MAX}}" rows="5" placeholder="Paste the email or WhatsApp message here"></textarea>
+      <div class="count-row"><span>Ctrl + Enter to run</span><span id="wCount">0 / {{W_LIMIT}}</span></div>
+      <label for="notes">What I want to say (optional)</label>
+      <input class="input" id="notes" name="notes" maxlength="400" placeholder="For example: yes, but only after 3pm">
+      <div class="ideas" aria-label="Examples">{{W_CHIPS}}</div>
+      <div class="field-row">
+        <div class="field"><label for="channel">Channel</label><select class="input" id="channel" name="channel">{{W_CHANNELS}}</select></div>
+        <div class="field"><label for="goal">Goal</label><select class="input" id="goal" name="goal">{{W_GOALS}}</select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="tone">Tone</label><select class="input" id="tone" name="tone">{{W_TONES}}</select></div>
+        <div class="field"><label for="lang">Reply language</label><select class="input" id="lang" name="lang">{{W_RLANGS}}</select></div>
+      </div>
+      <div class="tool-actions go"><button type="submit" class="btn" id="wGo">Write 3 replies</button></div>
+      <p class="note" id="wStatus" aria-live="polite"></p>
+    </form>
+
+    <section class="box" id="wResult" aria-labelledby="w-result-h">
+      <h2 id="w-result-h">Replies <small id="wExample">(example: a customer asking when a parcel will arrive)</small></h2>
+      <div class="w-cards" id="wList">
+{{W_EXAMPLE}}
+      </div>
+      <div class="pc-actions w-tools"><button type="button" class="btn sm" id="wCopyAll">Copy all</button><button type="button" class="btn ghost sm" id="wSave">Save as .txt</button><button type="button" class="btn ghost sm" id="wPrint">Print</button></div>
+      <p class="sr-only" id="wLive" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="goals-h">Which goal to choose</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="goals-h">
+    <table class="data">
+      <thead><tr><th scope="col">Goal</th><th scope="col">Use it when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Just reply</th><td>You only need a natural answer to what was asked</td></tr>
+        <tr><th scope="row">Accept / agree</th><td>Saying yes to a meeting, offer, request or price</td></tr>
+        <tr><th scope="row">Decline politely</th><td>Saying no while keeping the relationship good</td></tr>
+        <tr><th scope="row">Ask for details</th><td>You need more information before deciding</td></tr>
+        <tr><th scope="row">Apologise</th><td>A late order, a mistake or a missed call</td></tr>
+        <tr><th scope="row">Follow up</th><td>Chasing a payment, an answer or a document</td></tr>
+        <tr><th scope="row">Say thank you</th><td>After help, a purchase or an interview</td></tr>
+        <tr><th scope="row">Negotiate</th><td>Price, deadline or terms, with an alternative offer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="formula">How it works</h2>
+  <ol>
+    <li>Paste the message, add what you want to say, and choose the channel, goal, tone and language.</li>
+    <li>Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>) writes English replies; Malay replies go to AI Singapore's <strong>SEA-LION</strong>, made for Southeast Asian languages.</li>
+    <li>If Cloudflare's free daily allowance is used up, a backup AI provider (Groq or Google Gemini) answers instead; each processes text under its own terms and this site stores nothing.</li>
+    <li>The AI writes 3 numbered replies in the channel's format; your browser splits them into cards with copy buttons.</li>
+    <li>Fill in anything in [brackets], then copy and send.</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="tips">Tips for better replies</h2>
+  <ul>
+    <li><strong>Paste only the latest message</strong> in a long thread; older quoted text confuses the answer.</li>
+    <li><strong>Tell it your decision</strong> in "What I want to say": the AI writes the words, you make the call.</li>
+    <li><strong>Firm is not rude:</strong> use the firm tone for overdue payments or repeated requests.</li>
+    <li>Writing a full letter instead? Use the <a href="/ai-letter-writer/">AI letter writer</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/" rel="noopener">Cloudflare Workers AI models</a></li>
+    <li><a href="https://sea-lion.ai/" rel="noopener">AI Singapore SEA-LION</a></li>
+    <li><a href="https://faq.whatsapp.com/1786084635144329" rel="noopener">WhatsApp Business: quick replies</a></li>
+  </ul>
+  <div class="callout"><p><strong>Note:</strong> Read every reply before sending, especially prices, dates and promises to customers. Do not paste passwords, IC numbers or bank details.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Related tools</h2>
+  <div class="related">
+    <a href="/ai-letter-writer/">AI Letter Writer<small>Resignation, leave, complaint</small></a>
+    <a href="/paraphrasing-tool/">Paraphrasing Tool<small>Rewrite and check grammar</small></a>
+    <a href="/caption-generator/">Caption Generator<small>Instagram and TikTok captions</small></a>
+  </div>
+</section>

@@ -1,0 +1,135 @@
+<!--page
+{
+  "path": "/penjana-surat-rasmi/",
+  "lang": "ms",
+  "cat": "ai",
+  "alternates": { "en": "/ai-letter-writer/" },
+  "title": "Penjana Surat Rasmi AI: Berhenti Kerja, Cuti, Aduan, Rayuan",
+  "description": "Tulis surat rasmi dengan AI secara percuma: surat berhenti kerja (notis atau 24 jam), cuti, anak tidak hadir sekolah, aduan, rayuan dan permohonan.",
+  "llms": "Penjana surat rasmi AI percuma untuk rakyat Malaysia di tool.thebukitbesi.com. Pilih jenis surat (letak jawatan dengan notis, berhenti kerja 24 jam, permohonan cuti, anak tidak hadir ke sekolah, aduan, permohonan, rayuan, penghargaan), bahasa Melayu atau Inggeris, dan gaya rasmi atau tidak rasmi, kemudian taip butiran seperti nama, tarikh dan sebab. AI menulis surat lengkap mengikut format surat rasmi Malaysia (alamat pengirim, garisan, alamat penerima, tarikh, Tuan/Puan, PERKARA:, perenggan bernombor, Sekian, terima kasih, Yang benar) dalam bahasa Melayu baku DBP dan menulis ruang kosong dalam [kurungan] untuk maklumat yang tidak diberi, bukan mereka-reka. Boleh disalin, disimpan sebagai .txt atau dicetak. Tempoh notis mengikut Akta Kerja 1955 seksyen 12(2) jika kontrak tidak menyatakannya: 4 minggu bagi perkhidmatan kurang daripada 2 tahun, 6 minggu bagi 2 hingga kurang daripada 5 tahun, 8 minggu bagi 5 tahun atau lebih; di bawah seksyen 13(1) mana-mana pihak boleh menamatkan kontrak tanpa notis dengan membayar gaji bagi tempoh notis, iaitu asas 'surat berhenti kerja 24 jam' melainkan kontrak (selalunya semasa percubaan) membenarkan notis 24 jam. Dijana oleh Cloudflare Workers AI dengan SEA-LION, Groq atau Gemini sebagai sandaran; tiada apa-apa disimpan.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "render": "letter",
+  "scripts": ["/assets/js/writer.js"],
+  "breadcrumb": [["Alat", "/"], ["Alat AI", "/ai-tools/"], ["Penjana Surat Rasmi AI", null]],
+  "about": ["Surat rasmi", "Surat berhenti kerja", "Surat permohonan cuti", "Akta Kerja 1955"],
+  "app": {
+    "name": "Penjana Surat Rasmi AI",
+    "category": "BusinessApplication",
+    "features": ["8 jenis surat termasuk berhenti kerja 24 jam", "Bahasa Melayu baku dan bahasa Inggeris", "Format surat rasmi Malaysia", "Ruang [kosong] untuk maklumat yang tiada", "Salin, simpan .txt atau cetak", "Tempoh notis Akta Kerja 1955", "Tanpa daftar, tiada data disimpan"]
+  },
+  "citations": [
+    ["Akta Kerja 1955 (Akta 265), teks terkini, JTKSM", "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20(Akta%20265).pdf"],
+    ["Panda HRMS: Tempoh notis di bawah seksyen 12", "https://pandahrms.com/?p=8553"],
+    ["Conventus Law: Perintah Kerja (Pindaan Jadual Pertama) 2022", "https://conventuslaw.com/report/malaysia-employment-amendment-of-first-schedule-order-2022/"],
+    ["Cloudflare Workers AI: model", "https://developers.cloudflare.com/workers-ai/models/"],
+    ["AI Singapore: SEA-LION", "https://sea-lion.ai/"]
+  ],
+  "faq": [
+    { "q": "Berapa lama notis berhenti kerja di Malaysia?", "a": "Ikut kontrak anda. Jika kontrak tidak menyatakannya, minimum di bawah Akta Kerja 1955 seksyen 12(2) ialah 4 minggu bagi perkhidmatan kurang daripada 2 tahun, 6 minggu bagi 2 hingga kurang daripada 5 tahun dan 8 minggu bagi 5 tahun atau lebih. Tempoh yang sama terpakai kepada majikan dan pekerja." },
+    { "q": "Bolehkah saya berhenti kerja 24 jam?", "a": "Hanya jika kontrak anda membenarkan notis 24 jam (biasa semasa tempoh percubaan), atau anda membayar majikan gaji bagi tempoh notis sebagai ganti, yang dibenarkan oleh seksyen 13(1) Akta Kerja kepada kedua-dua pihak. Pilih 'Berhenti kerja 24 jam' dan nyatakan yang mana satu dalam butiran." },
+    { "q": "Apakah format surat rasmi yang betul?", "a": "Alamat pengirim di atas, garisan, alamat penerima, tarikh, 'Tuan/Puan,', tajuk dalam huruf besar bermula 'PERKARA:', ayat pembuka, perenggan bernombor bermula daripada 2, 'Sekian, terima kasih.', 'Yang benar,', tandatangan dan nama penuh." },
+    { "q": "Adakah AI akan mereka tarikh atau nama?", "a": "Tidak. AI diarahkan menggunakan fakta yang anda taip sahaja dan menulis ruang kosong seperti [Tarikh] atau [Alamat anda] untuk maklumat yang tiada. Isi ruang itu sebelum menghantar surat." },
+    { "q": "Bolehkah saya tulis surat anak tidak hadir ke sekolah?", "a": "Boleh. Pilih 'Anak tidak hadir ke sekolah' dan taip nama anak, kelas, tarikh dan sebab, contohnya demam dengan sijil cuti sakit. AI menulis surat ibu bapa kepada guru kelas." },
+    { "q": "Jenis surat apa yang boleh ditulis?", "a": "8 jenis: letak jawatan dengan notis, berhenti kerja 24 jam, permohonan cuti, anak tidak hadir ke sekolah, aduan, permohonan, rayuan dan penghargaan, sama ada rasmi atau tidak rasmi." },
+    { "q": "Adakah butiran surat saya disimpan?", "a": "Tidak. Butiran dihantar sekali kepada Cloudflare Workers AI (atau penyedia AI sandaran apabila kuota percuma harian habis) untuk menulis surat, dan laman ini tidak menyimpan apa-apa. Jangan taip nombor kad pengenalan atau butiran bank." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/ai-tools/">Alat AI</a></li><li aria-current="page">Penjana Surat Rasmi AI</li></ol></nav>
+  <h1>Penjana Surat Rasmi AI</h1>
+  <p class="answer">Taip butiran dan dapatkan <strong>surat lengkap yang sedia dihantar</strong> dalam bahasa Melayu baku atau bahasa Inggeris: surat berhenti kerja (dengan notis atau 24 jam), permohonan cuti, anak tidak hadir ke sekolah, aduan, permohonan, rayuan atau penghargaan, mengikut <strong>format surat rasmi Malaysia</strong>. Jika kontrak tidak menyatakannya, notis berhenti kerja di bawah Akta Kerja ialah <strong>4, 6 atau 8 minggu</strong> mengikut tempoh perkhidmatan.</p>
+  <p class="meta"><span>Peraturan disemak <time datetime="{{W_VERIFIED_ISO}}">{{W_VERIFIED}}</time></span><span>Butiran diproses, tidak disimpan</span><a href="/ai-letter-writer/" hreflang="en" lang="en">Read in English</a></p>
+
+  <div class="calc">
+    <form class="box" id="wForm" novalidate aria-labelledby="w-h" data-tool="letter" data-api="{{W_API}}" data-opts="type,lang,style" data-file="surat">
+      <h2 id="w-h">Surat anda</h2>
+      <div class="field-row">
+        <div class="field"><label for="type">Jenis surat</label><select class="input" id="type" name="type">{{W_TYPES}}</select></div>
+        <div class="field"><label for="lang">Bahasa</label><select class="input" id="lang" name="lang">{{W_WLANGS}}</select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="style">Gaya</label><select class="input" id="style" name="style">{{W_STYLES}}</select></div>
+        <div class="field"><label for="name">Nama anda</label><input class="input" id="name" name="name" maxlength="120" autocomplete="name" placeholder="Aisyah binti Ahmad"></div>
+      </div>
+      <label for="to">Kepada (nama, jawatan, organisasi)</label>
+      <input class="input" id="to" name="to" maxlength="200" placeholder="Pengurus Sumber Manusia, Syarikat Contoh Sdn Bhd">
+      <label for="details">Butiran: tarikh, sebab, perkara yang dipohon</label>
+      <textarea class="prose-in short" id="details" name="details" data-main maxlength="{{W_MAX}}" rows="5" placeholder="Contoh: Saya bekerja 3 tahun sebagai Eksekutif Akaun. Kontrak memerlukan notis 1 bulan. Hari terakhir 31 Disember 2026."></textarea>
+      <div class="count-row"><span>Ctrl + Enter untuk mula</span><span id="wCount">0 / {{W_LIMIT}}</span></div>
+      <div class="ideas" aria-label="Contoh">{{W_CHIPS}}</div>
+      <div class="tool-actions go"><button type="submit" class="btn" id="wGo">Tulis surat saya</button></div>
+      <p class="note" id="wStatus" aria-live="polite"></p>
+    </form>
+
+    <section class="box" id="wResult" aria-labelledby="w-result-h">
+      <h2 id="w-result-h">Surat <small id="wExample">(contoh: surat letak jawatan notis sebulan)</small></h2>
+      <div class="w-cards" id="wList">
+{{W_EXAMPLE}}
+      </div>
+      <div class="pc-actions w-tools"><button type="button" class="btn sm" id="wCopyAll">Salin semua</button><button type="button" class="btn ghost sm" id="wSave">Simpan .txt</button><button type="button" class="btn ghost sm" id="wPrint">Cetak</button></div>
+      <p class="sr-only" id="wLive" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="notice-h">Tempoh notis berhenti kerja di bawah Akta Kerja 1955</h2>
+  <p>Tempoh notis dalam kontrak anda terpakai. Jika kontrak tidak menetapkannya, seksyen 12(2) menetapkan minimum berikut, sama bagi majikan dan pekerja:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="notice-h">
+    <table class="data">
+      <thead><tr><th scope="col">Tempoh perkhidmatan</th><th scope="col">Notis minimum</th></tr></thead>
+      <tbody>
+{{W_NOTICE}}
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Surat berhenti kerja 24 jam:</strong> hanya sah jika kontrak membenarkan notis 24 jam (biasa semasa tempoh percubaan) atau anda membayar majikan gaji bagi tempoh notis sebagai ganti, seperti yang dibenarkan oleh seksyen 13(1). Semak kontrak dahulu, dan kira bayaran ganti notis dengan <a href="/kalkulator-faedah-penamatan/">kalkulator faedah penamatan dan notis</a>.</p>
+
+  <h2 id="formula">Cara ia berfungsi</h2>
+  <ol>
+    <li>Pilih jenis surat, bahasa dan gaya, kemudian taip butiran: nama, tarikh, sebab dan perkara yang dipohon.</li>
+    <li>Surat bahasa Melayu ditulis oleh <strong>SEA-LION</strong> dari AI Singapore, model yang dilatih untuk bahasa Asia Tenggara, dengan Cloudflare Workers AI sebagai pilihan seterusnya.</li>
+    <li>Jika kuota percuma harian habis, penyedia AI sandaran (Groq atau Google Gemini) menulisnya; setiap satu memproses teks di bawah terma masing-masing dan laman ini tidak menyimpan apa-apa.</li>
+    <li>AI mengikut format surat rasmi Malaysia dan panduan bahasa baku DBP, serta menulis <strong>[ruang kosong]</strong> untuk fakta yang tiada.</li>
+    <li>Semak surat, isi ruang dalam kurungan, kemudian salin, simpan atau cetak.</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="tips">Tip menulis surat rasmi yang berkesan</h2>
+  <ul>
+    <li><strong>Satu tujuan setiap surat:</strong> nyatakannya dalam tajuk (PERKARA: NOTIS LETAK JAWATAN, PERKARA: PERMOHONAN CUTI).</li>
+    <li><strong>Fakta tepat:</strong> tarikh, nombor rujukan atau pesanan dan jumlah wang memudahkan aduan dan rayuan diambil tindakan.</li>
+    <li><strong>Sopan dan ringkas:</strong> surat letak jawatan tidak perlu sebab; ucapkan terima kasih dan tawarkan serahan tugas.</li>
+    <li><strong>Simpan salinan</strong> dan minta pengesahan penerimaan bertulis, terutama untuk surat letak jawatan dan aduan.</li>
+    <li>Mahu membaiki draf sendiri? Gunakan <a href="/parafrasa-ayat/">alat parafrasa dan semak tatabahasa</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sumber</h2>
+  <ul>
+    <li><a href="https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20(Akta%20265).pdf" rel="noopener">Akta Kerja 1955 (Akta 265), JTKSM</a>: seksyen 12 dan 13</li>
+    <li><a href="https://pandahrms.com/?p=8553" rel="noopener">Panda HRMS: tempoh notis di bawah seksyen 12</a></li>
+    <li><a href="https://conventuslaw.com/report/malaysia-employment-amendment-of-first-schedule-order-2022/" rel="noopener">Perintah Kerja (Pindaan Jadual Pertama) 2022</a>: liputan Akta yang lebih luas</li>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/" rel="noopener">Model Cloudflare Workers AI</a> dan <a href="https://sea-lion.ai/" rel="noopener">SEA-LION AI Singapore</a></li>
+  </ul>
+  <div class="callout"><p><strong>Nota:</strong> Alat ini menulis surat; ia bukan nasihat undang-undang. Kontrak dan polisi syarikat diutamakan, dan peraturan berbeza bagi penjawat awam. Untuk pertikaian, hubungi Jabatan Tenaga Kerja (JTKSM) atau peguam. Sentiasa semak surat yang ditulis AI sebelum menghantarnya.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Soalan lazim</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Alat berkaitan</h2>
+  <div class="related">
+    <a href="/penjana-balasan-emel/">Penjana Balasan Emel dan WhatsApp<small>3 balasan sopan</small></a>
+    <a href="/penjana-resume-ai/">Penjana Resume dan Surat Iringan<small>Untuk memohon kerja</small></a>
+    <a href="/kalkulator-faedah-penamatan/">Kalkulator Faedah Penamatan<small>Bayaran ganti notis</small></a>
+  </div>
+</section>
