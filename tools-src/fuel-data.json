@@ -1,16 +1,7 @@
 {
- "fetchedAt": "2026-12-10T14:21:45.018Z",
+ "fetchedAt": "2026-12-17T05:43:41.411Z",
  "source": "https://api.data.gov.my/data-catalogue?id=fuelprice&filter=level@series_type",
  "history": [
-  {
-   "date": "2025-12-18",
-   "ron95_budi95": 1.99,
-   "ron95": 2.62,
-   "ron97": 3.24,
-   "diesel": 3.02,
-   "diesel_eastmsia": 2.15,
-   "diesel_budi": null
-  },
   {
    "date": "2025-12-25",
    "ron95_budi95": 1.99,
@@ -468,6 +459,15 @@
    "ron97": 3.75,
    "diesel": 4.37,
    "diesel_eastmsia": 4.37,
+   "diesel_budi": 2.1
+  },
+  {
+   "date": "2026-12-17",
+   "ron95_budi95": 1.99,
+   "ron95": 3.37,
+   "ron97": 3.7,
+   "diesel": 4.22,
+   "diesel_eastmsia": 4.22,
    "diesel_budi": 2.1
   }
  ]
