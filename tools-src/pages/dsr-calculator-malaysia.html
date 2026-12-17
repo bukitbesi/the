@@ -1,0 +1,198 @@
+<!--page
+{
+  "path": "/dsr-calculator-malaysia/",
+  "lang": "en",
+  "alternates": { "ms": "/kalkulator-dsr/" },
+  "title": "DSR Calculator Malaysia 2026: How Much Loan Can I Get?",
+  "description": "Free DSR calculator: your debt service ratio from net or gross pay, bank limits of 60% to 70%, and the largest home, car or personal loan you can get.",
+  "llms": "Debt service ratio (DSR) and loan eligibility calculator for Malaysia. DSR = total monthly loan repayments (bank and non-bank, including the new loan) ÷ net monthly income after tax (PCB), EPF and SOCSO × 100, as defined in Bank Negara Malaysia's responsible financing guidelines. Bank Negara does not set a DSR cap; each bank decides. PIDM says banks generally accept a DSR below 60% and advises keeping it at 30% to 40%; CIMB grades below 40% excellent, 40% to 60% good, 60% to 70% warning and above 70% critical. Gross salary is converted to net pay with the 2026 EPF, SOCSO, EIS and PCB rules (single, no extra reliefs): RM6,000 gross is about RM5,046.20 net. The largest new loan uses the reducing-balance instalment at typical terms: home loan 4.20% over 35 years, car loan 4.50% over 9 years, personal loan 10.85% over 5 years (the same instalment as 6% flat). Example: RM5,000 net income with RM1,150 of repayments is a 23% DSR; adding a RM400,000 home loan (RM1,819.40 a month) makes it 59.4%. With no other debts, RM5,000 net income allows RM3,000 a month at 60% DSR, about RM659,557 of home loan, or RM3,500 at 70%, about RM769,483. Credit cards count, but banks have no single formula. CCRIS is Bank Negara's 12-month record of loans and repayments, free on eCCRIS; CTOS is one of three approved credit reporting agencies.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "render": "dsr",
+  "scripts": ["/assets/js/dsr.js"],
+  "breadcrumb": [["Tools", "/"], ["Calculators", "/calculators/"], ["DSR Calculator", null]],
+  "about": ["Debt service ratio", "Loan eligibility", "Housing loan", "Personal financing"],
+  "app": {
+    "name": "DSR Calculator Malaysia",
+    "category": "FinanceApplication",
+    "features": ["Debt service ratio now and with a new loan", "Net or gross salary (EPF, SOCSO, EIS and PCB worked out)", "Home, car, personal, PTPTN, credit card and other repayments", "Largest home, car and personal loan at your DSR limit", "Bank DSR limits from 40% to 80%", "Works offline"]
+  },
+  "citations": [
+    ["Bank Negara Malaysia: Guidelines on Responsible Financing (affordability and DSR)", "https://www.bnm.gov.my/documents/20124/65409/factsheet_20120224_en.pdf"],
+    ["Bank Negara Malaysia: Measures to promote responsible financing practices", "https://www.bnm.gov.my/-/measures-to-promote-responsible-financing-practices"],
+    ["PIDM: What is debt service ratio", "https://www.pidm.gov.my/finlit/income-creation/what-is-debt-service-ratio"],
+    ["CIMB: Understanding DSR in Malaysia", "https://www.cimb.com.my/en/personal/life-goals/credit-and-debt/how-much-debt-is-too-much-understanding-dsr-debt-service-ratio-in-malaysia.html"],
+    ["Bank Negara Malaysia: CCRIS report", "https://www.bnm.gov.my/financial-consumers/ccris-report/"]
+  ],
+  "faq": [
+    { "q": "How do I calculate DSR in Malaysia?", "a": "DSR = total monthly loan repayments ÷ net monthly income × 100. Net income is your pay after tax (PCB), EPF and SOCSO. With {{D_EX_INCOME}} net income and {{D_EX_COMMIT}} of repayments, your DSR is {{D_EX_NOW}}. Banks add the new loan's instalment before they compare it with their limit." },
+    { "q": "What DSR do Malaysian banks accept?", "a": "Bank Negara sets no DSR cap; each bank decides. PIDM says banks generally accept a DSR below 60% and advises keeping it at 30% to 40%. CIMB calls 60% to 70% a warning zone, and some banks accept more for home loans or higher earners." },
+    { "q": "How much loan can I get with my salary?", "a": "On {{D_EX_INCOME}} net income with no other debts, a 60% DSR allows {{D_5K_60}} a month, enough for a home loan of about {{D_5K_60_LOAN}} at {{D_HOME_RATE}} over 35 years. At 70% it is {{D_5K_70}} a month, about {{D_5K_70_LOAN}}." },
+    { "q": "Is DSR calculated on gross or net salary?", "a": "Net. Bank Negara's guidelines tell banks to use income after statutory deductions for tax, EPF and SOCSO. A {{D_GROSS}} gross salary is about {{D_GROSS_NET}} net after {{D_GROSS_DED}} of EPF, SOCSO, EIS and PCB (single, no extra reliefs)." },
+    { "q": "Which debts count in DSR?", "a": "All loan repayments, from banks and non-banks: home and car loans, personal financing, PTPTN, credit cards, and instalment plans such as AEON Credit. Some banks also count buy now, pay later plans. Rent, bills and insurance are not part of DSR." },
+    { "q": "How do banks count credit cards in DSR?", "a": "There is no single formula. Some banks use the payment due, others a share of your outstanding balance or card limit, so a card you pay in full can still add to your DSR. Enter at least your minimum payment here." },
+    { "q": "What are CCRIS and CTOS?", "a": "CCRIS is Bank Negara's record of your loans and repayments over the past 12 months; you can view it free on eCCRIS. CTOS is one of three approved credit reporting agencies, with Credit Bureau Malaysia and Experian. They add credit scores and legal records and may charge a fee. Banks check these besides DSR." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">DSR Calculator</li></ol></nav>
+  <h1>DSR Calculator Malaysia 2026</h1>
+  <p class="answer">Your <strong>debt service ratio (DSR) = total monthly loan repayments ÷ net monthly income × 100</strong>. Most Malaysian banks look for a DSR <strong>below 60%</strong>, and some accept up to 70% or more. Enter your income and repayments to see your DSR and the largest home, car or personal loan you can take.</p>
+  <p class="meta"><span>Rules verified <time datetime="{{D_VERIFIED_ISO}}">{{D_VERIFIED}}</time></span><span>Runs in your browser; nothing is sent</span><a href="/kalkulator-dsr/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+
+  <div class="calc">
+    <form class="box" id="dsrForm" novalidate aria-labelledby="dsr-h">
+      <h2 id="dsr-h">Your income and loans</h2>
+      <div class="field-row">
+        <div class="field"><label for="basis">Income type</label><select class="input" id="basis" name="basis">{{D_BASIS_OPTIONS}}</select></div>
+        <div class="field"><label for="income">Monthly income</label><div class="input"><span aria-hidden="true">RM</span><input id="income" name="income" type="number" inputmode="decimal" min="0" step="100" value="{{D_INCOME}}"></div></div>
+      </div>
+      <p class="help">Gross salary is turned into take-home pay after EPF, SOCSO, EIS and PCB. Add your spouse's income if you apply jointly.</p>
+      <div class="field"><label for="other">Other regular income (net)</label><div class="input"><span aria-hidden="true">RM</span><input id="other" name="other" type="number" inputmode="decimal" min="0" step="50" value="0"></div><p class="help">Fixed allowances, rental or side income you can prove. Banks may count only part of it.</p></div>
+      <fieldset class="field">
+        <legend>Monthly repayments now</legend>
+        <div class="field-row">
+          <div class="field"><label for="home">Home loans</label><div class="input"><span aria-hidden="true">RM</span><input id="home" name="home" type="number" inputmode="decimal" min="0" step="50" value="0"></div></div>
+          <div class="field"><label for="car">Car loans</label><div class="input"><span aria-hidden="true">RM</span><input id="car" name="car" type="number" inputmode="decimal" min="0" step="50" value="{{D_CAR}}"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="personal">Personal loans</label><div class="input"><span aria-hidden="true">RM</span><input id="personal" name="personal" type="number" inputmode="decimal" min="0" step="50" value="0"></div></div>
+          <div class="field"><label for="ptptn">PTPTN or study loan</label><div class="input"><span aria-hidden="true">RM</span><input id="ptptn" name="ptptn" type="number" inputmode="decimal" min="0" step="10" value="{{D_PTPTN}}"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="card">Credit cards</label><div class="input"><span aria-hidden="true">RM</span><input id="card" name="card" type="number" inputmode="decimal" min="0" step="10" value="{{D_CARD}}"></div></div>
+          <div class="field"><label for="misc">Other instalments</label><div class="input"><span aria-hidden="true">RM</span><input id="misc" name="misc" type="number" inputmode="decimal" min="0" step="10" value="0"></div></div>
+        </div>
+        <p class="help">Credit cards: at least the minimum payment. Other: AEON Credit, cooperative or salary-deduction loans, buy now pay later.</p>
+      </fieldset>
+      <div class="field"><label for="limit">DSR limit to test</label><select class="input" id="limit" name="limit">{{D_LIMIT_OPTIONS}}</select><p class="help">Most banks look for under 60%; ask your bank for its own limit.</p></div>
+      <fieldset class="field">
+        <legend>New loan (optional)</legend>
+        <div class="field-row">
+          <div class="field"><label for="type">Loan type</label><select class="input" id="type" name="type">{{D_TYPE_OPTIONS}}</select></div>
+          <div class="field"><label for="amount">Loan amount</label><div class="input"><span aria-hidden="true">RM</span><input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="1000" value="{{D_AMOUNT}}"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rate">Interest rate (yearly)</label><div class="input"><input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="{{D_RATE}}"><span aria-hidden="true">%</span></div></div>
+          <div class="field"><label for="years">Tenure</label><div class="input"><input id="years" name="years" type="number" inputmode="numeric" min="1" max="35" step="1" value="{{D_YEARS}}"><span aria-hidden="true">years</span></div></div>
+        </div>
+        <p class="help">Reducing-balance rate (EIR). Leave the amount at 0 to see only the largest loan you qualify for.</p>
+      </fieldset>
+    </form>
+
+    <section class="box" aria-labelledby="dsr-result-h">
+      <h2 id="dsr-result-h">Your DSR</h2>
+      <div class="net">
+        <p>Debt service ratio</p>
+        <output id="dDsr" for="basis income other home car personal ptptn card misc limit type amount rate years">{{D_DSR}}</output>
+        <p id="dSub">{{D_SUB}}</p>
+      </div>
+      <p class="sr-only" id="dLive" aria-live="polite"></p>
+      <table class="rows">
+        <caption>Repayments and income</caption>
+        <tbody id="dLines">
+{{D_LINES}}
+        </tbody>
+      </table>
+      <table class="rows">
+        <caption id="dTypesCap">{{D_TYPES_CAP}}</caption>
+        <tbody id="dTypes">
+{{D_TYPES}}
+        </tbody>
+      </table>
+      <p class="note" id="dNote" hidden></p>
+      <div class="tool-actions"><button type="button" class="btn ghost sm" id="dsrPrint">Print or save as PDF</button></div>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="formula">How to calculate DSR</h2>
+  <p><code>DSR = total monthly loan repayments ÷ net monthly income × 100</code></p>
+  <ol>
+    <li><strong>Net income:</strong> your pay after tax (PCB), EPF and SOCSO, plus other regular income the bank accepts.</li>
+    <li><strong>Repayments:</strong> every monthly loan instalment, from banks and non-banks, including the loan you are applying for.</li>
+    <li><strong>Divide and compare:</strong> the bank compares your DSR with its own limit, then checks your CCRIS and CTOS record.</li>
+    <li><strong>Largest loan:</strong> the monthly room left under the limit, turned into a loan amount at the loan's rate and tenure.</li>
+  </ol>
+
+  <h2 id="example">Worked example</h2>
+  <p>Say you take home <strong>{{D_EX_INCOME}}</strong> a month and pay {{D_EX_CAR}} for a car loan, {{D_EX_PTPTN}} for PTPTN and {{D_EX_CARD}} on a credit card: <strong>{{D_EX_COMMIT}}</strong> in total, a DSR of <strong>{{D_EX_NOW}}</strong>.</p>
+  <ul>
+    <li>A {{D_EX_AMOUNT}} home loan at {{D_HOME_RATE}} over 35 years costs {{D_EX_PAY}} a month.</li>
+    <li>Your repayments rise to {{D_EX_AFTER}}, a DSR of <strong>{{D_EX_DSR}}</strong>, just under a 60% limit ({{D_EX_CAP}}) with {{D_EX_HEAD}} to spare.</li>
+    <li>The {{D_EX_ROOM}} of room you have at 60% supports at most a {{D_EX_MAXHOME}} home loan, a {{D_EX_MAXCAR}} car loan or a {{D_EX_MAXPL}} personal loan.</li>
+  </ul>
+
+  <h2 id="table-h">How much loan can you get by net income?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+    <table class="data">
+      <thead><tr><th scope="col">Net income</th><th scope="col">Repayments at 60%</th><th scope="col">Home loan at 60%</th><th scope="col">Repayments at 70%</th><th scope="col">Home loan at 70%</th></tr></thead>
+      <tbody>
+{{D_TABLE}}
+      </tbody>
+    </table>
+  </div>
+  <p>With no other debts, a home loan at {{D_HOME_RATE}} over 35 years. Every RM100 of existing repayments cuts the home loan by about {{D_PER100}} at these terms.</p>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="limits">What DSR do banks accept?</h2>
+  <p>Bank Negara Malaysia does not set a DSR limit. Its responsible financing guidelines require each bank to set a <strong>prudent DSR</strong> that leaves room for daily expenses, so limits differ from bank to bank.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="limits">
+    <table class="data">
+      <thead><tr><th scope="col">DSR</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Below 40%</th><td>Healthy. PIDM advises keeping your DSR at 30% to 40%.</td></tr>
+        <tr><th scope="row">40% to 60%</th><td>Within the limit most banks accept, which PIDM puts at below 60%.</td></tr>
+        <tr><th scope="row">60% to 70%</th><td>A warning zone in CIMB's guide; only some banks approve, often for home loans or higher earners.</td></tr>
+        <tr><th scope="row">Above 70%</th><td>Critical in CIMB's guide; most banks decline.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For context, Bank Negara reported that two-thirds of household loans approved in 2022 had a DSR below 60%, with a median of 43%.</p>
+
+  <h2 id="rules">Key points</h2>
+  <ul>
+    <li><strong>Net, not gross:</strong> banks divide by income after tax, EPF and SOCSO. Use the <a href="/salary-calculator-malaysia/">salary calculator</a> for the exact take-home pay.</li>
+    <li><strong>All debts count:</strong> bank and non-bank loans, PTPTN, credit cards and instalment plans, not rent or bills.</li>
+    <li><strong>Credit cards:</strong> banks have no single formula, and some count a share of your balance or limit.</li>
+    <li><strong>CCRIS and CTOS:</strong> CCRIS is Bank Negara's 12-month record of your loans and repayments, free on eCCRIS. CTOS, Credit Bureau Malaysia and Experian are the approved credit reporting agencies.</li>
+    <li><strong>Rates in this tool:</strong> reducing balance (EIR) for every loan type, as car hire purchase and personal financing move off flat rates under the 2026 and 2027 rules.</li>
+    <li>Check the instalment in detail with the <a href="/home-loan-calculator-malaysia/">home loan</a>, <a href="/car-loan-calculator-malaysia/">car loan</a> or <a href="/personal-loan-calculator-malaysia/">personal loan</a> calculator.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://www.bnm.gov.my/documents/20124/65409/factsheet_20120224_en.pdf" rel="noopener">Bank Negara Malaysia: Guidelines on Responsible Financing, affordability and DSR</a></li>
+    <li><a href="https://www.bnm.gov.my/-/measures-to-promote-responsible-financing-practices" rel="noopener">Bank Negara Malaysia: Measures to promote responsible financing practices (18 November 2011)</a></li>
+    <li><a href="https://www.freemalaysiatoday.com/category/nation/2018/06/19/up-to-banks-to-fix-borrowers-debt-service-ratio-says-bnm" rel="noopener">Free Malaysia Today: Up to banks to fix borrowers' DSR, says BNM (19 June 2018)</a></li>
+    <li><a href="https://www.pidm.gov.my/finlit/income-creation/what-is-debt-service-ratio" rel="noopener">PIDM: What is debt service ratio</a></li>
+    <li><a href="https://www.cimb.com.my/en/personal/life-goals/credit-and-debt/how-much-debt-is-too-much-understanding-dsr-debt-service-ratio-in-malaysia.html" rel="noopener">CIMB: How much debt is too much? Understanding DSR in Malaysia</a></li>
+    <li><a href="https://www.stashaway.my/r/debt-service-ratio-dsr-malaysia" rel="noopener">StashAway: DSR in Malaysia, credit card treatment</a></li>
+    <li><a href="https://www.malaymail.com/news/malaysia/2023/03/29/bnm-risk-of-default-low-but-25pc-of-household-borrowers-have-high-service-ratio/62125" rel="noopener">Malay Mail: Bank Negara Financial Stability Review figures on DSR (29 March 2023)</a></li>
+    <li><a href="https://www.bnm.gov.my/financial-consumers/ccris-report/" rel="noopener">Bank Negara Malaysia: CCRIS report and approved credit reporting agencies</a></li>
+  </ul>
+  <div class="callout"><p><strong>Disclaimer:</strong> This is an estimate, not a loan offer or financial advice. Each bank sets its own DSR limit, decides which income it counts and checks your credit record, so approval is never guaranteed.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Related tools</h2>
+  <div class="related">
+    <a href="/home-loan-calculator-malaysia/">Home Loan Calculator<small>Instalment, stamp duty and legal fees</small></a>
+    <a href="/car-loan-calculator-malaysia/">Car Loan Calculator<small>Hire purchase instalment</small></a>
+    <a href="/personal-loan-calculator-malaysia/">Personal Loan Calculator<small>Flat rate and EIR</small></a>
+    <a href="/salary-calculator-malaysia/">Malaysia Salary Calculator<small>Net pay for your DSR</small></a>
+    <a href="/lppsa-calculator/">LPPSA Calculator<small>Civil servants' housing loan</small></a>
+    <a href="/debt-consolidation-calculator-malaysia/">Debt Consolidation Calculator<small>Lower your monthly repayments</small></a>
+  </div>
+</section>
