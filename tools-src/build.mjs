@@ -2904,9 +2904,23 @@ const WRITER_LABELS = {
   tones: { polite: ['Polite', 'Sopan'], formal: ['Formal', 'Rasmi'], friendly: ['Friendly', 'Mesra'], firm: ['Firm', 'Tegas'] },
   channels: { email: ['Email', 'E-mel'], whatsapp: ['WhatsApp', 'WhatsApp'] },
   levels: { experienced: ['Experienced', 'Berpengalaman'], fresh: ['Fresh graduate', 'Graduan baharu'], change: ['Career change', 'Tukar kerjaya'] },
-  parts: { all: ['Summary + bullets + cover letter', 'Ringkasan + poin + surat iringan'], summary: ['Profile summary only', 'Ringkasan profil sahaja'], bullets: ['Experience bullets only', 'Poin pengalaman sahaja'], cover: ['Cover letter only', 'Surat iringan sahaja'] }
+  parts: { all: ['Summary + bullets + cover letter', 'Ringkasan + poin + surat iringan'], summary: ['Profile summary only', 'Ringkasan profil sahaja'], bullets: ['Experience bullets only', 'Poin pengalaman sahaja'], cover: ['Cover letter only', 'Surat iringan sahaja'] },
+  occasions: { raya: ['Hari Raya Aidilfitri', 'Hari Raya Aidilfitri'], ramadan: ['Ramadan', 'Salam Ramadan'], haji: ['Hari Raya Aidiladha', 'Hari Raya Aidiladha'], cny: ['Chinese New Year', 'Tahun Baru Cina'], deepavali: ['Deepavali', 'Deepavali'], christmas: ['Christmas', 'Krismas'], newyear: ['New Year', 'Tahun Baharu'], birthday: ['Birthday', 'Hari jadi'], wedding: ['Wedding', 'Perkahwinan'], newbaby: ['New baby', 'Kelahiran bayi'], graduation: ['Graduation', 'Konvokesyen'], getwell: ['Get well soon', 'Cepat sembuh'], condolence: ['Condolence (takziah)', 'Takziah'], retirement: ['Retirement', 'Persaraan'], farewell: ['Farewell', 'Perpisahan'] },
+  recipients: { friend: ['Friend', 'Kawan'], family: ['Family', 'Keluarga'], partner: ['Husband or wife', 'Suami atau isteri'], boss: ['Boss', 'Bos'], colleague: ['Colleagues', 'Rakan sekerja'], customer: ['Customers', 'Pelanggan'], group: ['WhatsApp group or followers', 'Kumpulan WhatsApp atau pengikut'] },
+  wtones: { warm: ['Warm', 'Mesra'], formal: ['Formal', 'Rasmi'], funny: ['Funny', 'Kelakar'], islamic: ['With a doa (Islamic)', 'Dengan doa (Islamik)'], pantun: ['Pantun', 'Pantun'] },
+  lengths: { short: ['Short (WhatsApp)', 'Pendek (WhatsApp)'], medium: ['Medium (card)', 'Sederhana (kad)'], long: ['Long (speech or post)', 'Panjang (ucapan atau hantaran)'] }
 };
 const WRITER_CHIPS = {
+  wish: {
+    en: [['Raya wishes for family', { occasion: 'raya', to: 'family', tone: 'warm', size: 'short' }],
+      ['CNY wishes from a shop', { occasion: 'cny', to: 'customer', tone: 'warm', size: 'short', from: 'Kedai Kek Ana' }],
+      ['Birthday for a friend', { occasion: 'birthday', to: 'friend', tone: 'funny', size: 'medium', name: 'Farah' }],
+      ['Condolence to a colleague', { occasion: 'condolence', to: 'colleague', tone: 'formal', size: 'medium' }]],
+    ms: [['Pantun raya', { occasion: 'raya', to: 'family', tone: 'pantun' }],
+      ['Ucapan raya untuk pelanggan', { occasion: 'raya', to: 'customer', tone: 'warm', size: 'short', from: 'Kedai Kek Ana' }],
+      ['Ucapan hari jadi kawan', { occasion: 'birthday', to: 'friend', tone: 'funny', size: 'medium', name: 'Farah' }],
+      ['Ucapan takziah', { occasion: 'condolence', to: 'colleague', tone: 'islamic', size: 'medium' }]]
+  },
   letter: {
     en: [['Resign, 1 month notice', { type: 'resign', details: 'I am an Account Executive and have worked here for 3 years. My contract requires 1 month notice. Last working day 31 December 2026. I will hand over my work to my team.' }],
       ['Emergency leave', { type: 'leave', details: 'Emergency leave for 2 days, 18 and 19 December 2026, because my mother is in hospital. My colleague Daniel will cover my tasks.' }],
@@ -2936,6 +2950,18 @@ const WRITER_CHIPS = {
 };
 // Worked examples shown before the visitor writes anything (written to the same rules the AI is given).
 const WRITER_EX = {
+  wish: {
+    ms: [['', 'Selamat Hari Raya Aidilfitri buat keluarga tersayang. Maaf Zahir dan Batin, semoga kita terus bersatu dan diberkati.'],
+      ['', 'Salam Aidilfitri! Terima kasih atas kasih sayang sepanjang tahun. Ampun dan maaf atas segala salah dan silap.'],
+      ['', 'Raya kali ini lebih bermakna bersama keluarga. Selamat Hari Raya, Maaf Zahir dan Batin.'],
+      ['', 'Semoga lemang dan rendang tahun ini semanis kenangan kita bersama. Selamat Hari Raya Aidilfitri!'],
+      ['', 'Di hari yang mulia ini, ampunkan segala khilaf. Selamat Hari Raya Aidilfitri, Maaf Zahir dan Batin.']],
+    en: [['', 'Selamat Hari Raya Aidilfitri to my dear family. Maaf Zahir dan Batin, and may we always stay close and blessed.'],
+      ['', 'Happy Hari Raya! Thank you for your love all year. Please forgive any wrongs I have done.'],
+      ['', 'Raya is always better with family. Selamat Hari Raya, Maaf Zahir dan Batin.'],
+      ['', 'May this year\'s lemang and rendang be as sweet as our time together. Selamat Hari Raya Aidilfitri!'],
+      ['', 'On this blessed day, I seek your forgiveness. Selamat Hari Raya Aidilfitri, Maaf Zahir dan Batin.']]
+  },
   letter: {
     ms: [['', 'Aisyah binti Ahmad\nNo. 12, Jalan Melati 3,\nTaman Melati, 53100 Kuala Lumpur.\n______________________________\n\nPengurus Sumber Manusia,\nSyarikat Contoh Sdn. Bhd.,\nJalan Ampang, 50450 Kuala Lumpur.\n\n1 Disember 2026\n\nTuan/Puan,\n\nPERKARA: NOTIS LETAK JAWATAN\n\nDengan hormatnya saya merujuk perkara di atas.\n\n2. Saya, Aisyah binti Ahmad, Eksekutif Akaun, dengan ini memberikan notis letak jawatan selama satu bulan seperti yang ditetapkan dalam kontrak perkhidmatan saya. Hari terakhir saya bekerja ialah 31 Disember 2026.\n\n3. Saya merakamkan ucapan terima kasih atas peluang dan bimbingan sepanjang tiga tahun saya berkhidmat. Saya akan menyerahkan semua tugas dan dokumen kepada pegawai yang dilantik sebelum tarikh tersebut.\n\nSekian, terima kasih.\n\nYang benar,\n\n(Tandatangan)\nAISYAH BINTI AHMAD\nNo. Pekerja: [Nombor pekerja]']],
     en: [['', 'Aisyah binti Ahmad\nNo. 12, Jalan Melati 3,\nTaman Melati, 53100 Kuala Lumpur.\n\n1 December 2026\n\nThe Human Resources Manager,\nContoh Sdn. Bhd.,\nJalan Ampang, 50450 Kuala Lumpur.\n\nDear Sir/Madam,\n\nRE: NOTICE OF RESIGNATION\n\nI am writing to give one month\'s notice of my resignation from my position as Account Executive, as required by my contract of employment. My last working day will be 31 December 2026.\n\nThank you for the opportunities and guidance over my three years with the company. I will hand over all my work and documents to the person appointed before that date.\n\nYours faithfully,\n\n(Signature)\nAISYAH BINTI AHMAD\nEmployee No.: [Employee number]']]
@@ -2958,12 +2984,13 @@ function writerMap(lang, page) {
   const L = lang === 'ms' ? 1 : 0, W = writerCore, tool = page.render, nf = new Intl.NumberFormat(L ? 'ms-MY' : 'en-MY');
   const sel = (map, d) => aiOpts(map, L, d);
   const chips = WRITER_CHIPS[tool][lang].map(([label, f]) => `<button type="button" data-fill="${attr(JSON.stringify(f))}">${esc(label)}</button>`).join('');
-  const ex = WRITER_EX[tool][lang].map(([t, x], i) => `<article class="pcard w-card">${t ? `<h3>${esc(t)}</h3>` : tool === 'reply' ? `<h3>${L ? 'Pilihan' : 'Option'} ${i + 1}</h3>` : ''}<p class="w-text">${esc(x)}</p><div class="pc-actions"><button type="button" class="btn ghost sm">${L ? 'Salin' : 'Copy'}</button></div></article>`).join('\n');
+  const ex = WRITER_EX[tool][lang].map(([t, x], i) => `<article class="pcard w-card">${t ? `<h3>${esc(t)}</h3>` : tool === 'reply' || tool === 'wish' ? `<h3>${L ? 'Pilihan' : 'Option'} ${i + 1}</h3>` : ''}<p class="w-text">${esc(x)}</p><div class="pc-actions"><button type="button" class="btn ghost sm">${L ? 'Salin' : 'Copy'}</button></div></article>`).join('\n');
   const yrs = L ? ['Kurang daripada 2 tahun', '2 hingga kurang daripada 5 tahun', '5 tahun atau lebih'] : ['Under 2 years', '2 to under 5 years', '5 years or more'];
   const notice = W.FACTS.notice.map((w, i) => `<tr><th scope="row">${yrs[i]}</th><td>${w} ${L ? 'minggu' : 'weeks'}</td></tr>`).join('\n');
   return { W_API: esc(site.visionApi || ''), W_LIMIT: nf.format(W.FACTS.details[tool]), W_MAX: W.FACTS.details[tool], W_CHIPS: chips, W_EXAMPLE: ex, W_NOTICE: notice,
     W_TYPES: sel(WRITER_LABELS.types, 'resign'), W_STYLES: sel(WRITER_LABELS.styles, 'formal'), W_WLANGS: sel(WRITER_LABELS.wlangs, lang), W_RLANGS: sel(WRITER_LABELS.rlangs, 'same'),
     W_GOALS: sel(WRITER_LABELS.goals, 'reply'), W_TONES: sel(WRITER_LABELS.tones, 'polite'), W_CHANNELS: sel(WRITER_LABELS.channels, 'whatsapp'), W_LEVELS: sel(WRITER_LABELS.levels, 'experienced'), W_PARTS: sel(WRITER_LABELS.parts, 'all'),
+    W_OCCASIONS: sel(WRITER_LABELS.occasions, 'raya'), W_RECIPIENTS: sel(WRITER_LABELS.recipients, 'family'), W_WTONES: sel(WRITER_LABELS.wtones, 'warm'), W_LENGTHS: sel(WRITER_LABELS.lengths, 'short'),
     W_LETTER_COUNT: Object.keys(W.LETTERS).length, W_VERIFIED: longDate(W.FACTS.verified, lang), W_VERIFIED_ISO: W.FACTS.verified };
 }
 
@@ -3155,7 +3182,7 @@ function pdfMap() {
     PDF_MODE_ROWS: P.MODES.map(m => `        <tr><th scope="row">${esc(m.label)}</th><td>${esc(m.result)}</td><td>${esc(m.text)}</td><td>${esc(m.note)}</td></tr>`).join('\n')
   };
 }
-const RENDERERS = { utm: utmMap, metacheck: metacheckMap, ghcdn: ghcdnMap, escape: escapeMap, table: tableMap, texthtml: texthtmlMap, textclean: textcleanMap, schema: schemaMap, privacy: privacyMap, wa: waMap, contrast: contrastMap, solat: solatMap, solatState: solatStateMap, case: caseMap, json: jsonMap, words: wordsMap, pdf: pdfMap, sticker: stickerMap, photo: photoMap, imgconv: imgconvMap, notepad: notepadMap, robots: robotsMap, exifEditor: exifEditorMap, exifRemover: exifRemoverMap, purge: purgeMap, html: htmlMap, js: jsMap, cgpaPercent: cgpaPercentMap, cgpa: cgpaMap, tax: taxMap, epf: epfMap, loan: loanMap, car: carMap, asb: asbMap, prorate: prorateMap, ot: otMap, land: landMap, personal: personalMap, rpgt: rpgtMap, bmi: bmiMap, zakat: zakatMap, gold: goldMap, goldprice: goldPriceMap, prompt: promptMap, img2prompt: imgMap, fuel: fuelMap, ncd: ncdMap, iddah: iddahMap, hijri: hijriMap, tnb: tnbMap, ptptn: ptptnMap, fidyah: fidyahMap, debt: debtMap, refi: refiMap, rentbuy: rentbuyMap, fd: fdMap, employer: employerMap, margin: marginMap, roas: roasMap, freelance: freelanceMap, workdays: workdaysMap, retire: retireMap, sspn: sspnMap, unittrust: unittrustMap, edu: eduMap, water: waterMap, qibla: qiblaMap, nestegg: nesteggMap, leave: leaveMap, termination: terminationMap, roadtax: roadtaxMap, sst: sstMap, bursa: bursaMap, tenancy: tenancyMap, eis: eisMap, maskahwin: maskahwinMap, haji: hajiMap, str: strMap, sspa: sspaMap, rahnu: rahnuMap, umur: umurMap, bersalin: bersalinMap, solar: solarMap, lesen: lesenMap, faraid: faraidMap, fx: fxMap, kalori: kaloriMap, kasut: kasutMap, saman: samanMap, taksiran: taksiranMap, ev: evMap, cartoon: cartoonMap, paraphrase: paraMap, summary: sumMap, caption: capMap, letter: writerMap, reply: writerMap, resume: writerMap, imagegen: genMap, track: trackMap, near: nearMap, css: cssMap };
+const RENDERERS = { utm: utmMap, metacheck: metacheckMap, ghcdn: ghcdnMap, escape: escapeMap, table: tableMap, texthtml: texthtmlMap, textclean: textcleanMap, schema: schemaMap, privacy: privacyMap, wa: waMap, contrast: contrastMap, solat: solatMap, solatState: solatStateMap, case: caseMap, json: jsonMap, words: wordsMap, pdf: pdfMap, sticker: stickerMap, photo: photoMap, imgconv: imgconvMap, notepad: notepadMap, robots: robotsMap, exifEditor: exifEditorMap, exifRemover: exifRemoverMap, purge: purgeMap, html: htmlMap, js: jsMap, cgpaPercent: cgpaPercentMap, cgpa: cgpaMap, tax: taxMap, epf: epfMap, loan: loanMap, car: carMap, asb: asbMap, prorate: prorateMap, ot: otMap, land: landMap, personal: personalMap, rpgt: rpgtMap, bmi: bmiMap, zakat: zakatMap, gold: goldMap, goldprice: goldPriceMap, prompt: promptMap, img2prompt: imgMap, fuel: fuelMap, ncd: ncdMap, iddah: iddahMap, hijri: hijriMap, tnb: tnbMap, ptptn: ptptnMap, fidyah: fidyahMap, debt: debtMap, refi: refiMap, rentbuy: rentbuyMap, fd: fdMap, employer: employerMap, margin: marginMap, roas: roasMap, freelance: freelanceMap, workdays: workdaysMap, retire: retireMap, sspn: sspnMap, unittrust: unittrustMap, edu: eduMap, water: waterMap, qibla: qiblaMap, nestegg: nesteggMap, leave: leaveMap, termination: terminationMap, roadtax: roadtaxMap, sst: sstMap, bursa: bursaMap, tenancy: tenancyMap, eis: eisMap, maskahwin: maskahwinMap, haji: hajiMap, str: strMap, sspa: sspaMap, rahnu: rahnuMap, umur: umurMap, bersalin: bersalinMap, solar: solarMap, lesen: lesenMap, faraid: faraidMap, fx: fxMap, kalori: kaloriMap, kasut: kasutMap, saman: samanMap, taksiran: taksiranMap, ev: evMap, cartoon: cartoonMap, paraphrase: paraMap, summary: sumMap, caption: capMap, letter: writerMap, reply: writerMap, resume: writerMap, wish: writerMap, imagegen: genMap, track: trackMap, near: nearMap, css: cssMap };
 const b13 = batch13({ require, esc, attr, longDate, b3 });
 Object.assign(RENDERERS, b13.renderers);
 const b14 = batch14({ require, esc, longDate, qrcode: qrVm.qrcode });

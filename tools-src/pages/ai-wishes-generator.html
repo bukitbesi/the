@@ -1,0 +1,137 @@
+<!--page
+{
+  "path": "/ai-wishes-generator/",
+  "lang": "en",
+  "cat": "ai",
+  "alternates": { "ms": "/penjana-ucapan/" },
+  "title": "AI Wishes Generator: Hari Raya, CNY, Birthday and Condolence",
+  "description": "Free AI wishes for Hari Raya, Chinese New Year, Deepavali, birthdays, weddings and condolences in English or Malay: 5 ready messages or a pantun.",
+  "llms": "Free AI wishes and greetings generator for Malaysia at tool.thebukitbesi.com. Choose one of 15 occasions (Hari Raya Aidilfitri, Ramadan, Hari Raya Aidiladha, Chinese New Year, Deepavali, Christmas, New Year, birthday, wedding, new baby, graduation, get well soon, condolence or takziah, retirement, farewell), who it is for (friend, family, husband or wife, boss, colleagues, customers, a WhatsApp group or followers), the tone (warm, formal, funny, with an Islamic doa, or pantun) and the length (short for WhatsApp, medium for a card, long for a speech or post), in English or Bahasa Melayu. Optional fields add the recipient's name, the sender (for example a shop name) and extra details. The AI writes 5 different wishes (3 for long messages or pantun), each with a copy button. Safeguards: condolence messages are never funny, an Islamic doa is never added to Chinese New Year, Deepavali or Christmas wishes, and the AI is told not to invent names or mention the zodiac year. Malay is written by SEA-LION, English by Cloudflare Workers AI, with Groq or Gemini as fallbacks; nothing is stored.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "render": "wish",
+  "scripts": ["/assets/js/writer.js"],
+  "breadcrumb": [["Tools", "/"], ["AI Tools", "/ai-tools/"], ["AI Wishes Generator", null]],
+  "about": ["Greeting messages", "Hari Raya wishes", "Chinese New Year wishes", "Condolence messages"],
+  "app": {
+    "name": "AI Wishes Generator",
+    "category": "LifestyleApplication",
+    "features": ["15 occasions including Hari Raya, CNY, Deepavali and Christmas", "5 ready messages per request", "Pantun option", "Warm, formal, funny or with an Islamic doa", "Short, medium or long", "English and Bahasa Melayu", "Respectful safeguards for condolences and other faiths", "Nothing stored"]
+  },
+  "citations": [
+    ["Cloudflare Workers AI: models", "https://developers.cloudflare.com/workers-ai/models/"],
+    ["AI Singapore: SEA-LION", "https://sea-lion.ai/"],
+    ["Dewan Bahasa dan Pustaka: PRPM (Malay dictionary)", "https://prpm.dbp.gov.my/"]
+  ],
+  "faq": [
+    { "q": "What do you write in a Hari Raya message?", "a": "Wish them 'Selamat Hari Raya Aidilfitri', ask forgiveness with 'Maaf Zahir dan Batin', and add a line about family, blessings or time together. Choose Hari Raya Aidilfitri, your recipient and a tone, and the tool writes 5 versions." },
+    { "q": "What does Maaf Zahir dan Batin mean?", "a": "It means 'forgive me, outwardly and inwardly': a request to be forgiven for wrongs done in action and in the heart. It is the traditional Hari Raya Aidilfitri greeting in Malaysia, usually written after 'Selamat Hari Raya'." },
+    { "q": "What should I write in a condolence message to a Muslim colleague?", "a": "Start with 'Salam takziah' or 'Innalillahi wa inna ilaihi raji'un', say you are sorry for their loss, and pray that the deceased is forgiven and the family is given patience. Keep it short and formal; this tool never makes condolence messages funny." },
+    { "q": "Can I write Chinese New Year or Deepavali wishes to customers?", "a": "Yes. Choose the festival and 'Customers', and put your shop name in 'From'. The wishes stay warm and respectful, and an Islamic doa is never added to another faith's festival." },
+    { "q": "Can it write a pantun?", "a": "Yes. Choose the Pantun tone to get 3 four-line pantun: two lines of imagery, then two lines carrying the wish. AI pantun often rhyme loosely, so read each one aloud and adjust a word if lines 1 and 3 or 2 and 4 do not rhyme." },
+    { "q": "Should wishes be in English or Malay?", "a": "Use the language the recipient uses with you. Many Malaysians mix both, so an English message with 'Selamat Hari Raya' or 'Maaf Zahir dan Batin' is common and polite." },
+    { "q": "Is what I type stored?", "a": "No. Your choices and any name or details are sent once to the AI provider (SEA-LION, Cloudflare Workers AI or a fallback) to write the wishes, and this site keeps nothing." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Tools</a></li><li><a href="/ai-tools/">AI Tools</a></li><li aria-current="page">AI Wishes Generator</li></ol></nav>
+  <h1>AI Wishes Generator</h1>
+  <p class="answer">Pick an occasion, who it's for and a tone, and get <strong>5 ready-to-send wishes</strong> in English or Bahasa Melayu for <strong>Hari Raya, Chinese New Year, Deepavali, Christmas, birthdays, weddings, condolences</strong> and 8 more occasions. Choose <strong>Pantun</strong> for traditional Malay verses, or add a doa for Muslim occasions.</p>
+  <p class="meta"><span>Updated <time datetime="{{W_VERIFIED_ISO}}">{{W_VERIFIED}}</time></span><span>Nothing stored</span><a href="/penjana-ucapan/" hreflang="ms" lang="ms">Baca dalam Bahasa Melayu</a></p>
+
+  <div class="calc">
+    <form class="box" id="wForm" novalidate aria-labelledby="w-h" data-tool="wish" data-free data-api="{{W_API}}" data-opts="occasion,to,tone,size,lang" data-file="wishes">
+      <h2 id="w-h">Your wish</h2>
+      <div class="field-row">
+        <div class="field"><label for="occasion">Occasion</label><select class="input" id="occasion" name="occasion">{{W_OCCASIONS}}</select></div>
+        <div class="field"><label for="to">For</label><select class="input" id="to" name="to">{{W_RECIPIENTS}}</select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="tone">Tone</label><select class="input" id="tone" name="tone">{{W_WTONES}}</select></div>
+        <div class="field"><label for="size">Length</label><select class="input" id="size" name="size">{{W_LENGTHS}}</select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="name">Recipient's name (optional)</label><input class="input" id="name" name="name" maxlength="80"></div>
+        <div class="field"><label for="from">From (optional)</label><input class="input" id="from" name="from" maxlength="80" placeholder="e.g. Kedai Kek Ana"></div>
+      </div>
+      <label for="details">Extra details (optional)</label>
+      <textarea class="prose-in short" id="details" name="details" data-main maxlength="{{W_MAX}}" rows="2" placeholder="e.g. first Raya as a married couple, turning 30, moving to Penang"></textarea>
+      <div class="count-row"><span>Ctrl + Enter to start</span><span id="wCount">0 / {{W_LIMIT}}</span></div>
+      <label for="lang">Language</label>
+      <select class="input" id="lang" name="lang">{{W_WLANGS}}</select>
+      <div class="ideas" aria-label="Examples">{{W_CHIPS}}</div>
+      <div class="tool-actions go"><button type="submit" class="btn" id="wGo">Write wishes</button></div>
+      <p class="note" id="wStatus" aria-live="polite"></p>
+    </form>
+
+    <section class="box" id="wResult" aria-labelledby="w-result-h">
+      <h2 id="w-result-h">Wishes <small id="wExample">(example: Hari Raya, family, short)</small></h2>
+      <div class="w-cards" id="wList">
+{{W_EXAMPLE}}
+      </div>
+      <div class="pc-actions w-tools"><button type="button" class="btn sm" id="wCopyAll">Copy all</button><button type="button" class="btn ghost sm" id="wSave">Save .txt</button><button type="button" class="btn ghost sm" id="wPrint">Print</button></div>
+      <p class="sr-only" id="wLive" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="greet-h">Traditional greetings by festival</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="greet-h">
+    <table class="data">
+      <thead><tr><th scope="col">Festival</th><th scope="col">Greeting</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hari Raya Aidilfitri</th><td>Selamat Hari Raya Aidilfitri, Maaf Zahir dan Batin</td><td>Happy Eid; forgive me outwardly and inwardly</td></tr>
+        <tr><th scope="row">Ramadan</th><td>Salam Ramadan / Selamat berpuasa</td><td>Ramadan greetings / have a good fast</td></tr>
+        <tr><th scope="row">Hari Raya Aidiladha</th><td>Salam Aidiladha</td><td>Eid al-Adha greetings</td></tr>
+        <tr><th scope="row">Chinese New Year</th><td>Gong Xi Fa Cai (Mandarin), Gong Hei Fatt Choy (Cantonese)</td><td>Wishing you prosperity</td></tr>
+        <tr><th scope="row">Deepavali</th><td>Happy Deepavali / Selamat Hari Deepavali</td><td>Festival of Lights greetings</td></tr>
+        <tr><th scope="row">Condolence (Muslim)</th><td>Salam takziah; Al-Fatihah</td><td>Condolences; a request to recite the opening chapter of the Quran for the deceased</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="formula">How it works</h2>
+  <ol>
+    <li>Choose the occasion, recipient, tone, length and language; add a name, sender or details if you like.</li>
+    <li>Malay is written by <strong>SEA-LION</strong> from AI Singapore, a model trained for Southeast Asian languages, or by Cloudflare Workers AI; English by Cloudflare Workers AI (<strong>Mistral Small 3.1</strong>). If the free daily quota runs out, Groq or Google Gemini answers instead; this site stores nothing.</li>
+    <li>Built-in safeguards: condolences are never funny, an Islamic doa is never added to another faith's festival, and the AI is told not to invent names or mention the zodiac year.</li>
+    <li>You get 5 wishes (3 for long messages or pantun), each with a copy button.</li>
+  </ol>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="tips">Tips</h2>
+  <ul>
+    <li><strong>Add one personal detail</strong>, such as "first Raya with the baby", so the wish doesn't read like a template.</li>
+    <li><strong>Businesses:</strong> put your shop name in "From" and choose "Customers" for festive broadcast messages and posts. The <a href="/caption-generator/">AI caption generator</a> adds hashtags for Instagram and TikTok.</li>
+    <li><strong>Pantun:</strong> read it aloud; AI pantun can rhyme loosely, so swap a word if needed.</li>
+    <li>Need to answer a message instead? Use the <a href="/ai-email-reply-generator/">AI email and WhatsApp reply generator</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://developers.cloudflare.com/workers-ai/models/" rel="noopener">Cloudflare Workers AI models</a></li>
+    <li><a href="https://sea-lion.ai/" rel="noopener">AI Singapore SEA-LION</a></li>
+    <li><a href="https://prpm.dbp.gov.my/" rel="noopener">Dewan Bahasa dan Pustaka, Pusat Rujukan Persuratan Melayu</a></li>
+  </ul>
+  <div class="callout"><p><strong>Note:</strong> Read each wish before sending, especially condolence messages and names. AI can get cultural details wrong; when unsure, a simple, sincere message is always appropriate.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Related tools</h2>
+  <div class="related">
+    <a href="/caption-generator/">AI Caption Generator<small>Captions and hashtags</small></a>
+    <a href="/ai-email-reply-generator/">AI Email and WhatsApp Reply<small>3 ready replies</small></a>
+    <a href="/ai-image-generator/">AI Image Generator<small>Make a festive card picture</small></a>
+  </div>
+</section>

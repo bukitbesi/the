@@ -23,7 +23,7 @@ const IMAGE_SIZES = { fast: 768, detail: 1024 };
 // A *_MODEL variable overrides the model without a code change when a provider retires one.
 const PROVIDERS = {
   groq: { url: 'https://api.groq.com/openai/v1/chat/completions', key: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b', reasoning: 'low' },
-  sealion: { url: 'https://api.sea-lion.ai/v1/chat/completions', key: 'SEALION_API_KEY', model: 'aisingapore/Qwen-SEA-LION-v4.5-27B-IT' },
+  sealion: { url: 'https://api.sea-lion.ai/v1/chat/completions', key: 'SEALION_API_KEY', model: 'aisingapore/Qwen-SEA-LION-v5-27B', extra: { chat_template_kwargs: { enable_thinking: false } } },
   gemini: { url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', key: 'GEMINI_API_KEY', model: 'gemini-flash-latest', vision: 'gemini-flash-latest', reasoning: 'low' },
   openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', key: 'OPENROUTER_API_KEY', model: 'google/gemma-4-31b-it:free', vision: 'nvidia/nemotron-3.5-super-vl:free' }
 };
@@ -99,6 +99,8 @@ async function callProvider(env, p, messages, { maxTokens, temperature, kind }) 
   const cfg = PROVIDERS[p], model = modelOf(env, p, kind);
   const body = { model, messages, max_tokens: maxTokens, temperature };
   if (cfg.reasoning) body.reasoning_effort = cfg.reasoning;
+  // SEA-LION v5 thinks by default and spends the token budget before answering, leaving the answer empty.
+  if (cfg.extra) Object.assign(body, cfg.extra);
   const res = await fetch(cfg.url, { method: 'POST', headers: { Authorization: `Bearer ${env[cfg.key]}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(25_000) });
   if (!res.ok) throw new Error(`${p} ${res.status}`);
   const text = textOf(await res.json()).trim();
@@ -120,10 +122,12 @@ async function runCf(env, model, input) {
 // Runs a chat request down a chain: any "before" providers, then Cloudflare models, then each backup provider with a
 // key. A spent Cloudflare allocation skips the rest of the Cloudflare models (they all share it).
 async function chain(env, { cf, order, messages, cfInput, maxTokens, temperature, kind, before = [] }) {
+  // skipped lists why each earlier provider failed (name and status only, never keys), so a silent fallback shows.
   let quota = false, last;
+  const skipped = [];
   const tryBackups = async list => {
     for (const p of list) {
-      try { return await callProvider(env, p, messages, { maxTokens, temperature, kind }); } catch (err) { last = err; }
+      try { return await callProvider(env, p, messages, { maxTokens, temperature, kind }); } catch (err) { last = err; skipped.push(String(err && err.name === 'TimeoutError' ? p + ' timeout' : err && err.message || p).slice(0, 60)); }
     }
     return null;
   };
@@ -133,14 +137,14 @@ async function chain(env, { cf, order, messages, cfInput, maxTokens, temperature
     if (quota) break;
     try {
       const text = textOf(await runCf(env, model, cfInput)).trim();
-      if (text) return { text, model };
+      if (text) return { text, model, skipped };
     } catch (err) {
       if (quotaError(err)) quota = true;
       last = err;
     }
   }
   const out = await tryBackups(order.filter(p => !before.includes(p)));
-  if (out) return out;
+  if (out) return Object.assign(out, { skipped });
   const e = new Error(quota ? 'quota' : String(last && last.message || 'empty'));
   e.quota = quota;
   throw e;
@@ -259,7 +263,7 @@ export default {
         const t = Math.min(1, Math.max(0, Number(body.temperature) || 0.4));
         const out = await runText(env, task, system, user, t, body.lang === 'ms' ? 'ms' : 'en');
         if (/^\s*\[refused\]\s*$/i.test(out.text)) return json({ ok: false, error: 'refused' }, 422, cors);
-        return json({ ok: true, text: out.text, model: out.model }, 200, cors);
+        return json({ ok: true, text: out.text, model: out.model, skipped: out.skipped && out.skipped.length ? out.skipped : undefined }, 200, cors);
       }
       if (kind === 'cartoon') {
         if (!CARTOON_STYLES[body.style]) return json({ ok: false, error: 'bad_request' }, 400, cors);

@@ -24,7 +24,7 @@
     parts.forEach(function (c, i) {
       var card = document.createElement('article'), p = document.createElement('p'), bar = document.createElement('div'), b = document.createElement('button');
       card.className = 'pcard w-card';
-      var title = c.title || (tool === 'reply' && parts.length > 1 ? T.option + (i + 1) : '');
+      var title = c.title || ((tool === 'reply' || tool === 'wish') && parts.length > 1 ? T.option + (i + 1) : '');
       if (title) { var h = document.createElement('h3'); h.textContent = title; card.appendChild(h); }
       p.className = 'w-text'; p.textContent = c.text;
       b.type = 'button'; b.className = 'btn ghost sm'; b.textContent = T.copy; K.copy(b, function () { return c.text; });
@@ -55,7 +55,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!main.value.trim()) { $('wStatus').textContent = A.errorText('empty', ms ? 'ms' : 'en'); main.focus(); return; }
+    if (!main.value.trim() && !form.hasAttribute('data-free')) { $('wStatus').textContent = A.errorText('empty', ms ? 'ms' : 'en'); main.focus(); return; }
     var body = W.build(tool, values());
     K.busy($('wGo'), true, T.working); $('wStatus').textContent = T.working; $('wResult').setAttribute('aria-busy', 'true');
     A.request(api, '/text', body, 60000).then(function (j) {

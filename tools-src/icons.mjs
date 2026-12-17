@@ -127,6 +127,7 @@ export const icons = {
   'caption-generator': rect(3, 3, 18, 18, 5) + circle(12, 11, 3.5) + p('M7 18h10M17 6.5h.01'),
   'ai-letter-writer': rect(3, 5, 18, 14) + p('m3 7 9 6 9-6') + '<path d="m19 1.5.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8Z" fill="currentColor"/>',
   'ai-email-reply-generator': chat + p('M10 7 7 10l3 3') + p('M7 10h6a3 3 0 0 1 3 3'),
+  'ai-wishes-generator': rect(3, 8, 18, 13) + p('M3 12h18M12 8v13') + p('M12 8C10 4 6 4 7 7s5 1 5 1 4 2 5-1-3-3-5 1'),
   'ai-cover-letter-generator': rect(4, 3, 16, 18) + circle(12, 8.5, 2.5) + p('M8 14c.8-1.5 2.2-2.2 4-2.2s3.2.7 4 2.2') + p('M8 17.5h8'),
   'free-privacy-policy-generator': file('PP') + p('m7 18 2 2 4-4'),
   'secure-link-generator': rect(5, 10, 14, 12) + p('M8 10V6a4 4 0 0 1 8 0v4M12 15v3'),
