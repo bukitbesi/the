@@ -21,7 +21,7 @@
     band: { healthy: 'Sihat: bawah 40%', ok: 'Dalam had kebanyakan bank (40% hingga 60%)', stretch: 'Sesetengah bank sahaja (60% hingga 70%)', high: 'Melebihi had kebanyakan bank (lebih 70%)' },
     type: { home: 'Pinjaman rumah', car: 'Pinjaman kereta', personal: 'Pinjaman peribadi' },
     years: 'tahun', limit: 'had',
-    income: 'Pendapatan bersih dikira', gross: function (r) { return 'Gaji kasar ' + rm0(r.gross) + ' tolak KWSP, PERKESO, SIP dan PCB ' + money(r.deductions); },
+    income: 'Pendapatan bersih dikira', gross: function (r) { return 'Gaji kasar ' + rm0(r.gross) + ' tolak KWSP, PERKESO, SIP' + (r.lindung ? ', LINDUNG' : '') + ' dan PCB ' + money(r.deductions); },
     now: 'Bayaran balik sedia ada', dsrNow: 'DSR sekarang', newPay: 'Ansuran pinjaman baharu', after: 'Jumlah bayaran balik',
     dsrAfter: 'DSR dengan pinjaman baharu', cap: function (l) { return 'Bayaran maksimum pada ' + l; },
     room: function (l) { return 'Baki ruang di bawah ' + l; }, over: function (l) { return 'Melebihi ' + l + ' sebanyak'; },
@@ -35,7 +35,7 @@
     band: { healthy: 'Healthy: under 40%', ok: "Within most banks' limit (40% to 60%)", stretch: 'Some banks only (60% to 70%)', high: "Above most banks' limits (over 70%)" },
     type: { home: 'Home loan', car: 'Car loan', personal: 'Personal loan' },
     years: 'years', limit: 'limit',
-    income: 'Net income used', gross: function (r) { return 'Gross ' + rm0(r.gross) + ' less EPF, SOCSO, EIS and PCB of ' + money(r.deductions); },
+    income: 'Net income used', gross: function (r) { return 'Gross ' + rm0(r.gross) + ' less EPF, SOCSO, EIS' + (r.lindung ? ', LINDUNG' : '') + ' and PCB of ' + money(r.deductions); },
     now: 'Current repayments', dsrNow: 'DSR now', newPay: 'New loan instalment', after: 'Total repayments',
     dsrAfter: 'DSR with the new loan', cap: function (l) { return 'Repayments allowed at ' + l; },
     room: function (l) { return 'Room left under ' + l; }, over: function (l) { return 'Over ' + l + ' by'; },
@@ -55,6 +55,7 @@
       var def = el.tagName === 'SELECT' ? (el.querySelector('option[selected]') || el.options[0] || {}).value : el.defaultValue;
       if (el.value !== def) parts.push(n + '=' + encodeURIComponent(el.value));
     });
+    if (!f('lindung').checked) parts.push('lindung=0');
     history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname);
   }
 
@@ -79,6 +80,8 @@
   function render(writeHash) {
     var input = {};
     FIELDS.forEach(function (n) { input[n] = f(n).value; });
+    input.lindung = f('lindung').checked;
+    $('dLindung').hidden = input.basis !== 'gross';
     var r = X.calculate(input), lim = pc(r.limit);
     $('dDsr').textContent = pc(r.dsr);
     $('dSub').textContent = r.band ? T.band[r.band] + ' · ' + T.limit + ' ' + lim : T.noIncome;
@@ -118,6 +121,7 @@
     location.hash.slice(1).split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) kv[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
     if (kv.type && X.FACTS.loans[kv.type]) { f('type').value = kv.type; applyType(); }
     FIELDS.forEach(function (k) { if (k !== 'type' && k in kv && f(k)) f(k).value = kv[k]; });
+    if (kv.lindung === '0') f('lindung').checked = false;
     render(false);
   }
 })();

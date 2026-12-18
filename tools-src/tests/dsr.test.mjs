@@ -48,6 +48,16 @@ test('Gross pay is converted to net before dividing', () => {
   assert.equal(r.dsrNow, Math.round(500 / 5046.2 * 1000) / 10);
 });
 
+test('LINDUNG 24 Jam opt-out raises net pay in gross mode', () => {
+  const on = D.calculate({ basis: 'gross', income: 6000 });
+  const off = D.calculate({ basis: 'gross', income: 6000, lindung: false });
+  assert.equal(on.lindung, 44.65);
+  assert.equal(off.lindung, 0);
+  assert.equal(off.net, 5090.85);
+  assert.equal(D.calculate({ basis: 'gross', income: 6000, lindung: '0' }).net, 5090.85);
+  assert.equal(D.calculate({ basis: 'net', income: 5000, lindung: false }).net, 5000);
+});
+
 test('Band edges', () => {
   assert.equal(D.band(39.9), 'healthy');
   assert.equal(D.band(40), 'ok');

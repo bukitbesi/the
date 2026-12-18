@@ -1,7 +1,7 @@
 /* Debt service ratio (DSR) and loan eligibility for Malaysia. DSR = all monthly repayments (bank and non-bank, including
    the new loan) ÷ net income after tax, EPF and SOCSO, the definition in Bank Negara's responsible financing guidelines.
    Bank Negara sets no DSR cap: each bank decides. PIDM says banks generally accept below 60% and advises 30% to 40%;
-   CIMB grades below 40% excellent, 40–60% good, 60–70% warning and above 70% critical. Gross salary is turned into net
+   CIMB grades below 40% excellent, 40–60% good, 60–70% warning and above 70% critical. Gross salary (with LINDUNG 24 Jam unless opted out) is turned into net
    pay with the salary core. New loans use the reducing-balance (EIR) instalment: home loans as banks quote them, hire
    purchase under the 2026 amendment and personal financing under Bank Negara's ban on flat rates from 1 January 2027.
    Default rates and tenures come from the home, car and personal loan cores. Verified 17 December 2026. */
@@ -59,7 +59,9 @@
     input = input || {};
     var basis = input.basis === 'gross' ? 'gross' : 'net';
     var pay = num(input.income), pay2 = num(input.other);
-    var salary = basis === 'gross' && pay > 0 ? S.calculate({ salary: pay }) : null;
+    // LINDUNG 24 Jam is on by default, as in the salary calculator; members who opted out untick it.
+    var lindung = input.lindung !== false && input.lindung !== '0' && input.lindung !== 0;
+    var salary = basis === 'gross' && pay > 0 ? S.calculate({ salary: pay, lindung: lindung }) : null;
     var net = salary ? salary.net : pay;
     var income = cents(net + pay2);
     var lines = {};
@@ -82,6 +84,7 @@
     });
     return {
       basis: basis, gross: salary ? salary.input.salary : null, deductions: salary ? salary.deductions : null,
+      lindung: salary ? salary.perkeso.lindung : null,
       net: cents(net), other: cents(pay2), income: income,
       lines: lines, commitments: commitments,
       dsrNow: dsrNow, bandNow: band(dsrNow),
