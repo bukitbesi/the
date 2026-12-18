@@ -1,0 +1,199 @@
+<!--page
+{
+  "path": "/kalkulator-dsr/",
+  "lang": "ms",
+  "alternates": { "en": "/dsr-calculator-malaysia/" },
+  "title": "Kalkulator DSR 2026: Cara Kira DSR dan Kelayakan Pinjaman",
+  "description": "Kalkulator DSR percuma: kira nisbah khidmat hutang daripada gaji bersih atau kasar, had bank 60% hingga 70%, dan had pinjaman rumah, kereta atau peribadi.",
+  "llms": "Kalkulator nisbah khidmat hutang (DSR) dan kelayakan pinjaman untuk Malaysia. DSR = jumlah bayaran balik pinjaman bulanan (bank dan bukan bank, termasuk pinjaman baharu) ÷ pendapatan bersih bulanan selepas cukai (PCB), KWSP dan PERKESO × 100, seperti dalam garis panduan pembiayaan bertanggungjawab Bank Negara Malaysia. Bank Negara tidak menetapkan had DSR; setiap bank membuat keputusan sendiri. PIDM menyatakan bank biasanya menerima DSR bawah 60% dan menasihatkan DSR dikekalkan antara 30% hingga 40%; CIMB menggredkan bawah 40% cemerlang, 40% hingga 60% baik, 60% hingga 70% amaran dan melebihi 70% kritikal. Gaji kasar ditukar kepada gaji bersih dengan peraturan KWSP, PERKESO, SIP, LINDUNG 24 Jam dan PCB 2026 (bujang, tiada pelepasan tambahan; LINDUNG boleh dimatikan bagi ahli yang telah menarik diri): RM6,000 kasar lebih kurang RM5,046.20 bersih, atau RM5,090.85 tanpa LINDUNG. Pinjaman baharu maksimum menggunakan ansuran baki berkurangan pada terma biasa: pinjaman rumah 4.20% selama 35 tahun, pinjaman kereta 4.50% selama 9 tahun, pinjaman peribadi 10.85% selama 5 tahun (ansuran sama dengan 6% kadar rata). Contoh: pendapatan bersih RM5,000 dengan bayaran balik RM1,150 memberi DSR 23%; pinjaman rumah RM400,000 (RM1,819.40 sebulan) menjadikannya 59.4%. Tanpa hutang lain, pendapatan bersih RM5,000 membenarkan RM3,000 sebulan pada DSR 60%, kira-kira RM659,557 pinjaman rumah, atau RM3,500 pada 70%, kira-kira RM769,483. Kad kredit dikira, tetapi tiada satu formula untuk semua bank. CCRIS ialah rekod 12 bulan pinjaman dan bayaran balik oleh Bank Negara, percuma melalui eCCRIS; CTOS ialah satu daripada tiga agensi pelaporan kredit yang diluluskan.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "render": "dsr",
+  "scripts": ["/assets/js/dsr.js"],
+  "breadcrumb": [["Alat", "/"], ["Kalkulator", "/calculators/"], ["Kalkulator DSR", null]],
+  "about": ["Nisbah khidmat hutang", "Kelayakan pinjaman", "Pinjaman perumahan", "Pembiayaan peribadi"],
+  "app": {
+    "name": "Kalkulator DSR",
+    "category": "FinanceApplication",
+    "features": ["DSR sekarang dan dengan pinjaman baharu", "Gaji bersih atau kasar (KWSP, PERKESO, SIP, LINDUNG dan PCB)", "Bayaran rumah, kereta, peribadi, PTPTN, kad kredit dan lain-lain", "Pinjaman rumah, kereta dan peribadi maksimum pada had DSR anda", "Had DSR bank dari 40% hingga 80%", "Berfungsi luar talian"]
+  },
+  "citations": [
+    ["Bank Negara Malaysia: Garis Panduan Pembiayaan Bertanggungjawab (kemampuan dan DSR)", "https://www.bnm.gov.my/documents/20124/65409/factsheet_20120224_en.pdf"],
+    ["Bank Negara Malaysia: Langkah-langkah untuk menggalakkan amalan pembiayaan yang bertanggungjawab", "https://www.bnm.gov.my/-/langkah-langkah-untuk-menggalakkan-amalan-pembiayaan-yang-bertanggungjawab"],
+    ["PIDM: Apakah nisbah khidmat hutang", "https://www.pidm.gov.my/my/general/info-corner/insights/article/what-is-debt-service-ratio"],
+    ["CIMB: Understanding DSR in Malaysia", "https://www.cimb.com.my/en/personal/life-goals/credit-and-debt/how-much-debt-is-too-much-understanding-dsr-debt-service-ratio-in-malaysia.html"],
+    ["Bank Negara Malaysia: Laporan CCRIS", "https://www.bnm.gov.my/financial-consumers/ccris-report/"]
+  ],
+  "faq": [
+    { "q": "Bagaimana cara kira DSR?", "a": "DSR = jumlah bayaran balik pinjaman bulanan ÷ pendapatan bersih bulanan × 100. Pendapatan bersih ialah gaji selepas cukai (PCB), KWSP dan PERKESO. Dengan pendapatan bersih {{D_EX_INCOME}} dan bayaran balik {{D_EX_COMMIT}}, DSR anda {{D_EX_NOW}}. Bank menambah ansuran pinjaman baharu sebelum membandingkannya dengan had mereka." },
+    { "q": "Berapa had DSR yang diterima bank di Malaysia?", "a": "Bank Negara tidak menetapkan had DSR; setiap bank membuat keputusan sendiri. PIDM menyatakan bank biasanya menerima DSR bawah 60% dan menasihatkan DSR dikekalkan antara 30% hingga 40%. CIMB menganggap 60% hingga 70% sebagai zon amaran, dan sesetengah bank menerima lebih tinggi bagi pinjaman rumah atau berpendapatan tinggi." },
+    { "q": "Berapa pinjaman yang saya layak dengan gaji saya?", "a": "Dengan pendapatan bersih {{D_EX_INCOME}} tanpa hutang lain, DSR 60% membenarkan {{D_5K_60}} sebulan, cukup untuk pinjaman rumah kira-kira {{D_5K_60_LOAN}} pada {{D_HOME_RATE}} selama 35 tahun. Pada 70% ia {{D_5K_70}} sebulan, kira-kira {{D_5K_70_LOAN}}." },
+    { "q": "DSR dikira guna gaji kasar atau gaji bersih?", "a": "Gaji bersih. Garis panduan Bank Negara meminta bank menggunakan pendapatan selepas potongan berkanun bagi cukai, KWSP dan PERKESO. Gaji kasar {{D_GROSS}} lebih kurang {{D_GROSS_NET}} bersih selepas potongan KWSP, PERKESO, SIP, LINDUNG 24 Jam dan PCB sebanyak {{D_GROSS_DED}} (bujang, tiada pelepasan tambahan). Nyahtanda LINDUNG dalam kalkulator jika anda telah menarik diri." },
+    { "q": "Hutang apa yang dikira dalam DSR?", "a": "Semua bayaran balik pinjaman, daripada bank dan bukan bank: pinjaman rumah dan kereta, pembiayaan peribadi, PTPTN, kad kredit dan pelan ansuran seperti AEON Credit. Sesetengah bank turut mengira pelan beli sekarang bayar kemudian (BNPL). Sewa, bil dan insurans bukan sebahagian DSR." },
+    { "q": "Bagaimana bank mengira kad kredit dalam DSR?", "a": "Tiada satu formula. Sesetengah bank menggunakan bayaran yang perlu dibuat, yang lain sebahagian daripada baki tertunggak atau had kad, jadi kad yang dibayar penuh pun boleh menambah DSR. Masukkan sekurang-kurangnya bayaran minimum di sini." },
+    { "q": "Apakah CCRIS dan CTOS?", "a": "CCRIS ialah rekod Bank Negara bagi pinjaman dan bayaran balik anda sepanjang 12 bulan lepas; anda boleh melihatnya secara percuma di eCCRIS. CTOS ialah satu daripada tiga agensi pelaporan kredit yang diluluskan, bersama Credit Bureau Malaysia dan Experian. Agensi ini menambah skor kredit dan rekod undang-undang dan mungkin mengenakan bayaran. Bank menyemaknya selain DSR." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/calculators/">Kalkulator</a></li><li aria-current="page">Kalkulator DSR</li></ol></nav>
+  <h1>Kalkulator DSR 2026</h1>
+  <p class="answer"><strong>Nisbah khidmat hutang (DSR) = jumlah bayaran balik pinjaman bulanan ÷ pendapatan bersih bulanan × 100</strong>. Kebanyakan bank di Malaysia mahukan DSR <strong>bawah 60%</strong>, dan sesetengahnya menerima sehingga 70% atau lebih. Masukkan pendapatan dan bayaran balik anda untuk melihat DSR dan pinjaman rumah, kereta atau peribadi maksimum yang boleh anda ambil.</p>
+  <p class="meta"><span>Peraturan disemak <time datetime="{{D_VERIFIED_ISO}}">{{D_VERIFIED}}</time></span><span>Dikira dalam pelayar; tiada data dihantar</span><a href="/dsr-calculator-malaysia/" hreflang="en" lang="en">Read in English</a></p>
+
+  <div class="calc">
+    <form class="box" id="dsrForm" novalidate aria-labelledby="dsr-h">
+      <h2 id="dsr-h">Pendapatan dan pinjaman anda</h2>
+      <div class="field-row">
+        <div class="field"><label for="basis">Jenis pendapatan</label><select class="input" id="basis" name="basis">{{D_BASIS_OPTIONS}}</select></div>
+        <div class="field"><label for="income">Pendapatan bulanan</label><div class="input"><span aria-hidden="true">RM</span><input id="income" name="income" type="number" inputmode="decimal" min="0" step="100" value="{{D_INCOME}}"></div></div>
+      </div>
+      <p class="help">Gaji kasar ditukar kepada gaji bersih selepas KWSP, PERKESO, SIP, LINDUNG 24 Jam dan PCB. Tambah pendapatan pasangan jika memohon bersama.</p>
+      <div class="field" id="dLindung" hidden><label class="check"><input type="checkbox" id="lindung" name="lindung" checked> <span>Termasuk LINDUNG 24 Jam (0.75%, mulai 1 Jun 2026). Nyahtanda jika anda telah menarik diri.</span></label></div>
+      <div class="field"><label for="other">Pendapatan tetap lain (bersih)</label><div class="input"><span aria-hidden="true">RM</span><input id="other" name="other" type="number" inputmode="decimal" min="0" step="50" value="0"></div><p class="help">Elaun tetap, sewa atau pendapatan sampingan yang boleh dibuktikan. Bank mungkin mengira sebahagian sahaja.</p></div>
+      <fieldset class="field">
+        <legend>Bayaran balik bulanan sekarang</legend>
+        <div class="field-row">
+          <div class="field"><label for="home">Pinjaman rumah</label><div class="input"><span aria-hidden="true">RM</span><input id="home" name="home" type="number" inputmode="decimal" min="0" step="50" value="0"></div></div>
+          <div class="field"><label for="car">Pinjaman kereta</label><div class="input"><span aria-hidden="true">RM</span><input id="car" name="car" type="number" inputmode="decimal" min="0" step="50" value="{{D_CAR}}"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="personal">Pinjaman peribadi</label><div class="input"><span aria-hidden="true">RM</span><input id="personal" name="personal" type="number" inputmode="decimal" min="0" step="50" value="0"></div></div>
+          <div class="field"><label for="ptptn">PTPTN atau pinjaman pelajaran</label><div class="input"><span aria-hidden="true">RM</span><input id="ptptn" name="ptptn" type="number" inputmode="decimal" min="0" step="10" value="{{D_PTPTN}}"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="card">Kad kredit</label><div class="input"><span aria-hidden="true">RM</span><input id="card" name="card" type="number" inputmode="decimal" min="0" step="10" value="{{D_CARD}}"></div></div>
+          <div class="field"><label for="misc">Ansuran lain</label><div class="input"><span aria-hidden="true">RM</span><input id="misc" name="misc" type="number" inputmode="decimal" min="0" step="10" value="0"></div></div>
+        </div>
+        <p class="help">Kad kredit: sekurang-kurangnya bayaran minimum. Lain-lain: AEON Credit, pinjaman koperasi atau potongan gaji, BNPL.</p>
+      </fieldset>
+      <div class="field"><label for="limit">Had DSR untuk diuji</label><select class="input" id="limit" name="limit">{{D_LIMIT_OPTIONS}}</select><p class="help">Kebanyakan bank mahukan bawah 60%; tanya bank anda tentang had mereka.</p></div>
+      <fieldset class="field">
+        <legend>Pinjaman baharu (pilihan)</legend>
+        <div class="field-row">
+          <div class="field"><label for="type">Jenis pinjaman</label><select class="input" id="type" name="type">{{D_TYPE_OPTIONS}}</select></div>
+          <div class="field"><label for="amount">Jumlah pinjaman</label><div class="input"><span aria-hidden="true">RM</span><input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="1000" value="{{D_AMOUNT}}"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rate">Kadar faedah (setahun)</label><div class="input"><input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="{{D_RATE}}"><span aria-hidden="true">%</span></div></div>
+          <div class="field"><label for="years">Tempoh</label><div class="input"><input id="years" name="years" type="number" inputmode="numeric" min="1" max="35" step="1" value="{{D_YEARS}}"><span aria-hidden="true">tahun</span></div></div>
+        </div>
+        <p class="help">Kadar baki berkurangan (EIR). Biarkan jumlah 0 untuk melihat pinjaman maksimum yang layak sahaja.</p>
+      </fieldset>
+    </form>
+
+    <section class="box" aria-labelledby="dsr-result-h">
+      <h2 id="dsr-result-h">DSR anda</h2>
+      <div class="net">
+        <p>Nisbah khidmat hutang</p>
+        <output id="dDsr" for="basis income other home car personal ptptn card misc limit type amount rate years">{{D_DSR}}</output>
+        <p id="dSub">{{D_SUB}}</p>
+      </div>
+      <p class="sr-only" id="dLive" aria-live="polite"></p>
+      <table class="rows">
+        <caption>Bayaran balik dan pendapatan</caption>
+        <tbody id="dLines">
+{{D_LINES}}
+        </tbody>
+      </table>
+      <table class="rows">
+        <caption id="dTypesCap">{{D_TYPES_CAP}}</caption>
+        <tbody id="dTypes">
+{{D_TYPES}}
+        </tbody>
+      </table>
+      <p class="note" id="dNote" hidden></p>
+      <div class="tool-actions"><button type="button" class="btn ghost sm" id="dsrPrint">Cetak atau simpan PDF</button></div>
+    </section>
+  </div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="formula">Cara kira DSR</h2>
+  <p><code>DSR = jumlah bayaran balik pinjaman bulanan ÷ pendapatan bersih bulanan × 100</code></p>
+  <ol>
+    <li><strong>Pendapatan bersih:</strong> gaji selepas cukai (PCB), KWSP dan PERKESO, campur pendapatan tetap lain yang diterima bank.</li>
+    <li><strong>Bayaran balik:</strong> setiap ansuran pinjaman bulanan, daripada bank dan bukan bank, termasuk pinjaman yang sedang dipohon.</li>
+    <li><strong>Bahagi dan banding:</strong> bank membandingkan DSR anda dengan had mereka sendiri, kemudian menyemak rekod CCRIS dan CTOS anda.</li>
+    <li><strong>Pinjaman maksimum:</strong> baki ruang bulanan di bawah had, ditukar kepada jumlah pinjaman mengikut kadar dan tempoh pinjaman.</li>
+  </ol>
+
+  <h2 id="example">Contoh pengiraan</h2>
+  <p>Katakan gaji bersih anda <strong>{{D_EX_INCOME}}</strong> sebulan dan anda membayar {{D_EX_CAR}} untuk pinjaman kereta, {{D_EX_PTPTN}} untuk PTPTN dan {{D_EX_CARD}} untuk kad kredit: <strong>{{D_EX_COMMIT}}</strong> semuanya, iaitu DSR <strong>{{D_EX_NOW}}</strong>.</p>
+  <ul>
+    <li>Pinjaman rumah {{D_EX_AMOUNT}} pada {{D_HOME_RATE}} selama 35 tahun berharga {{D_EX_PAY}} sebulan.</li>
+    <li>Bayaran balik anda naik kepada {{D_EX_AFTER}}, iaitu DSR <strong>{{D_EX_DSR}}</strong>, sedikit di bawah had 60% ({{D_EX_CAP}}) dengan baki {{D_EX_HEAD}}.</li>
+    <li>Ruang {{D_EX_ROOM}} yang anda ada pada 60% cukup untuk pinjaman rumah maksimum {{D_EX_MAXHOME}}, pinjaman kereta {{D_EX_MAXCAR}} atau pinjaman peribadi {{D_EX_MAXPL}}.</li>
+  </ul>
+
+  <h2 id="table-h">Berapa pinjaman yang layak ikut gaji bersih?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+    <table class="data">
+      <thead><tr><th scope="col">Gaji bersih</th><th scope="col">Bayaran pada 60%</th><th scope="col">Pinjaman rumah pada 60%</th><th scope="col">Bayaran pada 70%</th><th scope="col">Pinjaman rumah pada 70%</th></tr></thead>
+      <tbody>
+{{D_TABLE}}
+      </tbody>
+    </table>
+  </div>
+  <p>Tanpa hutang lain, pinjaman rumah pada {{D_HOME_RATE}} selama 35 tahun. Setiap RM100 bayaran balik sedia ada mengurangkan pinjaman rumah kira-kira {{D_PER100}} pada terma ini.</p>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="limits">Berapa had DSR yang diterima bank?</h2>
+  <p>Bank Negara Malaysia tidak menetapkan had DSR. Garis panduan pembiayaan bertanggungjawabnya mewajibkan setiap bank menetapkan <strong>DSR yang berhemat</strong> yang meninggalkan ruang untuk perbelanjaan harian, jadi had berbeza antara bank.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="limits">
+    <table class="data">
+      <thead><tr><th scope="col">DSR</th><th scope="col">Maksudnya</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bawah 40%</th><td>Sihat. PIDM menasihatkan DSR dikekalkan antara 30% hingga 40%.</td></tr>
+        <tr><th scope="row">40% hingga 60%</th><td>Dalam had yang diterima kebanyakan bank, iaitu bawah 60% menurut PIDM.</td></tr>
+        <tr><th scope="row">60% hingga 70%</th><td>Zon amaran dalam panduan CIMB; hanya sesetengah bank meluluskan, selalunya bagi pinjaman rumah atau berpendapatan tinggi.</td></tr>
+        <tr><th scope="row">Melebihi 70%</th><td>Kritikal dalam panduan CIMB; kebanyakan bank menolak.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Sebagai perbandingan, Bank Negara melaporkan dua pertiga pinjaman isi rumah yang diluluskan pada 2022 mempunyai DSR bawah 60%, dengan median 43%.</p>
+
+  <h2 id="rules">Perkara penting</h2>
+  <ul>
+    <li><strong>Bersih, bukan kasar:</strong> bank membahagi dengan pendapatan selepas cukai, KWSP dan PERKESO. Guna <a href="/kalkulator-gaji/">kalkulator gaji bersih</a> untuk gaji dibawa pulang yang tepat.</li>
+    <li><strong>Semua hutang dikira:</strong> pinjaman bank dan bukan bank, PTPTN, kad kredit dan pelan ansuran, bukan sewa atau bil.</li>
+    <li><strong>Kad kredit:</strong> tiada satu formula untuk semua bank, dan sesetengahnya mengira sebahagian daripada baki atau had kad.</li>
+    <li><strong>CCRIS dan CTOS:</strong> CCRIS ialah rekod 12 bulan pinjaman dan bayaran balik anda oleh Bank Negara, percuma di eCCRIS. CTOS, Credit Bureau Malaysia dan Experian ialah agensi pelaporan kredit yang diluluskan.</li>
+    <li><strong>Kadar dalam alat ini:</strong> baki berkurangan (EIR) bagi semua jenis pinjaman, kerana sewa beli kereta dan pembiayaan peribadi beralih daripada kadar rata di bawah peraturan 2026 dan 2027.</li>
+    <li>Semak ansuran dengan lebih terperinci dalam <a href="/kalkulator-pinjaman-perumahan/">kalkulator pinjaman perumahan</a>, <a href="/kalkulator-loan-kereta/">kalkulator loan kereta</a> atau <a href="/kalkulator-pinjaman-peribadi/">kalkulator pinjaman peribadi</a>.</li>
+  </ul>
+
+  <h2 id="sources">Sumber</h2>
+  <ul>
+    <li><a href="https://www.bnm.gov.my/documents/20124/65409/factsheet_20120224_en.pdf" rel="noopener" hreflang="en">Bank Negara Malaysia: Guidelines on Responsible Financing, kemampuan dan DSR</a></li>
+    <li><a href="https://www.bnm.gov.my/-/langkah-langkah-untuk-menggalakkan-amalan-pembiayaan-yang-bertanggungjawab" rel="noopener">Bank Negara Malaysia: Langkah-langkah untuk menggalakkan amalan pembiayaan yang bertanggungjawab (18 November 2011)</a></li>
+    <li><a href="https://www.freemalaysiatoday.com/category/nation/2018/06/19/up-to-banks-to-fix-borrowers-debt-service-ratio-says-bnm" rel="noopener" hreflang="en">Free Malaysia Today: Up to banks to fix borrowers' DSR, says BNM (19 Jun 2018)</a></li>
+    <li><a href="https://www.pidm.gov.my/my/general/info-corner/insights/article/what-is-debt-service-ratio" rel="noopener">PIDM: Apakah nisbah khidmat hutang</a></li>
+    <li><a href="https://www.cimb.com.my/en/personal/life-goals/credit-and-debt/how-much-debt-is-too-much-understanding-dsr-debt-service-ratio-in-malaysia.html" rel="noopener" hreflang="en">CIMB: How much debt is too much? Understanding DSR in Malaysia</a></li>
+    <li><a href="https://ringgitplus.com/ms/panduan/debt-service-ratio-dsr-dijelaskan/" rel="noopener">RinggitPlus: Debt Service Ratio (DSR) dijelaskan</a></li>
+    <li><a href="https://www.malaymail.com/news/malaysia/2023/03/29/bnm-risk-of-default-low-but-25pc-of-household-borrowers-have-high-service-ratio/62125" rel="noopener" hreflang="en">Malay Mail: angka DSR daripada Kajian Kestabilan Kewangan Bank Negara (29 Mac 2023)</a></li>
+    <li><a href="https://www.bnm.gov.my/financial-consumers/ccris-report/" rel="noopener">Bank Negara Malaysia: Laporan CCRIS dan agensi pelaporan kredit yang diluluskan</a></li>
+  </ul>
+  <div class="callout"><p><strong>Penafian:</strong> Ini anggaran, bukan tawaran pinjaman atau nasihat kewangan. Setiap bank menetapkan had DSR sendiri, menentukan pendapatan yang dikira dan menyemak rekod kredit anda, jadi kelulusan tidak pernah dijamin.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Soalan lazim</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Alat berkaitan</h2>
+  <div class="related">
+    <a href="/kalkulator-pinjaman-perumahan/">Kalkulator Pinjaman Perumahan<small>Ansuran, duti setem dan yuran guaman</small></a>
+    <a href="/kalkulator-loan-kereta/">Kalkulator Loan Kereta<small>Ansuran sewa beli</small></a>
+    <a href="/kalkulator-pinjaman-peribadi/">Kalkulator Pinjaman Peribadi<small>Kadar rata dan EIR</small></a>
+    <a href="/kalkulator-gaji/">Kalkulator Gaji Bersih<small>Gaji bersih untuk DSR anda</small></a>
+    <a href="/kalkulator-lppsa/">Kalkulator LPPSA<small>Pinjaman perumahan penjawat awam</small></a>
+    <a href="/kalkulator-gabung-hutang/">Kalkulator Gabung Hutang<small>Kurangkan bayaran bulanan</small></a>
+  </div>
+</section>

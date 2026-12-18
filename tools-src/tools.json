@@ -1968,6 +1968,23 @@
     "live": true
   },
   {
+    "name": "DSR Calculator Malaysia",
+    "desc": "Your debt service ratio from net or gross pay, against bank limits of 60% to 70%, and the largest home, car or personal loan you can still take.",
+    "url": "https://tool.thebukitbesi.com/dsr-calculator-malaysia/",
+    "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-dsr",
+    "tags": [
+      "loans",
+      "dsr",
+      "home-loan",
+      "personal-loan"
+    ],
+    "icon": "dsr-calculator-malaysia",
+    "badge": "new",
+    "live": true
+  },
+  {
     "name": "RPGT Calculator Malaysia",
     "desc": "Real property gains tax when you sell: holding-year rates for citizens, non-citizens and companies, the RM10,000 or 10% exemption and the 3% retention.",
     "url": "https://tool.thebukitbesi.com/rpgt-calculator-malaysia/",
