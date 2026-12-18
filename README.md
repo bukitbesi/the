@@ -230,6 +230,7 @@ after a design change), then build. `validate.mjs` fails if a tool page has no p
 | [/land-size-converter-malaysia/](https://tool.thebukitbesi.com/land-size-converter-malaysia/) + [/kalkulator-ukuran-tanah/](https://tool.thebukitbesi.com/kalkulator-ukuran-tanah/) | English + BM | ekar to square feet, relung to ekar, kaki persegi ke ekar, hectare to acre |
 | [/personal-loan-calculator-malaysia/](https://tool.thebukitbesi.com/personal-loan-calculator-malaysia/) + [/kalkulator-pinjaman-peribadi/](https://tool.thebukitbesi.com/kalkulator-pinjaman-peribadi/) | English + BM | personal loan calculator malaysia, flat rate to EIR; kalkulator pinjaman peribadi |
 | [/dsr-calculator-malaysia/](https://tool.thebukitbesi.com/dsr-calculator-malaysia/) + [/kalkulator-dsr/](https://tool.thebukitbesi.com/kalkulator-dsr/) | English + BM | dsr calculator malaysia, how much loan can I get; kalkulator dsr, cara kira dsr |
+| [/percentage-calculator/](https://tool.thebukitbesi.com/percentage-calculator/) + [/kalkulator-peratus/](https://tool.thebukitbesi.com/kalkulator-peratus/) | English + BM | percentage calculator, increase percentage calculator; kalkulator peratus, cara kira peratus, kira peratusan |
 | [/rpgt-calculator-malaysia/](https://tool.thebukitbesi.com/rpgt-calculator-malaysia/) + [/kalkulator-rpgt/](https://tool.thebukitbesi.com/kalkulator-rpgt/) | English + BM | rpgt calculator malaysia 2026; kalkulator rpgt, cukai keuntungan harta tanah |
 | [/bmi-calculator-malaysia/](https://tool.thebukitbesi.com/bmi-calculator-malaysia/) + [/kalkulator-bmi/](https://tool.thebukitbesi.com/kalkulator-bmi/) | English + BM | bmi calculator malaysia, kalkulator bmi, berat ideal (moved from the blog) |
 | [/kalkulator-zakat-pendapatan/](https://tool.thebukitbesi.com/kalkulator-zakat-pendapatan/) + [/zakat-calculator-malaysia/](https://tool.thebukitbesi.com/zakat-calculator-malaysia/) | BM + English | kalkulator zakat pendapatan, nisab zakat 2026, had kifayah (moved from the blog) |
@@ -424,6 +425,8 @@ and FAQPage JSON-LD, cite their official sources and work offline.
 **Upkeep (personal loan):** `personal-core.js` reuses `carloan-core.js`. After 1 January 2027 (flat-rate ban for new personal financing) make reducing balance the default method and rewrite the 2027 copy on both pages.
 
 **Upkeep (DSR):** `dsr-core.js` reuses the salary, home loan, car loan and personal loan cores, so their `FACTS` drive the net pay and the default rates. Bank Negara sets no DSR cap; the band wording (PIDM: banks generally accept below 60%; CIMB: 60% to 70% warning) is a summary of published guides, so re-read the sources listed on the page each year and update `FACTS.verified`. After 1 January 2027 drop the flat-rate equivalence note for personal loans.
+
+**Upkeep (percentage):** pure maths, no rates to renew. `percent-core.js` holds the worked examples (`FACTS.examples`) that the page, FAQs and tests share; change them in one place and the build and tests follow. Re-check the four formula sources once a year and update `FACTS.verified`.
 
 **Upkeep (RPGT):** `rpgt-core.js` holds the Schedule 5 rates, the individual exemption and the retention rates. Check after each Budget and update `FACTS.verified` and `tools-src/tests/rpgt.test.mjs`.
 

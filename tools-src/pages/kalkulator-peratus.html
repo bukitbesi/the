@@ -1,0 +1,153 @@
+<!--page
+{
+  "path": "/kalkulator-peratus/",
+  "lang": "ms",
+  "alternates": { "en": "/percentage-calculator/" },
+  "title": "Kalkulator Peratus: Cara Kira Peratus dan Peratusan Mudah",
+  "description": "Kalkulator peratus percuma dengan jalan kira: X% daripada Y, peratus markah, kenaikan atau penurunan, harga diskaun, harga asal dan perbezaan peratus.",
+  "llms": "Kalkulator peratus dengan enam jenis pengiraan dan jalan kira langkah demi langkah, dalam Bahasa Melayu dan Inggeris. Formula: X% daripada Y = X ÷ 100 × Y (20% daripada 150 = 30); X sebagai peratus daripada Y = X ÷ Y × 100 (markah 45 daripada 60 = 75%); peratus perubahan = (baharu − lama) ÷ |lama| × 100 (gaji RM2,500 kepada RM2,750 = kenaikan 10%; 80 kepada 68 = penurunan 15%); tambah atau tolak peratus = Y × (1 ± X ÷ 100) (RM89 diskaun 30% = RM62.30, jimat RM26.70); peratus songsang, nilai asal sebelum perubahan = Y ÷ (1 ± X ÷ 100) (RM62.30 selepas diskaun 30% asalnya RM89; gaji RM3,150 selepas naik 5% asalnya RM3,000); perbezaan peratus = |A − B| ÷ ((A + B) ÷ 2) × 100 (40 dan 60 = 40%). Arah perubahan penting (40 kepada 60 ialah +50%, 60 kepada 40 ialah −33.33%); naik 50% kemudian turun 50% memberi 75, bukan 100. Perubahan daripada sifar tiada peratus. Formula mengikut Math is Fun dan Everyday maths 2 oleh The Open University. Berjalan dalam pelayar; tiada data dihantar.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "render": "percent",
+  "scripts": ["/assets/js/percent.js"],
+  "breadcrumb": [["Alat", "/"], ["Kalkulator", "/calculators/"], ["Kalkulator Peratus", null]],
+  "about": ["Peratus", "Peratus perubahan", "Diskaun", "Peratus songsang"],
+  "app": {
+    "name": "Kalkulator Peratus",
+    "category": "EducationalApplication",
+    "features": ["X% daripada sesuatu nombor", "Peratus markah dan bahagian", "Peratus kenaikan dan penurunan", "Tambah atau tolak peratus (diskaun, kenaikan gaji)", "Peratus songsang: nilai asal", "Perbezaan peratus", "Jalan kira untuk setiap jawapan", "Boleh digunakan luar talian"]
+  },
+  "citations": [
+    ["Math is Fun: Percentage Change", "https://www.mathsisfun.com/numbers/percentage-change.html"],
+    ["Math is Fun: Percentage Difference", "https://mathsisfun.com/percentage-difference.html"],
+    ["The Open University, Everyday maths 2: Percentage change", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=85562&section=5.2"],
+    ["The Open University, Everyday maths 2: Reverse percentages", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=85562&section=5.3"]
+  ],
+  "faq": [
+    { "q": "Bagaimana cara kira peratus?", "a": "Bahagikan nilai dengan jumlah, kemudian darab 100. Untuk markah 45 daripada 60: 45 ÷ 60 = 0.75, dan 0.75 × 100 = {{P_RATIO}}." },
+    { "q": "Bagaimana kira peratus daripada sesuatu nombor?", "a": "Bahagikan peratus dengan 100, kemudian darab dengan nombor itu. 20% daripada 150 ialah 0.2 × 150 = {{P_OF}}. Cara congak: cari 10% dengan mengalihkan titik perpuluhan satu tempat (15), kemudian gandakan." },
+    { "q": "Bagaimana kira peratus kenaikan?", "a": "Tolak nilai lama daripada nilai baharu, bahagi dengan nilai lama dan darab 100. Gaji yang naik daripada RM2,500 kepada RM2,750 bertambah RM{{P_CHANGE_DELTA}}, dan 250 ÷ 2,500 × 100 = {{P_CHANGE}}." },
+    { "q": "Bagaimana kira peratus penurunan?", "a": "Gunakan formula yang sama; jawapannya negatif. Daripada 80 kepada 68, nilainya turun {{P_DOWN_DELTA}}, dan 12 ÷ 80 × 100 = {{P_DOWN}}, iaitu penurunan {{P_DOWN}}." },
+    { "q": "Bagaimana kira harga selepas diskaun?", "a": "Darabkan harga dengan (100% − diskaun). Barang berharga RM89 dengan diskaun 30% menjadi RM89 × 0.7 = {{P_SALE}}, jimat {{P_SAVE}}." },
+    { "q": "Bagaimana cari harga asal sebelum diskaun?", "a": "Bahagikan harga jualan dengan (100% − diskaun), bukan menambah semula peratus itu. {{P_SALE}} selepas diskaun 30% asalnya {{P_SALE}} ÷ 0.7 = {{P_ORIG}}. Untuk kenaikan, bahagi dengan (100% + kenaikan): gaji RM3,150 selepas naik 5% asalnya RM3,150 ÷ 1.05 = {{P_SAL_ORIG}}." },
+    { "q": "Apakah beza peratus perubahan dan perbezaan peratus?", "a": "Peratus perubahan ada nilai permulaan, jadi arah penting: 40 kepada 60 ialah kenaikan 50%, tetapi 60 kepada 40 ialah penurunan {{P_SWAP}}. Perbezaan peratus membandingkan dua nilai tanpa permulaan atau akhir, menggunakan puratanya: 40 dan 60 berbeza {{P_DIFF}}." }
+  ]
+}
+-->
+<div class="page">
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Alat</a></li><li><a href="/calculators/">Kalkulator</a></li><li aria-current="page">Kalkulator Peratus</li></ol></nav>
+  <h1>Kalkulator Peratus</h1>
+  <p class="answer">Cara kira peratus: <strong>bahagikan nilai dengan jumlah, kemudian darab 100</strong>. Contohnya, markah 45 daripada 60 ialah 45 ÷ 60 × 100 = <strong>{{P_RATIO}}</strong>. Gunakan enam kalkulator di bawah untuk peratus daripada nombor, peratus kenaikan atau penurunan, harga diskaun, nilai asal sebelum perubahan dan perbezaan peratus, lengkap dengan jalan kira.</p>
+  <p class="meta"><span>Formula disemak <time datetime="{{P_VERIFIED_ISO}}">{{P_VERIFIED}}</time></span><span>Berjalan dalam pelayar anda; tiada data dihantar</span><a href="/percentage-calculator/" hreflang="en" lang="en">Read in English</a></p>
+  <nav class="pc-nav" aria-label="Kalkulator dalam halaman ini">{{P_NAV}}</nav>
+
+  <form class="pc-grid" id="pcForm" novalidate aria-label="Kalkulator peratus">
+{{P_CARDS}}
+  </form>
+  <p class="sr-only" id="pcLive" aria-live="polite"></p>
+  <div class="pc-tools tool-actions"><button type="button" class="btn ghost sm" id="pcPrint">Cetak atau simpan PDF</button></div>
+</div>
+{{AD_TOP}}
+<div class="container prose cv">
+  <h2 id="formulas">Formula peratus</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="formulas">
+    <table class="data">
+      <thead><tr><th scope="col">Untuk mencari</th><th scope="col">Formula</th><th scope="col">Contoh</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">X% daripada Y</th><td><code>X ÷ 100 × Y</code></td><td>20% daripada 150 = {{P_OF}}</td></tr>
+        <tr><th scope="row">X sebagai % daripada Y</th><td><code>X ÷ Y × 100</code></td><td>45 daripada 60 = {{P_RATIO}}</td></tr>
+        <tr><th scope="row">Peratus perubahan</th><td><code>(baharu − lama) ÷ lama × 100</code></td><td>2,500 → 2,750 = {{P_CHANGE}}</td></tr>
+        <tr><th scope="row">Tambah atau tolak X%</th><td><code>Y × (1 ± X ÷ 100)</code></td><td>RM89 − 30% = {{P_SALE}}</td></tr>
+        <tr><th scope="row">Nilai asal sebelum X%</th><td><code>Y ÷ (1 ± X ÷ 100)</code></td><td>{{P_SALE}} ÷ 0.7 = {{P_ORIG}}</td></tr>
+        <tr><th scope="row">Perbezaan peratus</th><td><code>|A − B| ÷ ((A + B) ÷ 2) × 100</code></td><td>40 dan 60 = {{P_DIFF}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="how">Cara kira peratus langkah demi langkah</h2>
+  <ol>
+    <li><strong>Kenal pasti nilai dan jumlah.</strong> Jumlah ialah asas perbandingan: markah penuh, harga lama atau amaun keseluruhan.</li>
+    <li><strong>Bahagikan nilai dengan jumlah.</strong> 45 ÷ 60 = 0.75.</li>
+    <li><strong>Darab 100</strong> dan tambah simbol %: 0.75 × 100 = {{P_RATIO}}.</li>
+    <li><strong>Untuk perubahan,</strong> nilai ialah bezanya (baharu − lama) dan jumlah ialah nilai lama. Jawapan positif bermakna kenaikan, negatif bermakna penurunan.</li>
+  </ol>
+
+  <h2 id="examples">Contoh pengiraan</h2>
+  <ul>
+    <li><strong>Peratus markah:</strong> 45 daripada 60 ialah 45 ÷ 60 × 100 = {{P_RATIO}}.</li>
+    <li><strong>Kenaikan gaji:</strong> RM2,500 kepada RM2,750 ialah kenaikan RM{{P_CHANGE_DELTA}}, dan 250 ÷ 2,500 × 100 = {{P_CHANGE}}.</li>
+    <li><strong>Harga diskaun:</strong> diskaun 30% bagi RM89 ialah RM89 × 0.7 = {{P_SALE}}; anda jimat {{P_SAVE}}.</li>
+    <li><strong>Harga sebelum diskaun:</strong> {{P_SALE}} ÷ 0.7 = {{P_ORIG}}. Menambah semula 30% kepada {{P_SALE}} memberi jawapan salah, kerana 30% daripada harga jualan lebih kecil daripada 30% harga asal.</li>
+    <li><strong>Bandingkan dua harga:</strong> RM40 dan RM60 berbeza {{P_DIFF}} daripada puratanya.</li>
+  </ul>
+
+  <h2 id="mental">Cara cepat kira peratus secara congak</h2>
+  <ul>
+    <li><strong>10%:</strong> alihkan titik perpuluhan satu tempat ke kiri. 10% daripada 150 ialah 15.</li>
+    <li><strong>5%:</strong> separuh daripada 10%. 5% daripada 150 ialah 7.5.</li>
+    <li><strong>1%:</strong> alihkan titik perpuluhan dua tempat. 1% daripada 150 ialah 1.5, jadi 3% ialah 4.5.</li>
+    <li><strong>50% dan 25%:</strong> separuh, kemudian separuh lagi. 25% daripada 150 ialah 37.5.</li>
+    <li><strong>Tukar tempat:</strong> X% daripada Y sama dengan Y% daripada X. 8% daripada 50 sama dengan 50% daripada 8, iaitu 4.</li>
+  </ul>
+
+  <h2 id="fractions-h">Pecahan, perpuluhan dan peratus</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="fractions-h">
+    <table class="data">
+      <thead><tr><th scope="col">Pecahan</th><th scope="col">Perpuluhan</th><th scope="col">Peratus</th></tr></thead>
+      <tbody>
+{{P_FRACTIONS}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{AD_MIDDLE}}
+<div class="container prose">
+  <h2 id="discount-h">Harga selepas diskaun biasa</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="discount-h">
+    <table class="data">
+      <thead><tr><th scope="col">Harga</th>{{P_DISC_HEAD}}</tr></thead>
+      <tbody>
+{{P_DISCOUNTS}}
+      </tbody>
+    </table>
+  </div>
+  <p>Dua diskaun berturut-turut didarab, bukan ditambah: diskaun 20% kemudian 10% lagi ialah 0.8 × 0.9 = 0.72 daripada harga, iaitu diskaun 28%, bukan 30%.</p>
+
+  <h2 id="mistakes">Kesilapan biasa semasa kira peratus</h2>
+  <ul>
+    <li><strong>Naik dan turun tidak sama:</strong> 100 naik 50% menjadi {{P_UP50}}, dan {{P_UP50}} turun 50% menjadi {{P_BACK}}, bukan 100. Peratus kedua diambil daripada nombor yang lebih besar.</li>
+    <li><strong>Arah penting:</strong> 40 kepada 60 ialah kenaikan 50%, tetapi 60 kepada 40 ialah penurunan {{P_SWAP}}.</li>
+    <li><strong>Peratus dan mata peratusan:</strong> kadar faedah yang naik daripada 4% kepada 5% naik 1 mata peratusan, iaitu kenaikan 25% pada kadar itu.</li>
+    <li><strong>Tiada perubahan daripada sifar:</strong> daripada 0 kepada sebarang nilai tiada peratus, kerana tidak boleh bahagi dengan sifar.</li>
+    <li><strong>Wang:</strong> bundarkan kepada sen hanya pada langkah terakhir. Membundarkan setiap langkah boleh menyebabkan jawapan lari beberapa sen.</li>
+  </ul>
+
+  <h2 id="sources">Sumber</h2>
+  <ul>
+    <li><a href="https://www.mathsisfun.com/numbers/percentage-change.html" rel="noopener">Math is Fun: Percentage Change (Bahasa Inggeris)</a></li>
+    <li><a href="https://mathsisfun.com/percentage-difference.html" rel="noopener">Math is Fun: Percentage Difference (Bahasa Inggeris)</a></li>
+    <li><a href="https://www.open.edu/openlearn/mod/oucontent/view.php?id=85562&amp;section=5.2" rel="noopener">The Open University, Everyday maths 2: Percentage change (Bahasa Inggeris)</a></li>
+    <li><a href="https://www.open.edu/openlearn/mod/oucontent/view.php?id=85562&amp;section=5.3" rel="noopener">The Open University, Everyday maths 2: Reverse percentages (Bahasa Inggeris)</a></li>
+  </ul>
+  <div class="callout"><p><strong>Nota:</strong> Jawapan dipaparkan sehingga empat tempat perpuluhan. Untuk harga, cukai dan gaji, bundarkan kepada sen terdekat pada langkah terakhir, dan semak kadar rasmi seperti SST atau KWSP dengan alat di bawah.</p></div>
+</div>
+
+<section class="container faq-wrap prose" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Soalan lazim</h2>
+  <div class="faq">
+{{FAQ_HTML}}
+  </div>
+</section>
+{{AD_BOTTOM}}
+<section class="container prose" aria-labelledby="related-h">
+  <h2 id="related-h">Alat berkaitan</h2>
+  <div class="related">
+    <a href="/kalkulator-margin-untung/">Kalkulator Margin Untung<small>Margin, markup dan harga jualan</small></a>
+    <a href="/kalkulator-sst/">Kalkulator SST<small>Cukai jualan dan perkhidmatan</small></a>
+    <a href="/kalkulator-gaji/">Kalkulator Gaji<small>Gaji bersih selepas KWSP dan PCB</small></a>
+    <a href="/kalkulator-zakat-pendapatan/">Kalkulator Zakat Pendapatan<small>Zakat pendapatan 2.5%</small></a>
+    <a href="/kalkulator-merit-upu/">Kalkulator Merit UPU<small>Merit SPM dan STPM</small></a>
+    <a href="/penukar-unit/">Penukar Unit<small>Panjang, berat, luas, kati dan tahil</small></a>
+  </div>
+</section>

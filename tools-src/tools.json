@@ -1985,6 +1985,23 @@
     "live": true
   },
   {
+    "name": "Percentage Calculator",
+    "desc": "Six percentage calculators with the working shown: X% of Y, what percent, increase or decrease, discounts, reverse percentage and difference.",
+    "url": "https://tool.thebukitbesi.com/percentage-calculator/",
+    "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-peratus",
+    "tags": [
+      "maths",
+      "students",
+      "education",
+      "pricing"
+    ],
+    "icon": "percentage-calculator",
+    "badge": "new",
+    "live": true
+  },
+  {
     "name": "RPGT Calculator Malaysia",
     "desc": "Real property gains tax when you sell: holding-year rates for citizens, non-citizens and companies, the RM10,000 or 10% exemption and the 3% retention.",
     "url": "https://tool.thebukitbesi.com/rpgt-calculator-malaysia/",

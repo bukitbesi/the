@@ -21,6 +21,7 @@ import { BOARDS, pinItems, feed as pinFeed } from './pinterest.mjs';
 import { batch19 } from './batch19.mjs';
 import { batch20 } from './batch20.mjs';
 import { batch21 } from './batch21.mjs';
+import { batch22 } from './batch22.mjs';
 import { icons, renderIcon } from './icons.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
@@ -3202,6 +3203,8 @@ const b20 = batch20({ require, esc, longDate });
 Object.assign(RENDERERS, b20.renderers);
 const b21 = batch21({ require, esc, longDate });
 Object.assign(RENDERERS, b21.renderers);
+const b22 = batch22({ require, esc, longDate });
+Object.assign(RENDERERS, b22.renderers);
 
 // ---- Related tools: a tag graph computed at build time. Every tool page links the 6 most similar tools in its own
 // language (same language is required; then shared tags ×3 and same category ×2), so bilingual pairs stay in their
@@ -3448,6 +3451,7 @@ Object.assign(bundles, b18.bundles);
 Object.assign(bundles, b19.bundles);
 Object.assign(bundles, b20.bundles);
 Object.assign(bundles, b21.bundles);
+Object.assign(bundles, b22.bundles);
 
 // softwareVersion: the newest rules-verified date among the calculation cores a tool page loads.
 const verifiedOf = p => (p.scripts || []).flatMap(src => bundles[src.replace('/assets/js/', '')] || []).filter(f => /-core\.js$/.test(f))
