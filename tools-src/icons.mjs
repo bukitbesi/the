@@ -129,6 +129,7 @@ export const icons = {
   'ai-email-reply-generator': chat + p('M10 7 7 10l3 3') + p('M7 10h6a3 3 0 0 1 3 3'),
   'ai-wishes-generator': rect(3, 8, 18, 13) + p('M3 12h18M12 8v13') + p('M12 8C10 4 6 4 7 7s5 1 5 1 4 2 5-1-3-3-5 1'),
   'dsr-calculator-malaysia': p('M3 16a9 9 0 0 1 18 0') + p('m12 16 4-6') + circle(12, 16, 1.5) + p('M5.5 11.5l1.2.8M12 7v1.5M18.5 11.5l-1.2.8M4 20h16'),
+  'stamp-duty-calculator-malaysia': p('M2 11 9 5l7 6') + p('M4 10v10h8') + circle(17.5, 7.5, 2.5) + p('M17.5 10v3') + rect(13.5, 13, 8, 3.5, 1) + p('M13 20h9'),
   'percentage-calculator': rect(3, 3, 18, 18, 5) + p('M16 8 8 16') + circle(8.5, 8.5, 1.8) + circle(15.5, 15.5, 1.8),
   'ai-cover-letter-generator': rect(4, 3, 16, 18) + circle(12, 8.5, 2.5) + p('M8 14c.8-1.5 2.2-2.2 4-2.2s3.2.7 4 2.2') + p('M8 17.5h8'),
   'free-privacy-policy-generator': file('PP') + p('m7 18 2 2 4-4'),

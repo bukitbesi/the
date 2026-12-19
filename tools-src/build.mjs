@@ -22,6 +22,7 @@ import { batch19 } from './batch19.mjs';
 import { batch20 } from './batch20.mjs';
 import { batch21 } from './batch21.mjs';
 import { batch22 } from './batch22.mjs';
+import { batch23 } from './batch23.mjs';
 import { icons, renderIcon } from './icons.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
@@ -3205,6 +3206,8 @@ const b21 = batch21({ require, esc, longDate });
 Object.assign(RENDERERS, b21.renderers);
 const b22 = batch22({ require, esc, longDate });
 Object.assign(RENDERERS, b22.renderers);
+const b23 = batch23({ require, esc, longDate });
+Object.assign(RENDERERS, b23.renderers);
 
 // ---- Related tools: a tag graph computed at build time. Every tool page links the 6 most similar tools in its own
 // language (same language is required; then shared tags ×3 and same category ×2), so bilingual pairs stay in their
@@ -3452,6 +3455,7 @@ Object.assign(bundles, b19.bundles);
 Object.assign(bundles, b20.bundles);
 Object.assign(bundles, b21.bundles);
 Object.assign(bundles, b22.bundles);
+Object.assign(bundles, b23.bundles);
 
 // softwareVersion: the newest rules-verified date among the calculation cores a tool page loads.
 const verifiedOf = p => (p.scripts || []).flatMap(src => bundles[src.replace('/assets/js/', '')] || []).filter(f => /-core\.js$/.test(f))

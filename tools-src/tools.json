@@ -2002,6 +2002,23 @@
     "live": true
   },
   {
+    "name": "Stamp Duty Calculator Malaysia",
+    "desc": "Stamp duty on a property purchase: MOT and loan agreement, the first-home exemption for 2026 and 2027, 4% for foreign buyers and SRO 2023 legal fees with SST.",
+    "url": "https://tool.thebukitbesi.com/stamp-duty-calculator-malaysia/",
+    "cat": "calc",
+    "lang": "en",
+    "pair": "kalkulator-duti-setem-rumah",
+    "tags": [
+      "property",
+      "stamp-duty",
+      "home-loan",
+      "legal"
+    ],
+    "icon": "stamp-duty-calculator-malaysia",
+    "badge": "new",
+    "live": true
+  },
+  {
     "name": "RPGT Calculator Malaysia",
     "desc": "Real property gains tax when you sell: holding-year rates for citizens, non-citizens and companies, the RM10,000 or 10% exemption and the 3% retention.",
     "url": "https://tool.thebukitbesi.com/rpgt-calculator-malaysia/",

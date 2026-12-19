@@ -231,6 +231,7 @@ after a design change), then build. `validate.mjs` fails if a tool page has no p
 | [/personal-loan-calculator-malaysia/](https://tool.thebukitbesi.com/personal-loan-calculator-malaysia/) + [/kalkulator-pinjaman-peribadi/](https://tool.thebukitbesi.com/kalkulator-pinjaman-peribadi/) | English + BM | personal loan calculator malaysia, flat rate to EIR; kalkulator pinjaman peribadi |
 | [/dsr-calculator-malaysia/](https://tool.thebukitbesi.com/dsr-calculator-malaysia/) + [/kalkulator-dsr/](https://tool.thebukitbesi.com/kalkulator-dsr/) | English + BM | dsr calculator malaysia, how much loan can I get; kalkulator dsr, cara kira dsr |
 | [/percentage-calculator/](https://tool.thebukitbesi.com/percentage-calculator/) + [/kalkulator-peratus/](https://tool.thebukitbesi.com/kalkulator-peratus/) | English + BM | percentage calculator, increase percentage calculator; kalkulator peratus, cara kira peratus, kira peratusan |
+| [/stamp-duty-calculator-malaysia/](https://tool.thebukitbesi.com/stamp-duty-calculator-malaysia/) + [/kalkulator-duti-setem-rumah/](https://tool.thebukitbesi.com/kalkulator-duti-setem-rumah/) | English + BM | stamp duty calculator malaysia, mot calculator malaysia, legal fees calculator malaysia, spa legal fees calculator; kalkulator duti setem rumah, cara kira duti setem |
 | [/rpgt-calculator-malaysia/](https://tool.thebukitbesi.com/rpgt-calculator-malaysia/) + [/kalkulator-rpgt/](https://tool.thebukitbesi.com/kalkulator-rpgt/) | English + BM | rpgt calculator malaysia 2026; kalkulator rpgt, cukai keuntungan harta tanah |
 | [/bmi-calculator-malaysia/](https://tool.thebukitbesi.com/bmi-calculator-malaysia/) + [/kalkulator-bmi/](https://tool.thebukitbesi.com/kalkulator-bmi/) | English + BM | bmi calculator malaysia, kalkulator bmi, berat ideal (moved from the blog) |
 | [/kalkulator-zakat-pendapatan/](https://tool.thebukitbesi.com/kalkulator-zakat-pendapatan/) + [/zakat-calculator-malaysia/](https://tool.thebukitbesi.com/zakat-calculator-malaysia/) | BM + English | kalkulator zakat pendapatan, nisab zakat 2026, had kifayah (moved from the blog) |
@@ -428,6 +429,8 @@ and FAQPage JSON-LD, cite their official sources and work offline.
 
 **Upkeep (percentage):** pure maths, no rates to renew. `percent-core.js` holds the worked examples (`FACTS.examples`) that the page, FAQs and tests share; change them in one place and the build and tests follow. Re-check the four formula sources once a year and update `FACTS.verified`.
 
+**Upkeep (property stamp duty):** `stampduty-core.js` holds the MOT scale, the 4% foreign rate, loan duty, both first-home rules and the SRO 2023 Tables A and B. The 2027 rule (SPAs 1 Jan 2027 to 31 Dec 2030) was announced in Budget 2027 and LHDN said it would be gazetted before 31 Dec 2026: once the P.U.(A) order and LHDN's FAQ are out, set `FACTS.firstHome['2027'].gazetted`, check how LHDN relieves a loan smaller than the price, cite the order on both pages and update `FACTS.verified`. Keep `loan-core.js` (home loan, refinance, rent or buy) in step; a test compares the two cores.
+
 **Upkeep (RPGT):** `rpgt-core.js` holds the Schedule 5 rates, the individual exemption and the retention rates. Check after each Budget and update `FACTS.verified` and `tools-src/tests/rpgt.test.mjs`.
 
 **Land converter:** `land-core.js` defines every unit in square feet (relung 30,976, orlong 57,600, jemba 64); no yearly upkeep.
@@ -521,6 +524,7 @@ assets/js/roadtax-core.js   road tax: JPJ cc tables, company and island rates, E
 assets/js/sst-core.js       SST: add or remove service and sales tax, restaurant service charge
 assets/js/bursa-core.js     Bursa fees: brokerage, clearing, stamp duty, SST on ETFs, profit, break-even
 assets/js/tenancy-core.js   tenancy stamp duty (Finance Act 2024 rates), old rule, rental yield
+assets/js/stampduty-core.js property stamp duty (MOT, loan agreement, first-home 2026/2027, foreign 4%), SRO 2023 Tables A and B
 assets/js/eis-core.js       EIS: job search allowance schedule, re-employment and mobility allowances
 assets/js/maskahwin-core.js mas kahwin by state, gold and dinar value, wedding cost planner
 assets/js/haji-core.js      hajj cost by category, Tabung Haji savings to RM15,000 with hibah
