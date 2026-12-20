@@ -3621,7 +3621,9 @@ const DATA_FEEDS = { goldprice: 'gold-data.json', maskahwin: 'gold-data.json', r
 const sourcesOf = p => {
   if (p.path === '/') return ['tools-src/home.html', 'tools-src/site.json', 'tools-src/tools.json'];
   if (p.hub || p.msHub) return ['tools-src/site.json', 'tools-src/tools.json'];
-  const own = p.file ? ['tools-src/pages/' + p.file] : p.solatState ? ['tools-src/solat-states.mjs'] : [];
+  // Prayer-time state pages carry a descriptive `file` label, not a real page source, so check solatState first:
+  // otherwise the label is never found in Git history and every build stamps ~100 URLs with today's date.
+  const own = p.solatState ? ['tools-src/solat-states.mjs'] : p.file ? ['tools-src/pages/' + p.file] : [];
   const cores = (p.scripts || []).flatMap(s => bundles[s.replace('/assets/js/', '')] || []).filter(f => /-core\.js$/.test(f));
   return [...own, ...cores, ...(DATA_FEEDS[p.render] ? ['tools-src/' + DATA_FEEDS[p.render]] : [])];
 };
